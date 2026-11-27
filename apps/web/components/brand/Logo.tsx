@@ -1,5 +1,5 @@
 // BLEUSIM logo: "Orbit" symbol + wordmark. Symbol = planet with a connection orbit and a live node.
-// The planet slowly turns on its axis: a strip of continents drifts across it (one turn every 28s, see
+// The planet slowly turns on its axis: a strip of continents drifts across it (one turn every 12s, see
 // .planet-spin in globals.css) under fixed lighting, so it reads as a rotating globe. Still under reduced motion.
 
 // One 22-unit "world" (x 5..27, the planet's width); drawn twice so the strip loops seamlessly.
@@ -32,7 +32,7 @@ export function Symbol({ className = "", title }: { className?: string; title?: 
       </defs>
       <circle cx="16" cy="16" r="11" fill="url(#bs-planet)" />
       <g clipPath="url(#bs-planet-clip)">
-        <g className="planet-spin" fill="#BFEFFF" fillOpacity="0.26">
+        <g className="planet-spin" fill="#DDF6FF" fillOpacity="0.55">
           {LAND}
           <g transform="translate(22 0)">{LAND}</g>
         </g>
