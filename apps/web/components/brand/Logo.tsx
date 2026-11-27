@@ -1,6 +1,9 @@
+"use client";
 // BLEUSIM logo: "Orbit" symbol + wordmark. Symbol = planet with a connection orbit and a live node.
-// The planet slowly turns on its axis: a strip of continents drifts across it (one turn every 12s, see
-// .planet-spin in globals.css) under fixed lighting, so it reads as a rotating globe. Still under reduced motion.
+// The planet slowly turns on its axis: a strip of continents drifts across it (one turn every 12s) under fixed
+// lighting, so it reads as a rotating globe. It uses SVG's own <animateTransform>, because Safari does not run
+// CSS animations on these SVG shapes; the animation is paused for people who ask for reduced motion.
+import { useEffect, useRef } from "react";
 
 // One 22-unit "world" (x 5..27, the planet's width); drawn twice so the strip loops seamlessly.
 const LAND = (
@@ -13,8 +16,17 @@ const LAND = (
 );
 
 export function Symbol({ className = "", title }: { className?: string; title?: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = ref.current;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => { if (!svg) return; if (mq.matches) { svg.pauseAnimations(); svg.setCurrentTime(0); } else svg.unpauseAnimations(); };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
   return (
-    <svg viewBox="0 0 32 32" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+    <svg ref={ref} viewBox="0 0 32 32" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
       <defs>
         <linearGradient id="bs-planet" x1="6" y1="5" x2="26" y2="27" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#39C6FF" />
@@ -32,9 +44,10 @@ export function Symbol({ className = "", title }: { className?: string; title?: 
       </defs>
       <circle cx="16" cy="16" r="11" fill="url(#bs-planet)" />
       <g clipPath="url(#bs-planet-clip)">
-        <g className="planet-spin" fill="#DDF6FF" fillOpacity="0.55">
+        <g fill="#DDF6FF" fillOpacity="0.55">
           {LAND}
           <g transform="translate(22 0)">{LAND}</g>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-22 0" dur="12s" repeatCount="indefinite" />
         </g>
       </g>
       <circle cx="16" cy="16" r="11" fill="url(#bs-planet-shade)" />
