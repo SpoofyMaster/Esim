@@ -8,6 +8,9 @@ import { serverCatalog, slugOf } from "@/lib/server-catalog";
 import { formatPrice } from "@/lib/catalog-format";
 import { fmt, intlLocale, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
+import { DESTINATION_IMAGES, src } from "@/lib/media";
+
+const regionImage = (id: string) => { const m = DESTINATION_IMAGES[`region:${id}`]; return m ? src(m) : undefined; };
 import type { Plan } from "@bleusim/catalog";
 
 export const revalidate = 300;
@@ -43,7 +46,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         const plans = regionPlans[i] ?? [];
         const c = cheapest(plans);
         const n = plans[0]?.coverage.length ?? 0;
-        return { key: r.id, title: r.names[lang], sub: c ? `${price(c.price)} · ${fmt(t.countriesN, { n })}` : getDict(lang).common.notAvailable, href: L(`/esim/region/${r.id}`), image: `/media/region-${r.id}-16x9-1200.webp` };
+        return { key: r.id, title: r.names[lang], sub: c ? `${price(c.price)} · ${fmt(t.countriesN, { n })}` : getDict(lang).common.notAvailable, href: L(`/esim/region/${r.id}`), image: regionImage(r.id) };
       }),
     },
     {

@@ -173,7 +173,7 @@ export function Landing({ lang, tabs }: { lang: Locale; tabs: TabDef[] }) {
                   <span className="font-medium text-ice-900">{t.card1Chip}</span>
                   <span className="rounded-full bg-[#E7F7EF] p-1 text-[#0E7A4A]"><Check /></span>
                 </div>
-                {([["JP", "dest-japan-16x9", "-rotate-[14deg] start-[4%] top-24 group-hover:-rotate-[18deg] group-hover:-translate-x-2"], ["US", "dest-usa-16x9", "-rotate-[4deg] start-[30%] top-14 group-hover:-translate-y-2"], ["IT", "dest-italy-16x9", "rotate-[7deg] start-[56%] top-6 group-hover:rotate-[11deg] group-hover:translate-x-2"]] as const).map(([iso, base, pos]) => (
+                {([["JP", "photo-dest-jp-16x9", "-rotate-[14deg] start-[4%] top-24 group-hover:-rotate-[18deg] group-hover:-translate-x-2"], ["US", "photo-dest-us-16x9", "-rotate-[4deg] start-[30%] top-14 group-hover:-translate-y-2"], ["IT", "photo-dest-it-16x9", "rotate-[7deg] start-[56%] top-6 group-hover:rotate-[11deg] group-hover:translate-x-2"]] as const).map(([iso, base, pos]) => (
                   <div key={iso} className={`absolute h-[300px] w-[200px] overflow-hidden rounded-3xl shadow-[0_24px_50px_-24px_rgba(13,21,38,0.6)] transition-transform duration-700 ease-[var(--ease-out-expo)] ${pos}`}>
                     <img src={img(base)} alt="" loading="lazy" className="h-full w-full object-cover" />
                     <Flag iso={iso} className="absolute start-3 top-3 size-10 ring-2 ring-white" />
