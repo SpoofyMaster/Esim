@@ -42,19 +42,22 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
     { q: t.q5, a: plans.some((p) => p.topUp) ? t.a5TopUp : t.a5Buy },
   ];
 
-  const jsonLd = [
+  // One object with a root "@context" and an "@graph": readers that expect an object at the top (Safari runs
+  // one in the page, which threw on a bare array) and search engines both accept this form.
+  const graph = [
     {
-      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "BLEUSIM", item: SITE + L("/") },
         { "@type": "ListItem", position: 2, name: t.destinations, item: SITE + L("/destinations") },
         { "@type": "ListItem", position: 3, name: fmt(t.title, { name }), item: SITE + L(path) },
       ],
     },
-    { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    { "@type": "FAQPage", inLanguage: lang, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     // Offer data is published only for real supplier offers, never for sandbox fixtures.
-    ...(live && cheapest ? [{ "@context": "https://schema.org", "@type": "Product", name: `${name} eSIM data plan`, brand: { "@type": "Brand", name: "BLEUSIM" }, offers: { "@type": "AggregateOffer", lowPrice: cheapest.price.amount, priceCurrency: cheapest.price.currency, offerCount: plans.length } }] : []),
+    ...(live && cheapest ? [{ "@type": "Product", name: `${name} eSIM data plan`, brand: { "@type": "Brand", name: "BLEUSIM" }, offers: { "@type": "AggregateOffer", lowPrice: cheapest.price.amount, priceCurrency: cheapest.price.currency, offerCount: plans.length } }] : []),
   ];
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
   return (
     <CommerceShell lang={lang}>
