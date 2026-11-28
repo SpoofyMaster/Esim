@@ -23,7 +23,9 @@ export function OrderView({ id }: { id: string }) {
 
   useEffect(() => {
     const t = new URLSearchParams(window.location.hash.slice(1)).get("t") ?? "";
-    api<Order>(`/v1/orders/${id}`, { headers: { "x-order-token": t } }).then(setOrder).catch((e: Error) => setErr(e.message));
+    const orderId = id || decodeURIComponent(window.location.pathname.split("/").filter(Boolean)[1] ?? "");
+    if (!orderId) { setErr("missing"); return; }
+    api<Order>(`/v1/orders/${orderId}`, { headers: { "x-order-token": t } }).then(setOrder).catch((e: Error) => setErr(e.message));
   }, [id]);
   useEffect(() => {
     const lpa = order?.items[0]?.esim?.lpa;

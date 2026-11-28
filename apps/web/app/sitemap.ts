@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { COUNTRIES, REGIONS } from "@bleusim/geospatial";
 import { serverCatalog, SITE, slugOf } from "@/lib/server-catalog";
 import { LOCALES, localePath } from "@/lib/i18n";
-export const revalidate = 3600;
+// Computed at build time (also required by the static Hostinger export).
+export const dynamic = "force-static";
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 // One entry per language version, each listing all its alternates (hreflang in the sitemap).
 const entries = (path: string, changeFrequency: Freq, priority: number): MetadataRoute.Sitemap => {

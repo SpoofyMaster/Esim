@@ -9,3 +9,5 @@ coverage
 .turbo
 test-results
 playwright-report
+apps/web/out
+.deploy.env

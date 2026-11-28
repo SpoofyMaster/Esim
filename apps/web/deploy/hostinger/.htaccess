@@ -1,0 +1,63 @@
+# BLEUSIM on Hostinger (static export from `pnpm --filter @bleusim/web build:static`).
+# Does on LiteSpeed/Apache what proxy.ts does on a Node server.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteBase /
+
+# bleusim.com goes to https://www.bleusim.com. HTTPS itself is forced by hPanel (Security → SSL → Force HTTPS):
+# behind Hostinger's CDN %{HTTPS} can read "off" on secure requests, so a rule on it here could loop.
+RewriteCond %{HTTP_HOST} ^bleusim\.com$ [NC]
+RewriteRule ^(.*)$ https://www.bleusim.com/$1 [R=301,L]
+
+# Redirects apply to the address the visitor asked for, never to this file's own internal rewrites
+# (REDIRECT_STATUS is set on those), otherwise /en/... pages would redirect to themselves.
+
+# Old globe deep links (/?d=jp, /fr?r=europe, /?g=1) now live on /explore.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{QUERY_STRING} (^|&)(d|r|g)= [NC]
+RewriteRule ^$ /explore/ [R=307,L]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{QUERY_STRING} (^|&)(d|r|g)= [NC]
+RewriteRule ^(fr|es|de|ar|pt|it)/?$ /$1/explore/ [R=307,L]
+
+# English is served without a prefix: /en/... redirects to the clean address.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^en/?$ / [R=308,L]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^en/(.+)$ /$1 [R=308,L]
+
+# Home page (English).
+RewriteRule ^$ /en/index.html [L]
+
+# Order pages: one static page reads the order id from the address.
+RewriteRule ^order/(?!index\.html$)[^/]+/?$ /order/index.html [L]
+
+# Real files and folders (assets, /fr/..., /checkout/ ...) are served as they are.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else is an English page that lives under /en/ in the export.
+RewriteCond %{DOCUMENT_ROOT}/en/$1/index.html -f
+RewriteRule ^(.+?)/?$ /en/$1/index.html [L]
+
+# Caching: hashed build files and the Earth textures never change; pages always revalidate.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|png|svg|mp4|ktx2|bin|json)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain
+</IfModule>
