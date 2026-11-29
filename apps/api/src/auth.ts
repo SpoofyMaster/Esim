@@ -4,6 +4,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { Db } from "@bleusim/database";
 import { sha256, token } from "./crypto";
+import { makeReferralCode } from "./credits";
 
 const scrypt = promisify(_scrypt) as (pw: string, salt: Buffer, len: number, opts: { N: number; r: number; p: number; maxmem: number }) => Promise<Buffer>;
 const PARAMS = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
@@ -52,10 +53,19 @@ export async function authRoutes(app: FastifyInstance, opts: { db: Db; secureCoo
   const strict = { config: { rateLimit: { max: 10, timeWindow: "1 minute" } } };
 
   app.post("/auth/register", strict, async (req, reply) => {
-    const body = Credentials.extend({ name: z.string().max(80).optional() }).parse(req.body);
+    const body = Credentials.extend({ name: z.string().max(80).optional(), referralCode: z.string().trim().max(20).optional() }).parse(req.body);
     const email = body.email.toLowerCase();
     if (await db.user.findUnique({ where: { email } })) return reply.status(409).send({ error: "email_taken", message: "An account with this email already exists" });
-    const user = await db.user.create({ data: { email, name: body.name, passwordHash: await hashPassword(body.password) } });
+    // A friend's code links the accounts; both get credits when this account's first order is delivered.
+    const referrer = body.referralCode ? await db.user.findUnique({ where: { referralCode: body.referralCode.toUpperCase() } }) : null;
+    if (body.referralCode && (!referrer || referrer.deletedAt)) return reply.status(400).send({ error: "invalid_referral_code", message: "This referral code doesn't exist" });
+    const passwordHash = await hashPassword(body.password);
+    let user = null;
+    for (let i = 0; !user && i < 8; i++) {
+      try { user = await db.user.create({ data: { email, name: body.name, passwordHash, referralCode: makeReferralCode(body.name || email), referredById: referrer?.id } }); }
+      catch (e) { if ((e as { code?: string }).code !== "P2002" || i === 7) throw e; } // referral code taken: draw another
+    }
+    if (!user) throw new Error("unreachable");
     // Orders placed earlier as a guest with this email are linked only after email verification (not built yet).
     await startSession(req, reply, user.id);
     await db.auditLog.create({ data: { actorId: user.id, action: "user.registered", ip: req.ip } });

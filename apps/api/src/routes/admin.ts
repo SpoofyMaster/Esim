@@ -19,6 +19,7 @@ export const PERMISSIONS = {
   toggleSupplier: ["ADMIN"],
   users: ["ADMIN"],
   audit: ["ADMIN"],
+  vouchers: ["ADMIN", "FINANCE"],
 } satisfies Record<string, Role[]>;
 export type Permission = keyof typeof PERMISSIONS;
 
@@ -212,5 +213,38 @@ export async function adminRoutes(app: FastifyInstance, opts: { db: Db; provisio
     });
     const more = rows.length > q.take;
     return { entries: rows.slice(0, q.take).map((l) => ({ id: l.id, action: l.action, target: l.target, actor: l.actor?.email ?? null, ip: l.ip, meta: l.meta, at: l.createdAt })), nextCursor: more ? rows[q.take - 1]!.id : null };
+  });
+
+  // Voucher codes that add credits to the account that redeems them (once per account).
+  app.get("/admin/vouchers", async (req, reply) => {
+    if (!guard(req, reply, "vouchers")) return;
+    const rows = await db.promotion.findMany({ where: { creditMinor: { not: null } }, orderBy: { code: "asc" }, take: 200 });
+    return { vouchers: rows.map((p) => ({ id: p.id, code: p.code, credit: { minor: p.creditMinor, currency: p.currency }, maxUses: p.maxUses, usedCount: p.usedCount, startsAt: p.startsAt, endsAt: p.endsAt, active: p.active })) };
+  });
+
+  app.post("/admin/vouchers", async (req, reply) => {
+    if (!guard(req, reply, "vouchers")) return;
+    const { CREDIT_RULES } = await import("../credits");
+    const b = z.object({
+      code: z.string().trim().regex(/^[A-Za-z0-9-]{3,40}$/, "Letters, digits and dashes only"),
+      creditMinor: z.number().int().min(1).max(100_000),
+      maxUses: z.number().int().min(1).max(1_000_000).nullable().default(null),
+      endsAt: z.coerce.date().nullable().default(null),
+    }).parse(req.body);
+    const code = b.code.toUpperCase();
+    if (await db.promotion.findUnique({ where: { code } })) return reply.status(409).send({ error: "code_taken", message: "This code already exists" });
+    const p = await db.promotion.create({ data: { code, creditMinor: b.creditMinor, currency: CREDIT_RULES.currency, maxUses: b.maxUses, endsAt: b.endsAt } });
+    await audit(req, "admin.voucher.create", `promotion:${p.id}`, { code, creditMinor: b.creditMinor, maxUses: b.maxUses });
+    return reply.status(201).send({ id: p.id, code });
+  });
+
+  app.patch("/admin/vouchers/:id", async (req, reply) => {
+    if (!guard(req, reply, "vouchers")) return;
+    const { id } = z.object({ id: z.string().min(10).max(40) }).parse(req.params);
+    const { active } = z.object({ active: z.boolean() }).parse(req.body);
+    const p = await db.promotion.update({ where: { id }, data: { active } }).catch(() => null);
+    if (!p) return reply.status(404).send({ error: "not_found", message: "Voucher not found" });
+    await audit(req, "admin.voucher.active", `promotion:${id}`, { active });
+    return { ok: true };
   });
 }

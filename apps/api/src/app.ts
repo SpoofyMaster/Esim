@@ -11,6 +11,7 @@ import type { Db } from "@bleusim/database";
 import { ZodError } from "zod";
 import { catalogRoutes } from "./routes/catalog";
 import { commerceRoutes } from "./routes/commerce";
+import { creditRoutes } from "./routes/credits";
 import type { EsimProvider } from "@bleusim/provider-adapters";
 import type { Sealer } from "./crypto";
 
@@ -34,6 +35,7 @@ export async function buildApp({ db, provider, sealer, webhookSecret, corsOrigin
   await app.register(commerceRoutes, { prefix: "/v1", db, provider, sealer, webhookSecret });
   await app.register(authRoutes, { prefix: "/v1", db, secureCookies: process.env.NODE_ENV === "production" });
   await app.register(accountRoutes, { prefix: "/v1", db, provider, sealer });
+  await app.register(creditRoutes, { prefix: "/v1", db });
   await app.register(adminRoutes, { prefix: "/v1", db, provisionOrder: createProvisioner({ db, provider, sealer }) });
   return app;
 }

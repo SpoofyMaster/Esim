@@ -89,6 +89,8 @@ model User {
   tickets          SupportTicket[]
   notifications    Notification[]
   auditLogs        AuditLog[]      @relation("Actor")
+  credits          CreditEntry[]
+  redemptions      PromotionRedemption[]
 }
 
 model Session {
@@ -209,7 +211,56 @@ model Promotion {
   startsAt    DateTime?
   endsAt      DateTime?
   active      Boolean   @default(true)
+  /// Voucher: redeeming the code adds this many credits (minor units, in `currency`) to the account.
+  creditMinor Int?
   orders      Order[]
+  redemptions PromotionRedemption[]
+  credits     CreditEntry[]
+}
+
+/// One redemption of a voucher code by one account (a code can be redeemed once per account).
+model PromotionRedemption {
+  id          String    @id @default(cuid())
+  promotionId String
+  promotion   Promotion @relation(fields: [promotionId], references: [id])
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@unique([promotionId, userId])
+}
+
+enum CreditKind {
+  REFERRAL_REWARD // the referrer, when a friend's first order is fulfilled
+  REFERRAL_WELCOME // the friend, on that same first order
+  CASHBACK
+  VOUCHER
+  SPEND // negative: credits used on an order
+  REFUND // credits given back when that order's payment failed
+  ADJUSTMENT
+}
+
+/// Credits ledger (in-app money). Positive rows are grants that expire; `remainingMinor` is what is left of a
+/// grant after spends (oldest expiry first). Balance = sum of remainingMinor of unexpired grants.
+model CreditEntry {
+  id             String     @id @default(cuid())
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind           CreditKind
+  amountMinor    Int
+  currency       String
+  remainingMinor Int        @default(0)
+  expiresAt      DateTime?
+  orderId        String?
+  order          Order?     @relation(fields: [orderId], references: [id])
+  promotionId    String?
+  promotion      Promotion? @relation(fields: [promotionId], references: [id])
+  /// For SPEND: which grants were used ([{ id, minor }]), so a failed payment can give exactly those back.
+  meta           Json?
+  createdAt      DateTime   @default(now())
+
+  @@unique([userId, kind, orderId])
+  @@index([userId, createdAt])
 }
 
 model Order {
@@ -222,6 +273,8 @@ model Order {
   currency       String
   subtotalMinor  Int
   discountMinor  Int         @default(0)
+  /// Credits used on this order (paid from the credits wallet, not by card).
+  creditsMinor   Int         @default(0)
   taxMinor       Int         @default(0)
   totalMinor     Int
   promotionId    String?
@@ -231,6 +284,7 @@ model Order {
   items          OrderItem[]
   payments       Payment[]
   refunds        Refund[]
+  credits        CreditEntry[]
   createdAt      DateTime    @default(now())
   updatedAt      DateTime    @updatedAt
 

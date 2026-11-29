@@ -1,6 +1,7 @@
 import type { Db } from "@bleusim/database";
 import { ProviderError, type EsimProvider } from "@bleusim/provider-adapters";
 import type { Sealer } from "./crypto";
+import { awardForOrder } from "./credits";
 
 /** Provisions every unprovisioned item of a paid order. Safe to call again: items already provisioned are skipped. */
 export function createProvisioner({ db, provider, sealer }: { db: Db; provider: EsimProvider; sealer: Sealer }) {
@@ -39,6 +40,8 @@ export function createProvisioner({ db, provider, sealer }: { db: Db; provider: 
       }
       await db.order.update({ where: { id: orderId }, data: { status: "FULFILLED" } });
       await db.auditLog.create({ data: { action: "order.fulfilled", target: orderId } });
+      // Cashback and referral credits; a failure here must not undo a delivered eSIM.
+      await awardForOrder(db, orderId).catch((e) => db.auditLog.create({ data: { action: "credits.award_failed", target: orderId, meta: { message: e instanceof Error ? e.message : String(e) } } }));
       return "FULFILLED";
     } catch (e) {
       await db.order.update({ where: { id: orderId }, data: { status: "PROVISIONING_FAILED" } });

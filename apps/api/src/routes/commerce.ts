@@ -7,6 +7,7 @@ import { z } from "zod";
 import type { Db } from "@bleusim/database";
 import type { EsimProvider } from "@bleusim/provider-adapters";
 import { hmac, sha256, token, verifyHmac, type Sealer } from "../crypto";
+import { CREDIT_RULES, refundSpend, spend } from "../credits";
 
 export interface CommerceDeps { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string }
 
@@ -14,6 +15,8 @@ const CheckoutBody = z.object({
   retailPlanId: z.string().min(3).max(80),
   email: z.email().max(254),
   idempotencyKey: z.string().min(16).max(80),
+  /** Signed-in buyers can pay part or all of the order with their credits. */
+  useCredits: z.boolean().optional(),
 });
 
 export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
@@ -31,17 +34,47 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
     const accessToken = token();
     const paymentRef = "sbxpay_" + token(12);
     const number = "BS-" + Date.now().toString(36).toUpperCase() + "-" + token(3).toUpperCase();
-    const order = await db.order.create({
-      data: {
-        number, email: body.email.toLowerCase(), currency: plan.currency, userId: req.user?.id ?? null,
-        subtotalMinor: plan.priceMinor, totalMinor: plan.priceMinor,
-        idempotencyKey: body.idempotencyKey, accessTokenHash: sha256(accessToken),
-        items: { create: { retailPlanId: plan.id, unitPriceMinor: plan.priceMinor, wholesaleMinor: plan.supplierPlan.wholesaleMinor, supplierId: plan.supplierPlan.supplierId } },
-        payments: { create: { provider: "sandbox", providerRef: paymentRef, status: "REQUIRES_ACTION", amountMinor: plan.priceMinor, currency: plan.currency } },
-      },
-    });
-    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, sandbox: true } } });
-    return reply.status(201).send({ orderId: order.id, orderNumber: number, accessToken, paymentRef, amount: { minor: plan.priceMinor, currency: plan.currency }, sandbox: true });
+    const userId = req.user?.id ?? null;
+    const canUseCredits = !!(body.useCredits && userId && plan.currency === CREDIT_RULES.currency);
+
+    // Order, credits spend and payment are written together, so credits are never taken without an order.
+    // With credits the transaction is serializable (two checkouts can't spend the same credits) and is retried
+    // when Postgres reports a conflict; without credits the default isolation is enough.
+    const createOrder = () => db.$transaction(async (tx) => {
+      const o = await tx.order.create({
+        data: {
+          number, email: body.email.toLowerCase(), currency: plan.currency, userId,
+          subtotalMinor: plan.priceMinor, totalMinor: plan.priceMinor,
+          idempotencyKey: body.idempotencyKey, accessTokenHash: sha256(accessToken),
+          items: { create: { retailPlanId: plan.id, unitPriceMinor: plan.priceMinor, wholesaleMinor: plan.supplierPlan.wholesaleMinor, supplierId: plan.supplierPlan.supplierId } },
+        },
+      });
+      const credits = canUseCredits ? await spend(tx, userId!, o.id, plan.priceMinor) : 0;
+      const total = plan.priceMinor - credits;
+      const paidByCredits = total === 0;
+      return tx.order.update({
+        where: { id: o.id },
+        data: {
+          creditsMinor: credits, totalMinor: total, ...(paidByCredits ? { status: "PAID" as const } : {}),
+          payments: { create: paidByCredits
+            ? { provider: "credits", providerRef: "credits_" + token(12), status: "SUCCEEDED", amountMinor: 0, currency: plan.currency }
+            : { provider: "sandbox", providerRef: paymentRef, status: "REQUIRES_ACTION", amountMinor: total, currency: plan.currency } },
+        },
+      });
+    }, canUseCredits ? { isolationLevel: "Serializable" } : undefined);
+    let order!: Awaited<ReturnType<typeof createOrder>>;
+    for (let attempt = 1; ; attempt++) {
+      try { order = await createOrder(); break; }
+      catch (e) { if ((e as { code?: string }).code !== "P2034" || attempt === 4) throw e; }
+    }
+    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, sandbox: true, creditsMinor: order.creditsMinor } } });
+
+    // Fully paid with credits: nothing to pay, the eSIM is issued right away.
+    if (order.totalMinor === 0) {
+      await provisionOrder(order.id);
+      return reply.status(201).send({ orderId: order.id, orderNumber: number, accessToken, paymentRef: null, paid: true, amount: { minor: 0, currency: plan.currency }, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: true });
+    }
+    return reply.status(201).send({ orderId: order.id, orderNumber: number, accessToken, paymentRef, paid: false, amount: { minor: order.totalMinor, currency: plan.currency }, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: true });
   });
 
   // Simulates the payment provider: the customer "pays" in the sandbox UI, the sandbox emits a signed webhook.
@@ -74,6 +107,7 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
         db.order.update({ where: { id: payment.orderId }, data: { status: "PAYMENT_FAILED" } }),
         db.webhookEvent.update({ where: { id: evt.id }, data: { processedAt: new Date() } }),
       ]);
+      await refundSpend(db, payment.orderId); // credits used on this order go back to the wallet
       return { received: true };
     }
 
@@ -95,6 +129,7 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
     return {
       id: order.id, number: order.number, status: order.status, email: order.email,
       total: { minor: order.totalMinor, currency: order.currency },
+      credits: { minor: order.creditsMinor, currency: order.currency },
       items: order.items.map((i) => ({
         plan: { id: i.retailPlanId, destination: i.retailPlan.destination.names, dataMb: i.retailPlan.supplierPlan.dataMb, validityDays: i.retailPlan.supplierPlan.validityDays, source: i.retailPlan.source },
         esim: i.esim ? { iccid: i.esim.iccid, isSandbox: i.esim.isSandbox, status: i.esim.status, lpa: sealer.open(i.esim.activationEncrypted) } : null,
