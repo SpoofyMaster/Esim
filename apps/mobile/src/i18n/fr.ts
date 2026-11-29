@@ -78,7 +78,15 @@ const fr: Dict = {
     "expires": "Expire le {date}",
     "notActivated": "Pas encore activée",
     "sandbox": "eSIM de test, pas une vraie ligne",
-    "install": "Détails d’installation"
+    "install": "Détails d’installation",
+    "status": {
+      "PROVISIONED": "Prête à installer",
+      "INSTALLED": "Installée",
+      "ACTIVE": "Active",
+      "DEPLETED": "Données épuisées",
+      "EXPIRED": "Expirée",
+      "SUSPENDED": "Suspendue"
+    }
   },
   "help": {
     "title": "Aide",
@@ -234,6 +242,23 @@ const fr: Dict = {
     "expires": "Expire le {date}",
     "expired": "Expirés",
     "order": "Commande {n}"
+  },
+  "install": {
+    "title": "Installer votre eSIM",
+    "oneTapIos": "Installer l’eSIM sur cet iPhone",
+    "oneTapAndroid": "Installer l’eSIM",
+    "oneTapBody": "Votre téléphone la configure en quelques touches. Utilisez le Wi-Fi.",
+    "androidCopied": "Code d’activation copié. Dans Réglages, ouvrez SIM → Ajouter une eSIM → Utiliser un code, puis collez-le.",
+    "otherDevice": "Installation sur un autre appareil ? Scannez ce QR code avec celui-ci.",
+    "manualTitle": "Ou saisissez les informations manuellement",
+    "smdp": "Adresse SM-DP+",
+    "code": "Code d’activation",
+    "copy": "Copier",
+    "copied": "Copié",
+    "sandbox": "eSIM de test : elle ne peut pas être installée sur un vrai téléphone.",
+    "oldIos": "Cet iPhone ne peut pas l’installer en une touche (iOS 17.4 ou plus récent requis). Scannez le QR code depuis un autre écran ou saisissez les informations manuellement.",
+    "steps": "Guide pas à pas",
+    "loadError": "Impossible de charger les informations de votre eSIM. Vérifiez votre connexion et réessayez."
   }
 };
 export default fr;

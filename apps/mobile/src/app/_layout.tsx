@@ -43,6 +43,7 @@ function Root() {
         <Stack.Screen name="guide" />
         <Stack.Screen name="credits-info" options={{ presentation: "modal" }} />
         <Stack.Screen name="credits-history" />
+        <Stack.Screen name="install/[id]" options={{ presentation: "modal" }} />
         <Stack.Screen name="checkout" />
         <Stack.Screen name="order/[id]" options={{ gestureEnabled: false }} />
       </Stack>

@@ -78,7 +78,15 @@ const de: Dict = {
     "expires": "Läuft ab am {date}",
     "notActivated": "Noch nicht aktiviert",
     "sandbox": "Test-eSIM, keine echte Leitung",
-    "install": "Installationsdetails"
+    "install": "Installationsdetails",
+    "status": {
+      "PROVISIONED": "Bereit zur Installation",
+      "INSTALLED": "Installiert",
+      "ACTIVE": "Aktiv",
+      "DEPLETED": "Daten aufgebraucht",
+      "EXPIRED": "Abgelaufen",
+      "SUSPENDED": "Gesperrt"
+    }
   },
   "help": {
     "title": "Hilfe",
@@ -234,6 +242,23 @@ const de: Dict = {
     "expires": "Verfällt am {date}",
     "expired": "Verfallen",
     "order": "Bestellung {n}"
+  },
+  "install": {
+    "title": "eSIM installieren",
+    "oneTapIos": "eSIM auf diesem iPhone installieren",
+    "oneTapAndroid": "eSIM installieren",
+    "oneTapBody": "Dein Telefon richtet sie mit wenigen Tippern ein. Nutze WLAN.",
+    "androidCopied": "Aktivierungscode kopiert. Öffne in den Einstellungen SIMs → eSIM hinzufügen → Stattdessen Code verwenden und füge ihn ein.",
+    "otherDevice": "Auf einem anderen Gerät installieren? Scanne diesen QR-Code damit.",
+    "manualTitle": "Oder gib die Daten manuell ein",
+    "smdp": "SM-DP+-Adresse",
+    "code": "Aktivierungscode",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "sandbox": "Test-eSIM: Sie lässt sich nicht auf einem echten Telefon installieren.",
+    "oldIos": "Dieses iPhone kann sie nicht mit einem Tipp installieren (iOS 17.4 oder neuer nötig). Scanne den QR-Code von einem anderen Bildschirm oder gib die Daten manuell ein.",
+    "steps": "Schritt-für-Schritt-Anleitung",
+    "loadError": "Deine eSIM-Daten konnten nicht geladen werden. Prüfe deine Verbindung und versuch es erneut."
   }
 };
 export default de;

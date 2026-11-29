@@ -78,7 +78,15 @@ const es: Dict = {
     "expires": "Caduca el {date}",
     "notActivated": "Aún no activada",
     "sandbox": "eSIM de prueba, no es una línea real",
-    "install": "Datos de instalación"
+    "install": "Datos de instalación",
+    "status": {
+      "PROVISIONED": "Lista para instalar",
+      "INSTALLED": "Instalada",
+      "ACTIVE": "Activa",
+      "DEPLETED": "Datos agotados",
+      "EXPIRED": "Caducada",
+      "SUSPENDED": "Suspendida"
+    }
   },
   "help": {
     "title": "Ayuda",
@@ -234,6 +242,23 @@ const es: Dict = {
     "expires": "Caduca el {date}",
     "expired": "Caducados",
     "order": "Pedido {n}"
+  },
+  "install": {
+    "title": "Instala tu eSIM",
+    "oneTapIos": "Instalar la eSIM en este iPhone",
+    "oneTapAndroid": "Instalar la eSIM",
+    "oneTapBody": "Tu teléfono la configura en unos toques. Usa wifi.",
+    "androidCopied": "Código de activación copiado. En Ajustes, abre SIM → Añadir eSIM → Usar un código y pégalo.",
+    "otherDevice": "¿Instalas en otro dispositivo? Escanea este código QR con él.",
+    "manualTitle": "O introduce los datos manualmente",
+    "smdp": "Dirección SM-DP+",
+    "code": "Código de activación",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "sandbox": "eSIM de prueba: no se puede instalar en un teléfono real.",
+    "oldIos": "Este iPhone no puede instalarla con un toque (necesita iOS 17.4 o posterior). Escanea el código QR desde otra pantalla o introduce los datos manualmente.",
+    "steps": "Guía paso a paso",
+    "loadError": "No hemos podido cargar los datos de tu eSIM. Revisa la conexión e inténtalo de nuevo."
   }
 };
 export default es;

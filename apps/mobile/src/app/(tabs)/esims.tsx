@@ -2,12 +2,10 @@ import { useCallback, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import * as WebBrowser from "expo-web-browser";
 import { Screen } from "@/components/Screen";
 import { Badge, Button, Card, Flag, IconBubble, Txt } from "@/components/ui";
 import { useAsync } from "@/lib/catalog";
 import { api, useSession } from "@/lib/session";
-import { WEB_URL } from "@/lib/config";
 import { C, R } from "@/lib/theme";
 import { fmt, intlLocale, useI18n } from "@/i18n";
 import type { Locale } from "@bleusim/geospatial";
@@ -48,7 +46,7 @@ export default function Esims() {
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
               {e.destination.kind === "COUNTRY" ? <Flag iso={e.destination.id.toUpperCase()} size={34} /> : <IconBubble name="globe" size={34} />}
               <Txt v="h3" style={{ color: "#fff", flex: 1 }}>{name}</Txt>
-              <Badge text={e.status} tone="green" />
+              <Badge text={t.esims.status[e.status as keyof typeof t.esims.status] ?? e.status} tone={e.status === "EXPIRED" || e.status === "DEPLETED" || e.status === "SUSPENDED" ? "amber" : "green"} />
             </View>
             <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 18 }}>
               <Txt v="small" style={{ color: "rgba(255,255,255,0.85)" }}>{t.esims.remaining}</Txt>
@@ -59,7 +57,7 @@ export default function Esims() {
               {e.expiresAt ? fmt(t.esims.expires, { date: new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(new Date(e.expiresAt)) }) : t.esims.notActivated}
             </Txt>
             {e.isSandbox && <Txt v="caption" style={{ color: "#FFE3F1", marginTop: 6 }}>{t.esims.sandbox}</Txt>}
-            <Button title={t.esims.install} kind="ghost" style={{ marginTop: 14, backgroundColor: "#fff", height: 46 }} onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/account`)} />
+            <Button title={t.esims.install} kind="ghost" style={{ marginTop: 14, backgroundColor: "#fff", height: 46 }} onPress={() => router.push({ pathname: "/install/[id]", params: { id: e.id } })} />
           </LinearGradient>
         );
       })}
