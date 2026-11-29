@@ -1,0 +1,32 @@
+# BLEUSIM API on a VPS: Postgres + API + Caddy (automatic HTTPS for api.bleusim.com).
+# Usage (on the server, in this folder): cp .env.example .env && edit .env && docker compose up -d --build
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bleusim
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: bleusim
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U bleusim"], interval: 5s, timeout: 5s, retries: 10 }
+
+  api:
+    build: { context: ../.., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://bleusim:${POSTGRES_PASSWORD}@db:5432/bleusim
+      PORT: "4000"
+    depends_on: { db: { condition: service_healthy } }
+    expose: ["4000"]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { API_DOMAIN: "${API_DOMAIN:-api.bleusim.com}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
+    depends_on: [api]
+
+volumes: { pgdata: {}, caddy_data: {}, caddy_config: {} }

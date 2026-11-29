@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/out
+**/dist
+**/.expo
+apps/web
+apps/mobile
+research
+documentation
+assets
+tests
+**/.env
+**/.env.*
+.git
