@@ -20,15 +20,15 @@ async function call<T>(path: string, init?: { method?: string; json?: unknown })
   return data as T;
 }
 
-interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean) => Promise<void>; signOut: () => Promise<void> }
+interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void> }
 const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {} });
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => { call<{ user: User }>("/me").then((d) => setUser(d.user)).catch(() => {}).finally(() => setReady(true)); }, []);
-  const signIn = useCallback(async (email: string, password: string, register = false) => {
-    const d = await call<{ user: User }>(register ? "/auth/register" : "/auth/login", { method: "POST", json: { email, password } });
+  const signIn = useCallback(async (email: string, password: string, register = false, referralCode?: string) => {
+    const d = await call<{ user: User }>(register ? "/auth/register" : "/auth/login", { method: "POST", json: { email, password, ...(register && referralCode ? { referralCode } : {}) } });
     setUser(d.user);
   }, []);
   const signOut = useCallback(async () => { await call("/auth/logout", { method: "POST" }).catch(() => {}); setUser(null); }, []);

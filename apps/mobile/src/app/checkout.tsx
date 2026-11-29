@@ -1,13 +1,14 @@
 // In-app checkout: plan summary, delivery email, sandbox payment through the BLEUSIM API, then the order QR.
 // If the API can't be reached the Pay button explains it: no fake orders.
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Badge, Button, Flag, IconBubble, Tap, Txt } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { catalog, destName, formatPrice, useAsync } from "@/lib/catalog";
 import { api, OfflineError, useSession } from "@/lib/session";
+import { DEFAULT_RULES, getCredits, money } from "@/lib/credits";
 import { C, R, shadow } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
 
@@ -27,6 +28,13 @@ export default function Checkout() {
   const [error, setError] = useState<string | null>(null);
   const [idem] = useState(newKey);
   const valid = EMAIL.test(email.trim());
+  // Credits wallet (signed-in buyers): on by default when there is a balance in the plan's currency.
+  const wallet = useAsync(() => (user ? getCredits().catch(() => null) : Promise.resolve(null)), [user?.id]);
+  const [useCredits, setUseCredits] = useState(true);
+  const priceMinor = plan ? Math.round(plan.price.amount * 100) : 0;
+  const available = wallet.data && plan && wallet.data.balance.currency === plan.price.currency ? wallet.data.balance.minor : 0;
+  const creditsUsed = useCredits ? Math.min(available, priceMinor) : 0;
+  const toPayMinor = priceMinor - creditsUsed;
   const isCountry = !dest.startsWith("region:") && dest !== "global";
 
   async function pay() {
@@ -34,8 +42,9 @@ export default function Checkout() {
     if (!valid || !plan) return;
     setBusy(true); setError(null);
     try {
-      const o = await api<{ orderId: string; accessToken: string; paymentRef: string }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, email: email.trim(), idempotencyKey: idem } });
-      await api(`/sandbox/payments/${o.paymentRef}/complete`, { method: "POST", json: { outcome: "succeeded" } });
+      const o = await api<{ orderId: string; accessToken: string; paymentRef: string | null; paid?: boolean }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, email: email.trim(), idempotencyKey: idem, useCredits: creditsUsed > 0 } });
+      // Fully covered by credits: the order is already paid and the eSIM issued.
+      if (!o.paid && o.paymentRef) await api(`/sandbox/payments/${o.paymentRef}/complete`, { method: "POST", json: { outcome: "succeeded" } });
       router.replace({ pathname: "/order/[id]", params: { id: o.orderId, token: o.accessToken } });
     } catch (e) {
       setError(e instanceof OfflineError ? t.checkout.offline : t.checkout.failed);
@@ -77,6 +86,26 @@ export default function Checkout() {
               <Txt v="caption" style={touched && !valid ? { color: "#E5484D" } : undefined}>{touched && !valid ? t.checkout.emailInvalid : t.checkout.emailHint}</Txt>
             </View>
 
+            {available > 0 && (
+              <View style={s.card}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <View style={{ flex: 1 }}>
+                    <Txt v="label">{t.checkout.useCredits}</Txt>
+                    <Txt v="small">{fmt(t.checkout.creditsAvailable, { amount: money(available, plan.price.currency, locale) })}</Txt>
+                  </View>
+                  <Switch value={useCredits} onValueChange={setUseCredits} accessibilityLabel={t.checkout.useCredits} trackColor={{ true: C.blue }} />
+                </View>
+                {creditsUsed > 0 && (
+                  <>
+                    <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.border }} />
+                    <View style={s.line}><Txt v="small">{t.checkout.credits}</Txt><Txt v="label" style={{ color: "#0E7A4A" }}>{`−${money(creditsUsed, plan.price.currency, locale)}`}</Txt></View>
+                    <View style={s.line}><Txt v="label">{t.checkout.toPay}</Txt><Txt v="h3">{money(toPayMinor, plan.price.currency, locale)}</Txt></View>
+                  </>
+                )}
+              </View>
+            )}
+            {!user && <Txt v="small" style={{ color: C.ink2 }}>{fmt(t.checkout.signInForCredits, { percent: DEFAULT_RULES.cashbackPercent })}</Txt>}
+
             <View style={s.note}><Icon name="info" size={18} color={C.amberInk} /><Txt v="small" style={{ flex: 1, color: C.amberInk }}>{t.checkout.sandboxPayment}</Txt></View>
             {error && <View style={[s.note, { backgroundColor: "#FDECEC" }]}><Icon name="info" size={18} color="#B4232A" /><Txt v="small" style={{ flex: 1, color: "#B4232A" }}>{error}</Txt></View>}
             <Txt v="caption">{t.checkout.legal}</Txt>
@@ -85,7 +114,7 @@ export default function Checkout() {
       </ScrollView>
       {plan && (
         <View style={[s.footer, { paddingBottom: insets.bottom + 12 }]}>
-          <Button title={busy ? t.checkout.processing : fmt(t.checkout.pay, { price: formatPrice(plan.price.amount, plan.price.currency, locale) })} loading={busy} onPress={pay} />
+          <Button title={busy ? t.checkout.processing : toPayMinor === 0 ? t.checkout.payWithCredits : fmt(t.checkout.pay, { price: money(toPayMinor, plan.price.currency, locale) })} loading={busy} onPress={pay} />
         </View>
       )}
     </KeyboardAvoidingView>
@@ -97,6 +126,7 @@ const s = StyleSheet.create({
   round: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.card, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.border },
   card: { backgroundColor: C.card, borderRadius: R.lg, padding: 18, gap: 14, ...shadow.card },
   input: { height: 54, borderRadius: R.md, backgroundColor: C.card, borderWidth: 1.5, borderColor: C.border, paddingHorizontal: 16, fontSize: 16, color: C.ink },
+  line: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   note: { flexDirection: "row", gap: 10, alignItems: "flex-start", backgroundColor: C.amberSoft, borderRadius: R.md, padding: 14 },
   footer: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: "rgba(244,247,252,0.97)", borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.border },
 });

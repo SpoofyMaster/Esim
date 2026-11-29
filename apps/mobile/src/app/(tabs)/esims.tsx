@@ -1,5 +1,6 @@
+import { useCallback, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import * as WebBrowser from "expo-web-browser";
 import { Screen } from "@/components/Screen";
@@ -16,7 +17,10 @@ interface Esim { id: string; status: string; isSandbox: boolean; destination: { 
 export default function Esims() {
   const { t, locale } = useI18n();
   const { user, ready } = useSession();
-  const esims = useAsync(() => (user ? api<{ esims: Esim[] }>("/me/esims").then((d) => d.esims) : Promise.resolve([])), [user?.id]);
+  // Refetched every time the tab is shown, so a just-bought eSIM appears without restarting the app.
+  const [visits, setVisits] = useState(0);
+  useFocusEffect(useCallback(() => { setVisits((n) => n + 1); }, []));
+  const esims = useAsync(() => (user ? api<{ esims: Esim[] }>("/me/esims").then((d) => d.esims) : Promise.resolve([])), [user?.id, visits]);
   const gb = (mb: number) => `${(mb / 1024).toFixed(mb >= 10240 ? 0 : 1)} GB`;
 
   if (!ready) return <Screen title={t.esims.title}><ActivityIndicator color={C.blue} /></Screen>;

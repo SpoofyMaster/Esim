@@ -7,9 +7,10 @@ import { Icon, type IconName } from "./Icon";
 import { Tap, Txt } from "./ui";
 
 // Floating pill tab bar.
-const ITEMS: Record<string, { icon: IconName; key: "home" | "esims" | "help" | "profile" }> = {
+const ITEMS: Record<string, { icon: IconName; key: "home" | "esims" | "credits" | "help" | "profile" }> = {
   index: { icon: "home", key: "home" },
   esims: { icon: "sim", key: "esims" },
+  credits: { icon: "wallet", key: "credits" },
   help: { icon: "help", key: "help" },
   profile: { icon: "user", key: "profile" },
 };
@@ -29,7 +30,7 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
               onPress={() => { if (!active) navigateToTab(route.key); }}
               style={[s.item, active && s.active]}>
               <Icon name={item.icon} size={23} color={active ? C.blue : C.ink2} stroke={active ? 2.2 : 1.9} />
-              <Txt v="caption" numberOfLines={1} style={{ color: active ? C.blue : C.ink2, fontSize: 11.5, marginTop: 2 }}>{t.tabs[item.key]}</Txt>
+              <Txt v="caption" numberOfLines={1} style={{ color: active ? C.blue : C.ink2, fontSize: 11, marginTop: 2 }}>{t.tabs[item.key]}</Txt>
             </Tap>
           );
         })}
@@ -39,8 +40,8 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
 }
 
 const s = StyleSheet.create({
-  wrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 18 },
+  wrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 12 },
   bar: { flexDirection: "row", backgroundColor: "rgba(255,255,255,0.97)", borderRadius: R.pill, padding: 6, borderWidth: 1, borderColor: C.border, ...shadow.float },
-  item: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 8, borderRadius: R.pill },
+  item: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 8, paddingHorizontal: 2, borderRadius: R.pill },
   active: { backgroundColor: C.blueSoft },
 });

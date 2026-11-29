@@ -9,6 +9,9 @@ export async function creditRoutes(app: FastifyInstance, opts: { db: Db }) {
   const { db } = opts;
   const strict = { config: { rateLimit: { max: 10, timeWindow: "1 minute" } } };
 
+  // Public: the amounts shown to visitors before they sign in.
+  app.get("/credits/rules", async () => ({ rules: CREDIT_RULES }));
+
   app.get("/me/credits", async (req, reply) => {
     const me = requireUser(req, reply); if (!me) return;
     const user = await db.user.findUniqueOrThrow({ where: { id: me.id } });

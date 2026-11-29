@@ -29,6 +29,15 @@ const P: Record<string, React.ReactNode> = {
   doc: <><Path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><Path d="M9 12h6M9 16h6" /></>,
   plus: <Path d="M12 5v14M5 12h14" />,
   bolt: <Path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />,
+  wallet: <><Path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" /><Rect x="3.5" y="8" width="17" height="11" rx="2.5" /><Path d="M16.5 13.5h.01" /></>,
+  gift: <><Rect x="3.5" y="9" width="17" height="11" rx="2" /><Path d="M3.5 13h17M12 9v11" /><Path d="M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9Zm0 0c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9Z" /></>,
+  copy: <><Rect x="8.5" y="8.5" width="11" height="11" rx="2" /><Path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" /></>,
+  qr: <><Rect x="4" y="4" width="6" height="6" rx="1" /><Rect x="14" y="4" width="6" height="6" rx="1" /><Rect x="4" y="14" width="6" height="6" rx="1" /><Path d="M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2" /></>,
+  share: <><Path d="M12 15V4M8 8l4-4 4 4" /><Path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1" /></>,
+  userPlus: <><Circle cx="10" cy="8" r="4" /><Path d="M3 21a7 7 0 0 1 12.5-4.3M19 14v6M16 17h6" /></>,
+  clock: <><Circle cx="12" cy="12" r="9" /><Path d="M12 7v5l3 2" /></>,
+  percent: <><Path d="M19 5 5 19" /><Circle cx="7" cy="7" r="2.5" /><Circle cx="17" cy="17" r="2.5" /></>,
+  chevronDown: <Path d="m6 9 6 6 6-6" />,
 };
 export type IconName = keyof typeof P;
 export function Icon({ name, size = 24, color = "#0D1526", stroke = 1.9 }: { name: IconName; size?: number; color?: string; stroke?: number }) {
