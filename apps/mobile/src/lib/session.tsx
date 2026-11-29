@@ -20,8 +20,8 @@ async function call<T>(path: string, init?: { method?: string; json?: unknown })
   return data as T;
 }
 
-interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void>; deleteAccount: () => Promise<void> }
-const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {}, deleteAccount: async () => {} });
+interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void>; deleteAccount: () => Promise<void>; signInSocial: (provider: "apple" | "google", idToken: string, name?: string) => Promise<void> }
+const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {}, deleteAccount: async () => {}, signInSocial: async () => {} });
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -34,7 +34,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async () => { await call("/auth/logout", { method: "POST" }).catch(() => {}); setUser(null); }, []);
   /** Permanently deletes the account on the server (throws if it can't), then forgets the session here. */
   const deleteAccount = useCallback(async () => { await call("/me", { method: "DELETE", json: { confirm: true } }); setUser(null); }, []);
-  return <Session.Provider value={{ user, ready, signIn, signOut, deleteAccount }}>{children}</Session.Provider>;
+  /** Apple / Google: the provider's ID token is verified by the API, which signs the person in (or creates the account). */
+  const signInSocial = useCallback(async (provider: "apple" | "google", idToken: string, name?: string) => {
+    const d = await call<{ user: User }>(`/auth/${provider}`, { method: "POST", json: { idToken, ...(name ? { name } : {}) } });
+    setUser(d.user);
+  }, []);
+  return <Session.Provider value={{ user, ready, signIn, signOut, deleteAccount, signInSocial }}>{children}</Session.Provider>;
 }
 export const useSession = () => useContext(Session);
 export const api = call;

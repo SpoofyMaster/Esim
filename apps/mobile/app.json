@@ -42,7 +42,8 @@
             ]
           }
         ]
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -83,7 +84,8 @@
           "merchantIdentifier": "merchant.com.bleusim.app",
           "enableGooglePay": true
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "scheme": "bleusim",
     "backgroundColor": "#F4F7FC",

@@ -4,6 +4,7 @@ import Constants from "expo-constants";
 import * as WebBrowser from "expo-web-browser";
 import Svg, { Path } from "react-native-svg";
 import { Screen } from "@/components/Screen";
+import { AppleSignInButton, useAppleSignInAvailable } from "@/components/AppleSignIn";
 import { Badge, Button, Card, IconBubble, RowCard, SandboxNote, Tap, Txt } from "@/components/ui";
 import { Icon, Logo } from "@/components/Icon";
 import { useSession } from "@/lib/session";
@@ -17,6 +18,7 @@ const Google = () => <Svg width={20} height={20} viewBox="0 0 24 24"><Path d="M2
 export default function Profile() {
   const { t, locale, setLocale } = useI18n();
   const { user, signOut, deleteAccount } = useSession();
+  const appleOk = useAppleSignInAvailable();
   const web = (path: string) => WebBrowser.openBrowserAsync(`${WEB_URL}${locale === "en" ? "" : `/${locale}`}${path}`);
 
   function confirmDelete() {
@@ -41,7 +43,7 @@ export default function Profile() {
         <View style={{ alignItems: "center", paddingTop: 48, gap: 14 }}>
           <Logo size={64} />
           <Txt v="title" style={{ textAlign: "center", marginVertical: 18 }}>{t.profile.signInTitle}</Txt>
-          <SocialButton icon={<Apple />} title={t.profile.apple} soon={t.common.soon} />
+          {appleOk ? <AppleSignInButton /> : Platform.OS === "ios" ? <SocialButton icon={<Apple />} title={t.profile.apple} soon={t.common.soon} /> : null}
           <SocialButton icon={<Google />} title={t.profile.google} soon={t.common.soon} />
           <Button title={t.profile.email} kind="primary" icon={<Icon name="mail" size={20} color="#fff" />} onPress={() => router.push("/signin")} style={{ alignSelf: "stretch" }} />
           <Txt v="small" style={{ textAlign: "center", marginTop: 6 }}>{t.profile.legal}</Txt>
@@ -72,7 +74,7 @@ export default function Profile() {
   );
 }
 
-/** Apple / Google sign-in need provider setup first, so these are shown but disabled. */
+/** Google sign-in (and Apple where it isn't available) need provider setup first, so they are shown but disabled. */
 function SocialButton({ icon, title, soon }: { icon: React.ReactNode; title: string; soon: string }) {
   return (
     <View accessibilityRole="button" accessibilityState={{ disabled: true }} accessibilityLabel={`${title}, ${soon}`} style={s.social}>

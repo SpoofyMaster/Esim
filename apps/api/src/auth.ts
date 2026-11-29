@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { Db } from "@bleusim/database";
 import { sha256, token } from "./crypto";
 import { makeReferralCode } from "./credits";
+import { SocialNotConfigured, type SocialVerifier } from "./social";
 
 const scrypt = promisify(_scrypt) as (pw: string, salt: Buffer, len: number, opts: { N: number; r: number; p: number; maxmem: number }) => Promise<Buffer>;
 const PARAMS = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
@@ -41,7 +42,7 @@ export function installUserResolver(app: FastifyInstance, db: Db) {
   });
 }
 
-export async function authRoutes(app: FastifyInstance, opts: { db: Db; secureCookies: boolean }) {
+export async function authRoutes(app: FastifyInstance, opts: { db: Db; secureCookies: boolean; social?: SocialVerifier }) {
   const { db } = opts;
 
   async function startSession(req: FastifyRequest, reply: FastifyReply, userId: string) {
@@ -80,6 +81,39 @@ export async function authRoutes(app: FastifyInstance, opts: { db: Db; secureCoo
     await startSession(req, reply, user.id);
     await db.auditLog.create({ data: { actorId: user.id, action: "user.login", ip: req.ip } });
     return { user: { id: user.id, email: user.email, name: user.name } };
+  });
+
+  // Sign in with Apple / Google. Finds the account linked to this provider identity; otherwise links the account
+  // with the same (provider-verified) email; otherwise creates one. Apple shares the name only on first sign-in.
+  app.post("/auth/:provider", strict, async (req, reply) => {
+    const { provider } = z.object({ provider: z.enum(["apple", "google"]) }).parse(req.params);
+    const body = z.object({ idToken: z.string().min(20).max(8000), name: z.string().max(80).optional(), referralCode: z.string().trim().max(20).optional() }).parse(req.body);
+    if (!opts.social) return reply.status(503).send({ error: "not_configured", message: "This sign-in method isn't available yet" });
+    let id;
+    try { id = await opts.social.verify(provider, body.idToken); }
+    catch (e) {
+      if (e instanceof SocialNotConfigured) return reply.status(503).send({ error: "not_configured", message: "This sign-in method isn't available yet" });
+      return reply.status(401).send({ error: "invalid_token", message: "Sign-in couldn't be verified. Please try again." });
+    }
+    const linked = await db.oAuthAccount.findUnique({ where: { provider_providerAccountId: { provider, providerAccountId: id.sub } }, include: { user: true } });
+    let user = linked && !linked.user.deletedAt ? linked.user : null;
+    if (!user) {
+      if (!id.email || !id.emailVerified) return reply.status(400).send({ error: "email_required", message: "We need a verified email to create your account" });
+      const existing = await db.user.findUnique({ where: { email: id.email } });
+      if (existing?.deletedAt) return reply.status(409).send({ error: "email_taken", message: "This email can't be used" });
+      if (existing) user = existing;
+      else {
+        const referrer = body.referralCode ? await db.user.findUnique({ where: { referralCode: body.referralCode.toUpperCase() } }) : null;
+        for (let i = 0; !user && i < 8; i++) {
+          try { user = await db.user.create({ data: { email: id.email, name: body.name, emailVerifiedAt: new Date(), referralCode: makeReferralCode(body.name || id.email), referredById: referrer && !referrer.deletedAt ? referrer.id : undefined } }); }
+          catch (e) { if ((e as { code?: string }).code !== "P2002" || i === 7) throw e; }
+        }
+      }
+      await db.oAuthAccount.upsert({ where: { provider_providerAccountId: { provider, providerAccountId: id.sub } }, update: { userId: user!.id }, create: { provider, providerAccountId: id.sub, userId: user!.id } });
+    }
+    await startSession(req, reply, user!.id);
+    await db.auditLog.create({ data: { actorId: user!.id, action: `user.login.${provider}`, ip: req.ip } });
+    return { user: { id: user!.id, email: user!.email, name: user!.name } };
   });
 
   app.post("/auth/logout", async (req, reply) => {

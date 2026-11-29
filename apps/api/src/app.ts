@@ -15,10 +15,11 @@ import { creditRoutes } from "./routes/credits";
 import type { EsimProvider } from "@bleusim/provider-adapters";
 import type { Sealer } from "./crypto";
 import type { PaymentGateway } from "./payments";
+import type { SocialVerifier } from "./social";
 
-export interface AppOptions { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway; corsOrigins?: string[]; logger?: boolean }
+export interface AppOptions { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway; social?: SocialVerifier; corsOrigins?: string[]; logger?: boolean }
 
-export async function buildApp({ db, provider, sealer, webhookSecret, payments, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
+export async function buildApp({ db, provider, sealer, webhookSecret, payments, social, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
   const app = Fastify({ logger, trustProxy: true, bodyLimit: 256 * 1024 });
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cors, { origin: corsOrigins, credentials: true });
@@ -34,7 +35,7 @@ export async function buildApp({ db, provider, sealer, webhookSecret, payments, 
   });
   await app.register(catalogRoutes, { prefix: "/v1", db });
   await app.register(commerceRoutes, { prefix: "/v1", db, provider, sealer, webhookSecret, payments });
-  await app.register(authRoutes, { prefix: "/v1", db, secureCookies: process.env.NODE_ENV === "production" });
+  await app.register(authRoutes, { prefix: "/v1", db, secureCookies: process.env.NODE_ENV === "production", social });
   await app.register(accountRoutes, { prefix: "/v1", db, provider, sealer });
   await app.register(creditRoutes, { prefix: "/v1", db });
   await app.register(adminRoutes, { prefix: "/v1", db, provisionOrder: createProvisioner({ db, provider, sealer }) });
