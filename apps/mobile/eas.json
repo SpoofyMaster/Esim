@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.bleusim.com",
+        "EXPO_PUBLIC_WEB_URL": "https://www.bleusim.com"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "preview-simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "production": {
+      "channel": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.bleusim.com",
+        "EXPO_PUBLIC_WEB_URL": "https://www.bleusim.com"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

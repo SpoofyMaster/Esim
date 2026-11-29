@@ -14,10 +14,11 @@ import { commerceRoutes } from "./routes/commerce";
 import { creditRoutes } from "./routes/credits";
 import type { EsimProvider } from "@bleusim/provider-adapters";
 import type { Sealer } from "./crypto";
+import type { PaymentGateway } from "./payments";
 
-export interface AppOptions { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; corsOrigins?: string[]; logger?: boolean }
+export interface AppOptions { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway; corsOrigins?: string[]; logger?: boolean }
 
-export async function buildApp({ db, provider, sealer, webhookSecret, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
+export async function buildApp({ db, provider, sealer, webhookSecret, payments, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
   const app = Fastify({ logger, trustProxy: true, bodyLimit: 256 * 1024 });
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cors, { origin: corsOrigins, credentials: true });
@@ -32,7 +33,7 @@ export async function buildApp({ db, provider, sealer, webhookSecret, corsOrigin
     reply.status(status).send({ error: status >= 500 ? "internal_error" : err.code ?? "bad_request", message: status >= 500 ? "Something went wrong" : err.message });
   });
   await app.register(catalogRoutes, { prefix: "/v1", db });
-  await app.register(commerceRoutes, { prefix: "/v1", db, provider, sealer, webhookSecret });
+  await app.register(commerceRoutes, { prefix: "/v1", db, provider, sealer, webhookSecret, payments });
   await app.register(authRoutes, { prefix: "/v1", db, secureCookies: process.env.NODE_ENV === "production" });
   await app.register(accountRoutes, { prefix: "/v1", db, provider, sealer });
   await app.register(creditRoutes, { prefix: "/v1", db });

@@ -9,6 +9,7 @@ import { Icon } from "@/components/Icon";
 import { catalog, destName, formatPrice, useAsync } from "@/lib/catalog";
 import { api, OfflineError, useSession } from "@/lib/session";
 import { DEFAULT_RULES, getCredits, money } from "@/lib/credits";
+import { payWithStripe } from "@/lib/payments";
 import { C, R, shadow } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
 
@@ -26,7 +27,7 @@ export default function Checkout() {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [idem] = useState(newKey);
+  const [idem, setIdem] = useState(newKey);
   const valid = EMAIL.test(email.trim());
   // Credits wallet (signed-in buyers): on by default when there is a balance in the plan's currency.
   const wallet = useAsync(() => (user ? getCredits().catch(() => null) : Promise.resolve(null)), [user?.id]);
@@ -42,9 +43,19 @@ export default function Checkout() {
     if (!valid || !plan) return;
     setBusy(true); setError(null);
     try {
-      const o = await api<{ orderId: string; accessToken: string; paymentRef: string | null; paid?: boolean }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, email: email.trim(), idempotencyKey: idem, useCredits: creditsUsed > 0 } });
-      // Fully covered by credits: the order is already paid and the eSIM issued.
-      if (!o.paid && o.paymentRef) await api(`/sandbox/payments/${o.paymentRef}/complete`, { method: "POST", json: { outcome: "succeeded" } });
+      const o = await api<{ orderId: string; accessToken: string; paymentRef: string | null; paid?: boolean; paymentProvider?: string; clientSecret?: string; publishableKey?: string | null; amount: { currency: string } }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, email: email.trim(), idempotencyKey: idem, useCredits: creditsUsed > 0 } });
+      if (o.paymentProvider === "stripe" && o.clientSecret && o.publishableKey) {
+        // Card / Apple Pay / Google Pay. The order screen then waits for Stripe's webhook to confirm and issue the eSIM.
+        const r = await payWithStripe({ clientSecret: o.clientSecret, publishableKey: o.publishableKey, email: email.trim(), currency: o.amount.currency });
+        if (!r.ok) {
+          setIdem(newKey()); // a retry starts a fresh order; this one stays unpaid
+          if (!r.canceled) setError(t.checkout.failed);
+          return;
+        }
+      } else if (!o.paid && o.paymentRef) {
+        // Sandbox payment (no Stripe keys configured). Fully covered by credits: already paid, nothing to do.
+        await api(`/sandbox/payments/${o.paymentRef}/complete`, { method: "POST", json: { outcome: "succeeded" } });
+      }
       router.replace({ pathname: "/order/[id]", params: { id: o.orderId, token: o.accessToken } });
     } catch (e) {
       setError(e instanceof OfflineError ? t.checkout.offline : t.checkout.failed);

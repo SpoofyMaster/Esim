@@ -44,8 +44,9 @@ function Root() {
         <Stack.Screen name="credits-info" options={{ presentation: "modal" }} />
         <Stack.Screen name="credits-history" />
         <Stack.Screen name="install/[id]" options={{ presentation: "modal" }} />
-        <Stack.Screen name="checkout" />
-        <Stack.Screen name="order/[id]" options={{ gestureEnabled: false }} />
+        {/* Opened from the plans sheet (a modal), so they are modals too; set explicitly as Expo Router asks. */}
+        <Stack.Screen name="checkout" options={{ presentation: "modal" }} />
+        <Stack.Screen name="order/[id]" options={{ presentation: "modal", gestureEnabled: false }} />
       </Stack>
     </View>
   );

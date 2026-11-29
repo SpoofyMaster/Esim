@@ -8,8 +8,9 @@ import type { Db } from "@bleusim/database";
 import type { EsimProvider } from "@bleusim/provider-adapters";
 import { hmac, sha256, token, verifyHmac, type Sealer } from "../crypto";
 import { CREDIT_RULES, refundSpend, spend } from "../credits";
+import type { PaymentGateway } from "../payments";
 
-export interface CommerceDeps { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string }
+export interface CommerceDeps { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway }
 
 const CheckoutBody = z.object({
   retailPlanId: z.string().min(3).max(80),
@@ -21,7 +22,31 @@ const CheckoutBody = z.object({
 
 export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
   const provisionOrder = createProvisioner(deps);
-  const { db, provider, sealer, webhookSecret } = deps;
+  const { db, provider, sealer, webhookSecret, payments } = deps;
+
+  /** One payment outcome, from any provider's webhook. Idempotent by event id and by order state. */
+  async function settle(evt: { id: string; provider: string; type: "succeeded" | "failed"; paymentRef: string; payload: object }) {
+    const seen = await db.webhookEvent.findUnique({ where: { id: evt.id } });
+    if (seen?.processedAt) return { received: true, duplicate: true };
+    await db.webhookEvent.upsert({ where: { id: evt.id }, update: {}, create: { id: evt.id, provider: evt.provider, type: evt.type, payload: evt.payload } });
+    const payment = await db.payment.findUnique({ where: { providerRef: evt.paymentRef } });
+    if (!payment) return null;
+    if (evt.type === "failed") {
+      await db.$transaction([
+        db.payment.update({ where: { id: payment.id }, data: { status: "FAILED" } }),
+        db.order.updateMany({ where: { id: payment.orderId, status: "PENDING_PAYMENT" }, data: { status: "PAYMENT_FAILED" } }),
+        db.webhookEvent.update({ where: { id: evt.id }, data: { processedAt: new Date() } }),
+      ]);
+      await refundSpend(db, payment.orderId); // credits used on this order go back to the wallet
+      return { received: true };
+    }
+    // PENDING_PAYMENT → PAID exactly once (guards against concurrent duplicate deliveries).
+    const moved = await db.order.updateMany({ where: { id: payment.orderId, status: { in: ["PENDING_PAYMENT", "PAYMENT_FAILED"] } }, data: { status: "PAID" } });
+    await db.payment.update({ where: { id: payment.id }, data: { status: "SUCCEEDED" } });
+    if (moved.count === 1) await provisionOrder(payment.orderId);
+    await db.webhookEvent.update({ where: { id: evt.id }, data: { processedAt: new Date() } });
+    return { received: true };
+  }
 
   app.post("/checkout", async (req, reply) => {
     const body = CheckoutBody.parse(req.body);
@@ -56,9 +81,11 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
         where: { id: o.id },
         data: {
           creditsMinor: credits, totalMinor: total, ...(paidByCredits ? { status: "PAID" as const } : {}),
-          payments: { create: paidByCredits
-            ? { provider: "credits", providerRef: "credits_" + token(12), status: "SUCCEEDED", amountMinor: 0, currency: plan.currency }
-            : { provider: "sandbox", providerRef: paymentRef, status: "REQUIRES_ACTION", amountMinor: total, currency: plan.currency } },
+          // Stripe's payment row is added after the transaction (it needs a network call to Stripe).
+          ...(paidByCredits
+            ? { payments: { create: { provider: "credits", providerRef: "credits_" + token(12), status: "SUCCEEDED" as const, amountMinor: 0, currency: plan.currency } } }
+            : payments ? {}
+            : { payments: { create: { provider: "sandbox", providerRef: paymentRef, status: "REQUIRES_ACTION" as const, amountMinor: total, currency: plan.currency } } }),
         },
       });
     }, canUseCredits ? { isolationLevel: "Serializable" } : undefined);
@@ -67,14 +94,27 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
       try { order = await createOrder(); break; }
       catch (e) { if ((e as { code?: string }).code !== "P2034" || attempt === 4) throw e; }
     }
-    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, sandbox: true, creditsMinor: order.creditsMinor } } });
+    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, sandbox: !payments, creditsMinor: order.creditsMinor } } });
+    const base = { orderId: order.id, orderNumber: number, accessToken, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: !payments };
 
     // Fully paid with credits: nothing to pay, the eSIM is issued right away.
     if (order.totalMinor === 0) {
       await provisionOrder(order.id);
-      return reply.status(201).send({ orderId: order.id, orderNumber: number, accessToken, paymentRef: null, paid: true, amount: { minor: 0, currency: plan.currency }, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: true });
+      return reply.status(201).send({ ...base, paymentProvider: "credits", paymentRef: null, paid: true, amount: { minor: 0, currency: plan.currency } });
     }
-    return reply.status(201).send({ orderId: order.id, orderNumber: number, accessToken, paymentRef, paid: false, amount: { minor: order.totalMinor, currency: plan.currency }, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: true });
+    if (payments) {
+      try {
+        const pi = await payments.createIntent({ amountMinor: order.totalMinor, currency: plan.currency, orderId: order.id, orderNumber: number, email: order.email });
+        await db.payment.create({ data: { orderId: order.id, provider: payments.id, providerRef: pi.id, status: "REQUIRES_ACTION", amountMinor: order.totalMinor, currency: plan.currency } });
+        return reply.status(201).send({ ...base, paymentProvider: payments.id, paymentRef: pi.id, clientSecret: pi.clientSecret, publishableKey: payments.publishableKey, paid: false, amount: { minor: order.totalMinor, currency: plan.currency } });
+      } catch (e) {
+        await db.order.update({ where: { id: order.id }, data: { status: "PAYMENT_FAILED" } });
+        await refundSpend(db, order.id);
+        await db.auditLog.create({ data: { action: "payment.intent_failed", target: order.id, meta: { message: e instanceof Error ? e.message : String(e) } } });
+        return reply.status(502).send({ error: "payment_unavailable", message: "Payments are unavailable right now. Nothing was charged." });
+      }
+    }
+    return reply.status(201).send({ ...base, paymentProvider: "sandbox", paymentRef, paid: false, amount: { minor: order.totalMinor, currency: plan.currency } });
   });
 
   // Simulates the payment provider: the customer "pays" in the sandbox UI, the sandbox emits a signed webhook.
@@ -94,30 +134,25 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
     if (!verifyHmac(webhookSecret, raw, req.headers["x-sandbox-signature"] as string | undefined)) return reply.status(401).send({ error: "bad_signature", message: "Invalid signature" });
     const evt = z.object({ id: z.string(), type: z.enum(["payment.succeeded", "payment.failed"]), data: z.object({ paymentRef: z.string() }) }).parse(req.body);
 
-    const seen = await db.webhookEvent.findUnique({ where: { id: evt.id } });
-    if (seen?.processedAt) return { received: true, duplicate: true };
-    await db.webhookEvent.upsert({ where: { id: evt.id }, update: {}, create: { id: evt.id, provider: "sandbox", type: evt.type, payload: evt } });
-
-    const payment = await db.payment.findUnique({ where: { providerRef: evt.data.paymentRef } });
-    if (!payment) return reply.status(404).send({ error: "not_found", message: "Unknown payment" });
-
-    if (evt.type === "payment.failed") {
-      await db.$transaction([
-        db.payment.update({ where: { id: payment.id }, data: { status: "FAILED" } }),
-        db.order.update({ where: { id: payment.orderId }, data: { status: "PAYMENT_FAILED" } }),
-        db.webhookEvent.update({ where: { id: evt.id }, data: { processedAt: new Date() } }),
-      ]);
-      await refundSpend(db, payment.orderId); // credits used on this order go back to the wallet
-      return { received: true };
-    }
-
-    // Transition PENDING_PAYMENT → PAID exactly once (guards against concurrent duplicate deliveries).
-    const moved = await db.order.updateMany({ where: { id: payment.orderId, status: { in: ["PENDING_PAYMENT", "PAYMENT_FAILED"] } }, data: { status: "PAID" } });
-    await db.payment.update({ where: { id: payment.id }, data: { status: "SUCCEEDED" } });
-    if (moved.count === 1) await provisionOrder(payment.orderId);
-    await db.webhookEvent.update({ where: { id: evt.id }, data: { processedAt: new Date() } });
-    return { received: true };
+    const r = await settle({ id: evt.id, provider: "sandbox", type: evt.type === "payment.succeeded" ? "succeeded" : "failed", paymentRef: evt.data.paymentRef, payload: evt });
+    if (!r) return reply.status(404).send({ error: "not_found", message: "Unknown payment" });
+    return r;
   });
+
+  // Stripe webhook: the signature is checked on the exact raw body, so this route keeps JSON unparsed.
+  if (payments) {
+    await app.register(async (scope) => {
+      scope.addContentTypeParser("application/json", { parseAs: "buffer" }, (_req, body, done) => done(null, body));
+      scope.post("/webhooks/stripe", async (req, reply) => {
+        let evt;
+        try { evt = payments.parseWebhook(req.body as Buffer, req.headers["stripe-signature"] as string | undefined); }
+        catch { return reply.status(400).send({ error: "bad_signature", message: "Invalid signature" }); }
+        if (evt.type === "ignored") return { received: true, ignored: true };
+        const r = await settle({ id: evt.id, provider: "stripe", type: evt.type, paymentRef: evt.paymentRef, payload: { id: evt.id, type: evt.type, paymentRef: evt.paymentRef } });
+        return r ?? { received: true, unknownPayment: true }; // not ours (e.g. another integration on the account): acknowledge
+      });
+    });
+  }
 
   // Order status for the buyer: requires the access token returned at checkout (or, later, a signed-in owner).
   app.get("/orders/:id", async (req, reply) => {
