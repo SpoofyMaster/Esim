@@ -30,7 +30,7 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
               onPress={() => { if (!active) navigateToTab(route.key); }}
               style={[s.item, active && s.active]}>
               <Icon name={item.icon} size={23} color={active ? C.blue : C.ink2} stroke={active ? 2.2 : 1.9} />
-              <Txt v="caption" numberOfLines={1} style={{ color: active ? C.blue : C.ink2, fontSize: 11, marginTop: 2 }}>{t.tabs[item.key]}</Txt>
+              <Txt v="caption" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ color: active ? C.blue : C.ink2, fontSize: 11, marginTop: 2 }}>{t.tabs[item.key]}</Txt>
             </Tap>
           );
         })}

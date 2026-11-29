@@ -12,3 +12,16 @@
 
 ## B-8 Legal details for Privacy / Terms / Cookies (open, 2026-11-26)
 Needed from Badr: company legal name, registration country and number, registered address, governing law, support and privacy emails, refund window, liability cap, partner/provider names. Then a qualified lawyer should review all three pages before launch. Placeholders are highlighted in `apps/web/lib/legal.ts`.
+
+## Launch checklist (2026-11-29): what only Badr can provide
+The app and API are built for these; each one is switched on by configuration, not new code.
+| ID | Needed | Unlocks | Where it goes |
+|---|---|---|---|
+| L-1 | eSIM supplier contract + API keys (B-3; Badr is sending supplier names/prices per country) | Real eSIMs instead of sandbox profiles | new adapter in `packages/provider-adapters` |
+| L-2 | Stripe account (company in a Stripe-supported country) | Card, Apple Pay, Google Pay | `STRIPE_*` in `deploy/vps/.env`, webhook `/v1/webhooks/stripe` |
+| L-3 | Apple Developer Program ($99/yr) | TestFlight + App Store, Sign in with Apple, Apple Pay merchant id `merchant.com.bleusim.app` | `eas build/submit` |
+| L-4 | Google Play Console ($25) + Google OAuth client ids | Play Store; "Continue with Google" | `GOOGLE_CLIENT_IDS` |
+| L-5 | VPS (e.g. Hostinger KVM 1) + DNS `A api` record | Live API: checkout, accounts, credits | `deploy/vps/README.md` |
+| L-6 | Expo account (free) for EAS builds | App binaries | `npx eas-cli login && eas init` in apps/mobile |
+| L-7 | Company legal details (B-8) + lawyer review | Terms/Privacy for store review | `apps/web/lib/legal.ts` |
+| L-8 | Credit currency: set `CREDIT_CURRENCY=EUR` once the real catalog is in euros | "3 €" instead of "$3.00" | `deploy/vps/.env` |
