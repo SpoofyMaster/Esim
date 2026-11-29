@@ -118,7 +118,15 @@ const fr: Dict = {
     "version": "Version {v}",
     "sandboxBuild": "Version de développement : forfaits de test, aucun vrai paiement ni eSIM.",
     "signedInAs": "Connecté : {email}",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "account": "Compte",
+    "deleteAccount": "Supprimer le compte",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteBody": "Vos données personnelles seront effacées et vous serez déconnecté sur tous vos appareils. Les crédits non utilisés sont annulés. Les eSIM déjà installées fonctionnent jusqu’à leur expiration, et nous conservons les traces de commande exigées par la loi.",
+    "deleteConfirm": "Supprimer",
+    "cancel": "Annuler",
+    "deleted": "Votre compte a été supprimé.",
+    "deleteFailed": "Impossible de supprimer votre compte. Vérifiez votre connexion et réessayez."
   },
   "auth": {
     "title": "Continuer avec un e-mail",

@@ -93,6 +93,27 @@ export async function authRoutes(app: FastifyInstance, opts: { db: Db; secureCoo
     if (!req.user) return reply.status(401).send({ error: "unauthenticated", message: "Sign in required" });
     return { user: req.user };
   });
+
+  // Account deletion (App Store guideline 5.1.1(v), GDPR art. 17). Personal data is erased, sessions and
+  // sign-in links end, unspent credits are cancelled. Orders stay (accounting law) under their order email.
+  app.delete("/me", strict, async (req, reply) => {
+    if (!req.user) return reply.status(401).send({ error: "unauthenticated", message: "Sign in required" });
+    const { confirm } = z.object({ confirm: z.literal(true) }).parse(req.body ?? {});
+    void confirm;
+    const id = req.user.id;
+    await db.$transaction([
+      db.session.deleteMany({ where: { userId: id } }),
+      db.oAuthAccount.deleteMany({ where: { userId: id } }),
+      db.creditEntry.updateMany({ where: { userId: id, remainingMinor: { gt: 0 } }, data: { remainingMinor: 0 } }),
+      db.user.update({ where: { id }, data: {
+        email: `deleted-${id}@deleted.bleusim.invalid`, name: null, passwordHash: null, mfaSecret: null,
+        marketingConsent: false, referralCode: `DELETED-${id}`, deletedAt: new Date(),
+      } }),
+    ]);
+    await db.auditLog.create({ data: { actorId: id, action: "user.deleted", target: `user:${id}`, ip: req.ip } });
+    reply.clearCookie(COOKIE, { path: "/" });
+    return { ok: true };
+  });
 }
 
 export function requireUser(req: FastifyRequest, reply: FastifyReply): AuthUser | null {

@@ -16,8 +16,17 @@ const Google = () => <Svg width={20} height={20} viewBox="0 0 24 24"><Path d="M2
 
 export default function Profile() {
   const { t, locale, setLocale } = useI18n();
-  const { user, signOut } = useSession();
+  const { user, signOut, deleteAccount } = useSession();
   const web = (path: string) => WebBrowser.openBrowserAsync(`${WEB_URL}${locale === "en" ? "" : `/${locale}`}${path}`);
+
+  function confirmDelete() {
+    Alert.alert(t.profile.deleteTitle, t.profile.deleteBody, [
+      { text: t.profile.cancel, style: "cancel" },
+      { text: t.profile.deleteConfirm, style: "destructive", onPress: () => {
+        deleteAccount().then(() => Alert.alert(t.profile.deleted), () => Alert.alert(t.profile.deleteFailed));
+      } },
+    ]);
+  }
 
   function chooseLanguage() {
     const names = LOCALES.map((l) => LOCALE_NAMES[l]);
@@ -47,6 +56,12 @@ export default function Profile() {
 
       <Txt v="h2" style={{ marginTop: 28 }}>{t.profile.settings}</Txt>
       <RowCard title={t.profile.language} sub={LOCALE_NAMES[locale]} leading={<IconBubble name="language" />} onPress={chooseLanguage} />
+      {user && (
+        <>
+          <Txt v="h2" style={{ marginTop: 18 }}>{t.profile.account}</Txt>
+          <RowCard title={t.profile.deleteAccount} leading={<IconBubble name="close" tone="pink" />} onPress={confirmDelete} a11y={t.profile.deleteAccount} />
+        </>
+      )}
       <Txt v="h2" style={{ marginTop: 18 }}>{t.profile.legalTitle}</Txt>
       <RowCard title={t.profile.privacy} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/privacy")} />
       <RowCard title={t.profile.terms} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/terms")} />

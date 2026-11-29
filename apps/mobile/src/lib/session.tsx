@@ -20,8 +20,8 @@ async function call<T>(path: string, init?: { method?: string; json?: unknown })
   return data as T;
 }
 
-interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void> }
-const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {} });
+interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void>; deleteAccount: () => Promise<void> }
+const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {}, deleteAccount: async () => {} });
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -32,7 +32,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     setUser(d.user);
   }, []);
   const signOut = useCallback(async () => { await call("/auth/logout", { method: "POST" }).catch(() => {}); setUser(null); }, []);
-  return <Session.Provider value={{ user, ready, signIn, signOut }}>{children}</Session.Provider>;
+  /** Permanently deletes the account on the server (throws if it can't), then forgets the session here. */
+  const deleteAccount = useCallback(async () => { await call("/me", { method: "DELETE", json: { confirm: true } }); setUser(null); }, []);
+  return <Session.Provider value={{ user, ready, signIn, signOut, deleteAccount }}>{children}</Session.Provider>;
 }
 export const useSession = () => useContext(Session);
 export const api = call;

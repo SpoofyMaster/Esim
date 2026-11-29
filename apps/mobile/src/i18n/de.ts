@@ -118,7 +118,15 @@ const de: Dict = {
     "version": "Version {v}",
     "sandboxBuild": "Entwicklungsversion: Testtarife, keine echten Zahlungen oder eSIMs.",
     "signedInAs": "Angemeldet als {email}",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "account": "Konto",
+    "deleteAccount": "Konto löschen",
+    "deleteTitle": "Konto löschen?",
+    "deleteBody": "Deine persönlichen Daten werden gelöscht und du wirst auf allen Geräten abgemeldet. Nicht genutztes Guthaben verfällt. Bereits installierte eSIMs funktionieren bis zum Ablauf weiter, und wir behalten die gesetzlich vorgeschriebenen Bestelldaten.",
+    "deleteConfirm": "Löschen",
+    "cancel": "Abbrechen",
+    "deleted": "Dein Konto wurde gelöscht.",
+    "deleteFailed": "Dein Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuch es erneut."
   },
   "auth": {
     "title": "Mit E-Mail fortfahren",

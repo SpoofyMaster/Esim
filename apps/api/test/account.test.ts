@@ -68,3 +68,27 @@ describe("auth + account", () => {
     expect((await ctx.app.inject({ url: "/v1/me", headers: { cookie } })).statusCode).toBe(401);
   });
 });
+
+describe("account deletion", () => {
+  it("erases personal data, ends sessions, cancels credits and frees the email", async () => {
+    const email = `del-${randomUUID().slice(0, 8)}@example.com`;
+    const r = await ctx.app.inject({ method: "POST", url: "/v1/auth/register", payload: { email, password } });
+    const cookie = cookieOf(r);
+    const u = await ctx.db.user.findUniqueOrThrow({ where: { email } });
+    await ctx.db.creditEntry.create({ data: { userId: u.id, kind: "ADJUSTMENT", amountMinor: 500, remainingMinor: 500, currency: "USD", expiresAt: new Date(Date.now() + 864e5) } });
+    expect((await ctx.app.inject({ method: "DELETE", url: "/v1/me", headers: { cookie }, payload: {} })).statusCode).toBe(400); // needs confirm
+    expect((await ctx.app.inject({ method: "DELETE", url: "/v1/me", payload: { confirm: true } })).statusCode).toBe(401);
+    const d = await ctx.app.inject({ method: "DELETE", url: "/v1/me", headers: { cookie }, payload: { confirm: true } });
+    expect(d.statusCode).toBe(200);
+    expect((await ctx.app.inject({ url: "/v1/me", headers: { cookie } })).statusCode).toBe(401);
+    const after = await ctx.db.user.findUniqueOrThrow({ where: { id: u.id } });
+    expect(after.deletedAt).not.toBeNull();
+    expect(after.email).not.toContain(email.split("@")[0]!);
+    expect(after.passwordHash).toBeNull();
+    expect(await ctx.db.session.count({ where: { userId: u.id } })).toBe(0);
+    expect((await ctx.db.creditEntry.aggregate({ where: { userId: u.id }, _sum: { remainingMinor: true } }))._sum.remainingMinor).toBe(0);
+    expect((await ctx.app.inject({ method: "POST", url: "/v1/auth/login", payload: { email, password } })).statusCode).toBe(401);
+    // The address can be used for a new account.
+    expect((await ctx.app.inject({ method: "POST", url: "/v1/auth/register", payload: { email, password } })).statusCode).toBe(201);
+  });
+});

@@ -118,7 +118,15 @@ const it: Dict = {
     "version": "Versione {v}",
     "sandboxBuild": "Versione di sviluppo: piani di prova, nessun pagamento o eSIM reale.",
     "signedInAs": "Accesso come {email}",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "account": "Account",
+    "deleteAccount": "Elimina account",
+    "deleteTitle": "Eliminare il tuo account?",
+    "deleteBody": "I tuoi dati personali vengono cancellati e vieni disconnesso su tutti i dispositivi. I crediti non usati vengono annullati. Le eSIM già installate funzionano fino alla scadenza e conserviamo i dati degli ordini richiesti dalla legge.",
+    "deleteConfirm": "Elimina",
+    "cancel": "Annulla",
+    "deleted": "Il tuo account è stato eliminato.",
+    "deleteFailed": "Non è stato possibile eliminare l’account. Controlla la connessione e riprova."
   },
   "auth": {
     "title": "Continua con email",
