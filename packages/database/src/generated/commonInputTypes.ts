@@ -10,8 +10,8 @@
  */
 
 import type * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums.ts"
-import type * as Prisma from "./internal/prismaNamespace.ts"
+import * as $Enums from "./enums"
+import type * as Prisma from "./internal/prismaNamespace"
 
 
 export type StringFilter<$PrismaModel = never> = {
@@ -380,6 +380,23 @@ export type EnumOfferSourceWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOfferSourceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOfferSourceFilter<$PrismaModel>
+}
+
+export type EnumCreditKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditKind | Prisma.EnumCreditKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditKindFilter<$PrismaModel> | $Enums.CreditKind
+}
+
+export type EnumCreditKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditKind | Prisma.EnumCreditKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditKindWithAggregatesFilter<$PrismaModel> | $Enums.CreditKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditKindFilter<$PrismaModel>
 }
 
 export type EnumOrderStatusFilter<$PrismaModel = never> = {
@@ -764,6 +781,23 @@ export type NestedEnumOfferSourceWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOfferSourceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOfferSourceFilter<$PrismaModel>
+}
+
+export type NestedEnumCreditKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditKind | Prisma.EnumCreditKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditKindFilter<$PrismaModel> | $Enums.CreditKind
+}
+
+export type NestedEnumCreditKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditKind | Prisma.EnumCreditKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditKind[] | Prisma.ListEnumCreditKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditKindWithAggregatesFilter<$PrismaModel> | $Enums.CreditKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditKindFilter<$PrismaModel>
 }
 
 export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {

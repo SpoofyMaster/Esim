@@ -13,10 +13,10 @@
  * 🟢 You can import this file directly.
  */
 
-import * as Prisma from './internal/prismaNamespaceBrowser.ts'
+import * as Prisma from './internal/prismaNamespaceBrowser'
 export { Prisma }
-export * as $Enums from './enums.ts'
-export * from './enums.ts';
+export * as $Enums from './enums'
+export * from './enums';
 /**
  * Model User
  * 
@@ -67,6 +67,17 @@ export type RetailPlan = Prisma.RetailPlanModel
  * 
  */
 export type Promotion = Prisma.PromotionModel
+/**
+ * Model PromotionRedemption
+ * One redemption of a voucher code by one account (a code can be redeemed once per account).
+ */
+export type PromotionRedemption = Prisma.PromotionRedemptionModel
+/**
+ * Model CreditEntry
+ * Credits ledger (in-app money). Positive rows are grants that expire; `remainingMinor` is what is left of a
+ * grant after spends (oldest expiry first). Balance = sum of remainingMinor of unexpired grants.
+ */
+export type CreditEntry = Prisma.CreditEntryModel
 /**
  * Model Order
  * 

@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Promotion
@@ -31,6 +31,7 @@ export type PromotionAvgAggregateOutputType = {
   amountMinor: number | null
   maxUses: number | null
   usedCount: number | null
+  creditMinor: number | null
 }
 
 export type PromotionSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type PromotionSumAggregateOutputType = {
   amountMinor: number | null
   maxUses: number | null
   usedCount: number | null
+  creditMinor: number | null
 }
 
 export type PromotionMinAggregateOutputType = {
@@ -51,6 +53,7 @@ export type PromotionMinAggregateOutputType = {
   startsAt: Date | null
   endsAt: Date | null
   active: boolean | null
+  creditMinor: number | null
 }
 
 export type PromotionMaxAggregateOutputType = {
@@ -64,6 +67,7 @@ export type PromotionMaxAggregateOutputType = {
   startsAt: Date | null
   endsAt: Date | null
   active: boolean | null
+  creditMinor: number | null
 }
 
 export type PromotionCountAggregateOutputType = {
@@ -77,6 +81,7 @@ export type PromotionCountAggregateOutputType = {
   startsAt: number
   endsAt: number
   active: number
+  creditMinor: number
   _all: number
 }
 
@@ -86,6 +91,7 @@ export type PromotionAvgAggregateInputType = {
   amountMinor?: true
   maxUses?: true
   usedCount?: true
+  creditMinor?: true
 }
 
 export type PromotionSumAggregateInputType = {
@@ -93,6 +99,7 @@ export type PromotionSumAggregateInputType = {
   amountMinor?: true
   maxUses?: true
   usedCount?: true
+  creditMinor?: true
 }
 
 export type PromotionMinAggregateInputType = {
@@ -106,6 +113,7 @@ export type PromotionMinAggregateInputType = {
   startsAt?: true
   endsAt?: true
   active?: true
+  creditMinor?: true
 }
 
 export type PromotionMaxAggregateInputType = {
@@ -119,6 +127,7 @@ export type PromotionMaxAggregateInputType = {
   startsAt?: true
   endsAt?: true
   active?: true
+  creditMinor?: true
 }
 
 export type PromotionCountAggregateInputType = {
@@ -132,6 +141,7 @@ export type PromotionCountAggregateInputType = {
   startsAt?: true
   endsAt?: true
   active?: true
+  creditMinor?: true
   _all?: true
 }
 
@@ -232,6 +242,7 @@ export type PromotionGroupByOutputType = {
   startsAt: Date | null
   endsAt: Date | null
   active: boolean
+  creditMinor: number | null
   _count: PromotionCountAggregateOutputType | null
   _avg: PromotionAvgAggregateOutputType | null
   _sum: PromotionSumAggregateOutputType | null
@@ -268,7 +279,10 @@ export type PromotionWhereInput = {
   startsAt?: Prisma.DateTimeNullableFilter<"Promotion"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableFilter<"Promotion"> | Date | string | null
   active?: Prisma.BoolFilter<"Promotion"> | boolean
+  creditMinor?: Prisma.IntNullableFilter<"Promotion"> | number | null
   orders?: Prisma.OrderListRelationFilter
+  redemptions?: Prisma.PromotionRedemptionListRelationFilter
+  credits?: Prisma.CreditEntryListRelationFilter
 }
 
 export type PromotionOrderByWithRelationInput = {
@@ -282,7 +296,10 @@ export type PromotionOrderByWithRelationInput = {
   startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrderInput | Prisma.SortOrder
   orders?: Prisma.OrderOrderByRelationAggregateInput
+  redemptions?: Prisma.PromotionRedemptionOrderByRelationAggregateInput
+  credits?: Prisma.CreditEntryOrderByRelationAggregateInput
 }
 
 export type PromotionWhereUniqueInput = Prisma.AtLeast<{
@@ -299,7 +316,10 @@ export type PromotionWhereUniqueInput = Prisma.AtLeast<{
   startsAt?: Prisma.DateTimeNullableFilter<"Promotion"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableFilter<"Promotion"> | Date | string | null
   active?: Prisma.BoolFilter<"Promotion"> | boolean
+  creditMinor?: Prisma.IntNullableFilter<"Promotion"> | number | null
   orders?: Prisma.OrderListRelationFilter
+  redemptions?: Prisma.PromotionRedemptionListRelationFilter
+  credits?: Prisma.CreditEntryListRelationFilter
 }, "id" | "code">
 
 export type PromotionOrderByWithAggregationInput = {
@@ -313,6 +333,7 @@ export type PromotionOrderByWithAggregationInput = {
   startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PromotionCountOrderByAggregateInput
   _avg?: Prisma.PromotionAvgOrderByAggregateInput
   _max?: Prisma.PromotionMaxOrderByAggregateInput
@@ -334,6 +355,7 @@ export type PromotionScalarWhereWithAggregatesInput = {
   startsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Promotion"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Promotion"> | Date | string | null
   active?: Prisma.BoolWithAggregatesFilter<"Promotion"> | boolean
+  creditMinor?: Prisma.IntNullableWithAggregatesFilter<"Promotion"> | number | null
 }
 
 export type PromotionCreateInput = {
@@ -347,7 +369,10 @@ export type PromotionCreateInput = {
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   active?: boolean
+  creditMinor?: number | null
   orders?: Prisma.OrderCreateNestedManyWithoutPromotionInput
+  redemptions?: Prisma.PromotionRedemptionCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutPromotionInput
 }
 
 export type PromotionUncheckedCreateInput = {
@@ -361,7 +386,10 @@ export type PromotionUncheckedCreateInput = {
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   active?: boolean
+  creditMinor?: number | null
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutPromotionInput
+  redemptions?: Prisma.PromotionRedemptionUncheckedCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutPromotionInput
 }
 
 export type PromotionUpdateInput = {
@@ -375,7 +403,10 @@ export type PromotionUpdateInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   orders?: Prisma.OrderUpdateManyWithoutPromotionNestedInput
+  redemptions?: Prisma.PromotionRedemptionUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutPromotionNestedInput
 }
 
 export type PromotionUncheckedUpdateInput = {
@@ -389,7 +420,10 @@ export type PromotionUncheckedUpdateInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   orders?: Prisma.OrderUncheckedUpdateManyWithoutPromotionNestedInput
+  redemptions?: Prisma.PromotionRedemptionUncheckedUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutPromotionNestedInput
 }
 
 export type PromotionCreateManyInput = {
@@ -403,6 +437,7 @@ export type PromotionCreateManyInput = {
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   active?: boolean
+  creditMinor?: number | null
 }
 
 export type PromotionUpdateManyMutationInput = {
@@ -416,6 +451,7 @@ export type PromotionUpdateManyMutationInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PromotionUncheckedUpdateManyInput = {
@@ -429,6 +465,7 @@ export type PromotionUncheckedUpdateManyInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PromotionCountOrderByAggregateInput = {
@@ -442,6 +479,7 @@ export type PromotionCountOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrder
 }
 
 export type PromotionAvgOrderByAggregateInput = {
@@ -449,6 +487,7 @@ export type PromotionAvgOrderByAggregateInput = {
   amountMinor?: Prisma.SortOrder
   maxUses?: Prisma.SortOrder
   usedCount?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrder
 }
 
 export type PromotionMaxOrderByAggregateInput = {
@@ -462,6 +501,7 @@ export type PromotionMaxOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrder
 }
 
 export type PromotionMinOrderByAggregateInput = {
@@ -475,6 +515,7 @@ export type PromotionMinOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrder
 }
 
 export type PromotionSumOrderByAggregateInput = {
@@ -482,11 +523,47 @@ export type PromotionSumOrderByAggregateInput = {
   amountMinor?: Prisma.SortOrder
   maxUses?: Prisma.SortOrder
   usedCount?: Prisma.SortOrder
+  creditMinor?: Prisma.SortOrder
+}
+
+export type PromotionScalarRelationFilter = {
+  is?: Prisma.PromotionWhereInput
+  isNot?: Prisma.PromotionWhereInput
 }
 
 export type PromotionNullableScalarRelationFilter = {
   is?: Prisma.PromotionWhereInput | null
   isNot?: Prisma.PromotionWhereInput | null
+}
+
+export type PromotionCreateNestedOneWithoutRedemptionsInput = {
+  create?: Prisma.XOR<Prisma.PromotionCreateWithoutRedemptionsInput, Prisma.PromotionUncheckedCreateWithoutRedemptionsInput>
+  connectOrCreate?: Prisma.PromotionCreateOrConnectWithoutRedemptionsInput
+  connect?: Prisma.PromotionWhereUniqueInput
+}
+
+export type PromotionUpdateOneRequiredWithoutRedemptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PromotionCreateWithoutRedemptionsInput, Prisma.PromotionUncheckedCreateWithoutRedemptionsInput>
+  connectOrCreate?: Prisma.PromotionCreateOrConnectWithoutRedemptionsInput
+  upsert?: Prisma.PromotionUpsertWithoutRedemptionsInput
+  connect?: Prisma.PromotionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PromotionUpdateToOneWithWhereWithoutRedemptionsInput, Prisma.PromotionUpdateWithoutRedemptionsInput>, Prisma.PromotionUncheckedUpdateWithoutRedemptionsInput>
+}
+
+export type PromotionCreateNestedOneWithoutCreditsInput = {
+  create?: Prisma.XOR<Prisma.PromotionCreateWithoutCreditsInput, Prisma.PromotionUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.PromotionCreateOrConnectWithoutCreditsInput
+  connect?: Prisma.PromotionWhereUniqueInput
+}
+
+export type PromotionUpdateOneWithoutCreditsNestedInput = {
+  create?: Prisma.XOR<Prisma.PromotionCreateWithoutCreditsInput, Prisma.PromotionUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.PromotionCreateOrConnectWithoutCreditsInput
+  upsert?: Prisma.PromotionUpsertWithoutCreditsInput
+  disconnect?: Prisma.PromotionWhereInput | boolean
+  delete?: Prisma.PromotionWhereInput | boolean
+  connect?: Prisma.PromotionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PromotionUpdateToOneWithWhereWithoutCreditsInput, Prisma.PromotionUpdateWithoutCreditsInput>, Prisma.PromotionUncheckedUpdateWithoutCreditsInput>
 }
 
 export type PromotionCreateNestedOneWithoutOrdersInput = {
@@ -505,6 +582,166 @@ export type PromotionUpdateOneWithoutOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PromotionUpdateToOneWithWhereWithoutOrdersInput, Prisma.PromotionUpdateWithoutOrdersInput>, Prisma.PromotionUncheckedUpdateWithoutOrdersInput>
 }
 
+export type PromotionCreateWithoutRedemptionsInput = {
+  id?: string
+  code: string
+  percentOff?: number | null
+  amountMinor?: number | null
+  currency?: string | null
+  maxUses?: number | null
+  usedCount?: number
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  active?: boolean
+  creditMinor?: number | null
+  orders?: Prisma.OrderCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutPromotionInput
+}
+
+export type PromotionUncheckedCreateWithoutRedemptionsInput = {
+  id?: string
+  code: string
+  percentOff?: number | null
+  amountMinor?: number | null
+  currency?: string | null
+  maxUses?: number | null
+  usedCount?: number
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  active?: boolean
+  creditMinor?: number | null
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutPromotionInput
+}
+
+export type PromotionCreateOrConnectWithoutRedemptionsInput = {
+  where: Prisma.PromotionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PromotionCreateWithoutRedemptionsInput, Prisma.PromotionUncheckedCreateWithoutRedemptionsInput>
+}
+
+export type PromotionUpsertWithoutRedemptionsInput = {
+  update: Prisma.XOR<Prisma.PromotionUpdateWithoutRedemptionsInput, Prisma.PromotionUncheckedUpdateWithoutRedemptionsInput>
+  create: Prisma.XOR<Prisma.PromotionCreateWithoutRedemptionsInput, Prisma.PromotionUncheckedCreateWithoutRedemptionsInput>
+  where?: Prisma.PromotionWhereInput
+}
+
+export type PromotionUpdateToOneWithWhereWithoutRedemptionsInput = {
+  where?: Prisma.PromotionWhereInput
+  data: Prisma.XOR<Prisma.PromotionUpdateWithoutRedemptionsInput, Prisma.PromotionUncheckedUpdateWithoutRedemptionsInput>
+}
+
+export type PromotionUpdateWithoutRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  percentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amountMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxUses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  orders?: Prisma.OrderUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutPromotionNestedInput
+}
+
+export type PromotionUncheckedUpdateWithoutRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  percentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amountMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxUses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutPromotionNestedInput
+}
+
+export type PromotionCreateWithoutCreditsInput = {
+  id?: string
+  code: string
+  percentOff?: number | null
+  amountMinor?: number | null
+  currency?: string | null
+  maxUses?: number | null
+  usedCount?: number
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  active?: boolean
+  creditMinor?: number | null
+  orders?: Prisma.OrderCreateNestedManyWithoutPromotionInput
+  redemptions?: Prisma.PromotionRedemptionCreateNestedManyWithoutPromotionInput
+}
+
+export type PromotionUncheckedCreateWithoutCreditsInput = {
+  id?: string
+  code: string
+  percentOff?: number | null
+  amountMinor?: number | null
+  currency?: string | null
+  maxUses?: number | null
+  usedCount?: number
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  active?: boolean
+  creditMinor?: number | null
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutPromotionInput
+  redemptions?: Prisma.PromotionRedemptionUncheckedCreateNestedManyWithoutPromotionInput
+}
+
+export type PromotionCreateOrConnectWithoutCreditsInput = {
+  where: Prisma.PromotionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PromotionCreateWithoutCreditsInput, Prisma.PromotionUncheckedCreateWithoutCreditsInput>
+}
+
+export type PromotionUpsertWithoutCreditsInput = {
+  update: Prisma.XOR<Prisma.PromotionUpdateWithoutCreditsInput, Prisma.PromotionUncheckedUpdateWithoutCreditsInput>
+  create: Prisma.XOR<Prisma.PromotionCreateWithoutCreditsInput, Prisma.PromotionUncheckedCreateWithoutCreditsInput>
+  where?: Prisma.PromotionWhereInput
+}
+
+export type PromotionUpdateToOneWithWhereWithoutCreditsInput = {
+  where?: Prisma.PromotionWhereInput
+  data: Prisma.XOR<Prisma.PromotionUpdateWithoutCreditsInput, Prisma.PromotionUncheckedUpdateWithoutCreditsInput>
+}
+
+export type PromotionUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  percentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amountMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxUses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  orders?: Prisma.OrderUpdateManyWithoutPromotionNestedInput
+  redemptions?: Prisma.PromotionRedemptionUpdateManyWithoutPromotionNestedInput
+}
+
+export type PromotionUncheckedUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  percentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amountMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxUses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutPromotionNestedInput
+  redemptions?: Prisma.PromotionRedemptionUncheckedUpdateManyWithoutPromotionNestedInput
+}
+
 export type PromotionCreateWithoutOrdersInput = {
   id?: string
   code: string
@@ -516,6 +753,9 @@ export type PromotionCreateWithoutOrdersInput = {
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   active?: boolean
+  creditMinor?: number | null
+  redemptions?: Prisma.PromotionRedemptionCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutPromotionInput
 }
 
 export type PromotionUncheckedCreateWithoutOrdersInput = {
@@ -529,6 +769,9 @@ export type PromotionUncheckedCreateWithoutOrdersInput = {
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   active?: boolean
+  creditMinor?: number | null
+  redemptions?: Prisma.PromotionRedemptionUncheckedCreateNestedManyWithoutPromotionInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutPromotionInput
 }
 
 export type PromotionCreateOrConnectWithoutOrdersInput = {
@@ -558,6 +801,9 @@ export type PromotionUpdateWithoutOrdersInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  redemptions?: Prisma.PromotionRedemptionUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutPromotionNestedInput
 }
 
 export type PromotionUncheckedUpdateWithoutOrdersInput = {
@@ -571,6 +817,9 @@ export type PromotionUncheckedUpdateWithoutOrdersInput = {
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditMinor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  redemptions?: Prisma.PromotionRedemptionUncheckedUpdateManyWithoutPromotionNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutPromotionNestedInput
 }
 
 
@@ -580,10 +829,14 @@ export type PromotionUncheckedUpdateWithoutOrdersInput = {
 
 export type PromotionCountOutputType = {
   orders: number
+  redemptions: number
+  credits: number
 }
 
 export type PromotionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | PromotionCountOutputTypeCountOrdersArgs
+  redemptions?: boolean | PromotionCountOutputTypeCountRedemptionsArgs
+  credits?: boolean | PromotionCountOutputTypeCountCreditsArgs
 }
 
 /**
@@ -603,6 +856,20 @@ export type PromotionCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Type
   where?: Prisma.OrderWhereInput
 }
 
+/**
+ * PromotionCountOutputType without action
+ */
+export type PromotionCountOutputTypeCountRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PromotionRedemptionWhereInput
+}
+
+/**
+ * PromotionCountOutputType without action
+ */
+export type PromotionCountOutputTypeCountCreditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditEntryWhereInput
+}
+
 
 export type PromotionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -615,7 +882,10 @@ export type PromotionSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   startsAt?: boolean
   endsAt?: boolean
   active?: boolean
+  creditMinor?: boolean
   orders?: boolean | Prisma.Promotion$ordersArgs<ExtArgs>
+  redemptions?: boolean | Prisma.Promotion$redemptionsArgs<ExtArgs>
+  credits?: boolean | Prisma.Promotion$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.PromotionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["promotion"]>
 
@@ -630,6 +900,7 @@ export type PromotionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startsAt?: boolean
   endsAt?: boolean
   active?: boolean
+  creditMinor?: boolean
 }, ExtArgs["result"]["promotion"]>
 
 export type PromotionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -643,6 +914,7 @@ export type PromotionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startsAt?: boolean
   endsAt?: boolean
   active?: boolean
+  creditMinor?: boolean
 }, ExtArgs["result"]["promotion"]>
 
 export type PromotionSelectScalar = {
@@ -656,11 +928,14 @@ export type PromotionSelectScalar = {
   startsAt?: boolean
   endsAt?: boolean
   active?: boolean
+  creditMinor?: boolean
 }
 
-export type PromotionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "percentOff" | "amountMinor" | "currency" | "maxUses" | "usedCount" | "startsAt" | "endsAt" | "active", ExtArgs["result"]["promotion"]>
+export type PromotionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "percentOff" | "amountMinor" | "currency" | "maxUses" | "usedCount" | "startsAt" | "endsAt" | "active" | "creditMinor", ExtArgs["result"]["promotion"]>
 export type PromotionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Promotion$ordersArgs<ExtArgs>
+  redemptions?: boolean | Prisma.Promotion$redemptionsArgs<ExtArgs>
+  credits?: boolean | Prisma.Promotion$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.PromotionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PromotionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -670,6 +945,8 @@ export type $PromotionPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "Promotion"
   objects: {
     orders: Prisma.$OrderPayload<ExtArgs>[]
+    redemptions: Prisma.$PromotionRedemptionPayload<ExtArgs>[]
+    credits: Prisma.$CreditEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -682,6 +959,10 @@ export type $PromotionPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     startsAt: Date | null
     endsAt: Date | null
     active: boolean
+    /**
+     * Voucher: redeeming the code adds this many credits (minor units, in `currency`) to the account.
+     */
+    creditMinor: number | null
   }, ExtArgs["result"]["promotion"]>
   composites: {}
 }
@@ -1077,6 +1358,8 @@ readonly fields: PromotionFieldRefs;
 export interface Prisma__PromotionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orders<T extends Prisma.Promotion$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Promotion$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  redemptions<T extends Prisma.Promotion$redemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Promotion$redemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromotionRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credits<T extends Prisma.Promotion$creditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Promotion$creditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1116,6 +1399,7 @@ export interface PromotionFieldRefs {
   readonly startsAt: Prisma.FieldRef<"Promotion", 'DateTime'>
   readonly endsAt: Prisma.FieldRef<"Promotion", 'DateTime'>
   readonly active: Prisma.FieldRef<"Promotion", 'Boolean'>
+  readonly creditMinor: Prisma.FieldRef<"Promotion", 'Int'>
 }
     
 
@@ -1530,6 +1814,54 @@ export type Promotion$ordersArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
+}
+
+/**
+ * Promotion.redemptions
+ */
+export type Promotion$redemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PromotionRedemption
+   */
+  select?: Prisma.PromotionRedemptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PromotionRedemption
+   */
+  omit?: Prisma.PromotionRedemptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PromotionRedemptionInclude<ExtArgs> | null
+  where?: Prisma.PromotionRedemptionWhereInput
+  orderBy?: Prisma.PromotionRedemptionOrderByWithRelationInput | Prisma.PromotionRedemptionOrderByWithRelationInput[]
+  cursor?: Prisma.PromotionRedemptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PromotionRedemptionScalarFieldEnum | Prisma.PromotionRedemptionScalarFieldEnum[]
+}
+
+/**
+ * Promotion.credits
+ */
+export type Promotion$creditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditEntry
+   */
+  select?: Prisma.CreditEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditEntry
+   */
+  omit?: Prisma.CreditEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditEntryInclude<ExtArgs> | null
+  where?: Prisma.CreditEntryWhereInput
+  orderBy?: Prisma.CreditEntryOrderByWithRelationInput | Prisma.CreditEntryOrderByWithRelationInput[]
+  cursor?: Prisma.CreditEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditEntryScalarFieldEnum | Prisma.CreditEntryScalarFieldEnum[]
 }
 
 /**

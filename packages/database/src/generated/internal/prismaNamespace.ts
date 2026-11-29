@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models.ts"
-import { type PrismaClient } from "./class.ts"
+import type * as Prisma from "../models"
+import { type PrismaClient } from "./class"
 
-export type * from '../models.ts'
+export type * from '../models'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -407,6 +407,8 @@ export const ModelName = {
   Coverage: 'Coverage',
   RetailPlan: 'RetailPlan',
   Promotion: 'Promotion',
+  PromotionRedemption: 'PromotionRedemption',
+  CreditEntry: 'CreditEntry',
   Order: 'Order',
   OrderItem: 'OrderItem',
   Payment: 'Payment',
@@ -433,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "oAuthAccount" | "country" | "destination" | "supplier" | "supplierPlan" | "coverage" | "retailPlan" | "promotion" | "order" | "orderItem" | "payment" | "refund" | "esimProfile" | "usageRecord" | "supportTicket" | "notification" | "webhookEvent" | "auditLog" | "setting"
+    modelProps: "user" | "session" | "oAuthAccount" | "country" | "destination" | "supplier" | "supplierPlan" | "coverage" | "retailPlan" | "promotion" | "promotionRedemption" | "creditEntry" | "order" | "orderItem" | "payment" | "refund" | "esimProfile" | "usageRecord" | "supportTicket" | "notification" | "webhookEvent" | "auditLog" | "setting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1174,6 +1176,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PromotionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PromotionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PromotionRedemption: {
+      payload: Prisma.$PromotionRedemptionPayload<ExtArgs>
+      fields: Prisma.PromotionRedemptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PromotionRedemptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PromotionRedemptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PromotionRedemptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PromotionRedemptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        findMany: {
+          args: Prisma.PromotionRedemptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>[]
+        }
+        create: {
+          args: Prisma.PromotionRedemptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        createMany: {
+          args: Prisma.PromotionRedemptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PromotionRedemptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PromotionRedemptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        update: {
+          args: Prisma.PromotionRedemptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PromotionRedemptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PromotionRedemptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PromotionRedemptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PromotionRedemptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromotionRedemptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PromotionRedemptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePromotionRedemption>
+        }
+        groupBy: {
+          args: Prisma.PromotionRedemptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromotionRedemptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PromotionRedemptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromotionRedemptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CreditEntry: {
+      payload: Prisma.$CreditEntryPayload<ExtArgs>
+      fields: Prisma.CreditEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreditEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreditEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.CreditEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreditEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        findMany: {
+          args: Prisma.CreditEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>[]
+        }
+        create: {
+          args: Prisma.CreditEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        createMany: {
+          args: Prisma.CreditEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreditEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.CreditEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        update: {
+          args: Prisma.CreditEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreditEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreditEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreditEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CreditEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.CreditEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreditEntry>
+        }
+        groupBy: {
+          args: Prisma.CreditEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreditEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -2166,10 +2316,38 @@ export const PromotionScalarFieldEnum = {
   usedCount: 'usedCount',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
-  active: 'active'
+  active: 'active',
+  creditMinor: 'creditMinor'
 } as const
 
 export type PromotionScalarFieldEnum = (typeof PromotionScalarFieldEnum)[keyof typeof PromotionScalarFieldEnum]
+
+
+export const PromotionRedemptionScalarFieldEnum = {
+  id: 'id',
+  promotionId: 'promotionId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type PromotionRedemptionScalarFieldEnum = (typeof PromotionRedemptionScalarFieldEnum)[keyof typeof PromotionRedemptionScalarFieldEnum]
+
+
+export const CreditEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  remainingMinor: 'remainingMinor',
+  expiresAt: 'expiresAt',
+  orderId: 'orderId',
+  promotionId: 'promotionId',
+  meta: 'meta',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditEntryScalarFieldEnum = (typeof CreditEntryScalarFieldEnum)[keyof typeof CreditEntryScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
@@ -2181,6 +2359,7 @@ export const OrderScalarFieldEnum = {
   currency: 'currency',
   subtotalMinor: 'subtotalMinor',
   discountMinor: 'discountMinor',
+  creditsMinor: 'creditsMinor',
   taxMinor: 'taxMinor',
   totalMinor: 'totalMinor',
   promotionId: 'promotionId',
@@ -2504,6 +2683,20 @@ export type ListEnumOfferSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
+ * Reference to a field of type 'CreditKind'
+ */
+export type EnumCreditKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditKind'>
+    
+
+
+/**
+ * Reference to a field of type 'CreditKind[]'
+ */
+export type ListEnumCreditKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditKind[]'>
+    
+
+
+/**
  * Reference to a field of type 'OrderStatus'
  */
 export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -2719,6 +2912,8 @@ export type GlobalOmitConfig = {
   coverage?: Prisma.CoverageOmit
   retailPlan?: Prisma.RetailPlanOmit
   promotion?: Prisma.PromotionOmit
+  promotionRedemption?: Prisma.PromotionRedemptionOmit
+  creditEntry?: Prisma.CreditEntryOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
   payment?: Prisma.PaymentOmit

@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.ts'
-export type * from './prismaNamespace.ts'
+export type * from '../models'
+export type * from './prismaNamespace'
 
 export const Decimal = runtime.Decimal
 
@@ -61,6 +61,8 @@ export const ModelName = {
   Coverage: 'Coverage',
   RetailPlan: 'RetailPlan',
   Promotion: 'Promotion',
+  PromotionRedemption: 'PromotionRedemption',
+  CreditEntry: 'CreditEntry',
   Order: 'Order',
   OrderItem: 'OrderItem',
   Payment: 'Payment',
@@ -226,10 +228,38 @@ export const PromotionScalarFieldEnum = {
   usedCount: 'usedCount',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
-  active: 'active'
+  active: 'active',
+  creditMinor: 'creditMinor'
 } as const
 
 export type PromotionScalarFieldEnum = (typeof PromotionScalarFieldEnum)[keyof typeof PromotionScalarFieldEnum]
+
+
+export const PromotionRedemptionScalarFieldEnum = {
+  id: 'id',
+  promotionId: 'promotionId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type PromotionRedemptionScalarFieldEnum = (typeof PromotionRedemptionScalarFieldEnum)[keyof typeof PromotionRedemptionScalarFieldEnum]
+
+
+export const CreditEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  remainingMinor: 'remainingMinor',
+  expiresAt: 'expiresAt',
+  orderId: 'orderId',
+  promotionId: 'promotionId',
+  meta: 'meta',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditEntryScalarFieldEnum = (typeof CreditEntryScalarFieldEnum)[keyof typeof CreditEntryScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
@@ -241,6 +271,7 @@ export const OrderScalarFieldEnum = {
   currency: 'currency',
   subtotalMinor: 'subtotalMinor',
   discountMinor: 'discountMinor',
+  creditsMinor: 'creditsMinor',
   taxMinor: 'taxMinor',
   totalMinor: 'totalMinor',
   promotionId: 'promotionId',

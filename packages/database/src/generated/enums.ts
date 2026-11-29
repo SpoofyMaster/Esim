@@ -84,3 +84,16 @@ export const TicketStatus = {
 } as const
 
 export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
+
+export const CreditKind = {
+  REFERRAL_REWARD: 'REFERRAL_REWARD',
+  REFERRAL_WELCOME: 'REFERRAL_WELCOME',
+  CASHBACK: 'CASHBACK',
+  VOUCHER: 'VOUCHER',
+  SPEND: 'SPEND',
+  REFUND: 'REFUND',
+  ADJUSTMENT: 'ADJUSTMENT'
+} as const
+
+export type CreditKind = (typeof CreditKind)[keyof typeof CreditKind]

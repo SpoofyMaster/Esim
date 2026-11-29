@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Order
@@ -29,6 +29,7 @@ export type AggregateOrder = {
 export type OrderAvgAggregateOutputType = {
   subtotalMinor: number | null
   discountMinor: number | null
+  creditsMinor: number | null
   taxMinor: number | null
   totalMinor: number | null
 }
@@ -36,6 +37,7 @@ export type OrderAvgAggregateOutputType = {
 export type OrderSumAggregateOutputType = {
   subtotalMinor: number | null
   discountMinor: number | null
+  creditsMinor: number | null
   taxMinor: number | null
   totalMinor: number | null
 }
@@ -49,6 +51,7 @@ export type OrderMinAggregateOutputType = {
   currency: string | null
   subtotalMinor: number | null
   discountMinor: number | null
+  creditsMinor: number | null
   taxMinor: number | null
   totalMinor: number | null
   promotionId: string | null
@@ -67,6 +70,7 @@ export type OrderMaxAggregateOutputType = {
   currency: string | null
   subtotalMinor: number | null
   discountMinor: number | null
+  creditsMinor: number | null
   taxMinor: number | null
   totalMinor: number | null
   promotionId: string | null
@@ -85,6 +89,7 @@ export type OrderCountAggregateOutputType = {
   currency: number
   subtotalMinor: number
   discountMinor: number
+  creditsMinor: number
   taxMinor: number
   totalMinor: number
   promotionId: number
@@ -99,6 +104,7 @@ export type OrderCountAggregateOutputType = {
 export type OrderAvgAggregateInputType = {
   subtotalMinor?: true
   discountMinor?: true
+  creditsMinor?: true
   taxMinor?: true
   totalMinor?: true
 }
@@ -106,6 +112,7 @@ export type OrderAvgAggregateInputType = {
 export type OrderSumAggregateInputType = {
   subtotalMinor?: true
   discountMinor?: true
+  creditsMinor?: true
   taxMinor?: true
   totalMinor?: true
 }
@@ -119,6 +126,7 @@ export type OrderMinAggregateInputType = {
   currency?: true
   subtotalMinor?: true
   discountMinor?: true
+  creditsMinor?: true
   taxMinor?: true
   totalMinor?: true
   promotionId?: true
@@ -137,6 +145,7 @@ export type OrderMaxAggregateInputType = {
   currency?: true
   subtotalMinor?: true
   discountMinor?: true
+  creditsMinor?: true
   taxMinor?: true
   totalMinor?: true
   promotionId?: true
@@ -155,6 +164,7 @@ export type OrderCountAggregateInputType = {
   currency?: true
   subtotalMinor?: true
   discountMinor?: true
+  creditsMinor?: true
   taxMinor?: true
   totalMinor?: true
   promotionId?: true
@@ -260,6 +270,7 @@ export type OrderGroupByOutputType = {
   currency: string
   subtotalMinor: number
   discountMinor: number
+  creditsMinor: number
   taxMinor: number
   totalMinor: number
   promotionId: string | null
@@ -301,6 +312,7 @@ export type OrderWhereInput = {
   currency?: Prisma.StringFilter<"Order"> | string
   subtotalMinor?: Prisma.IntFilter<"Order"> | number
   discountMinor?: Prisma.IntFilter<"Order"> | number
+  creditsMinor?: Prisma.IntFilter<"Order"> | number
   taxMinor?: Prisma.IntFilter<"Order"> | number
   totalMinor?: Prisma.IntFilter<"Order"> | number
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -313,6 +325,7 @@ export type OrderWhereInput = {
   items?: Prisma.OrderItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   refunds?: Prisma.RefundListRelationFilter
+  credits?: Prisma.CreditEntryListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -324,6 +337,7 @@ export type OrderOrderByWithRelationInput = {
   currency?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
   promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -336,6 +350,7 @@ export type OrderOrderByWithRelationInput = {
   items?: Prisma.OrderItemOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   refunds?: Prisma.RefundOrderByRelationAggregateInput
+  credits?: Prisma.CreditEntryOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -351,6 +366,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   currency?: Prisma.StringFilter<"Order"> | string
   subtotalMinor?: Prisma.IntFilter<"Order"> | number
   discountMinor?: Prisma.IntFilter<"Order"> | number
+  creditsMinor?: Prisma.IntFilter<"Order"> | number
   taxMinor?: Prisma.IntFilter<"Order"> | number
   totalMinor?: Prisma.IntFilter<"Order"> | number
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -362,6 +378,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   items?: Prisma.OrderItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   refunds?: Prisma.RefundListRelationFilter
+  credits?: Prisma.CreditEntryListRelationFilter
 }, "id" | "number" | "idempotencyKey">
 
 export type OrderOrderByWithAggregationInput = {
@@ -373,6 +390,7 @@ export type OrderOrderByWithAggregationInput = {
   currency?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
   promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -399,6 +417,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringWithAggregatesFilter<"Order"> | string
   subtotalMinor?: Prisma.IntWithAggregatesFilter<"Order"> | number
   discountMinor?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  creditsMinor?: Prisma.IntWithAggregatesFilter<"Order"> | number
   taxMinor?: Prisma.IntWithAggregatesFilter<"Order"> | number
   totalMinor?: Prisma.IntWithAggregatesFilter<"Order"> | number
   promotionId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -416,6 +435,7 @@ export type OrderCreateInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -427,6 +447,7 @@ export type OrderCreateInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -438,6 +459,7 @@ export type OrderUncheckedCreateInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -448,6 +470,7 @@ export type OrderUncheckedCreateInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -458,6 +481,7 @@ export type OrderUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -469,6 +493,7 @@ export type OrderUpdateInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -480,6 +505,7 @@ export type OrderUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -490,6 +516,7 @@ export type OrderUncheckedUpdateInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -501,6 +528,7 @@ export type OrderCreateManyInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -518,6 +546,7 @@ export type OrderUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -535,6 +564,7 @@ export type OrderUncheckedUpdateManyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -554,6 +584,11 @@ export type OrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type OrderNullableScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput | null
+  isNot?: Prisma.OrderWhereInput | null
+}
+
 export type OrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -563,6 +598,7 @@ export type OrderCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
   promotionId?: Prisma.SortOrder
@@ -575,6 +611,7 @@ export type OrderCountOrderByAggregateInput = {
 export type OrderAvgOrderByAggregateInput = {
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
 }
@@ -588,6 +625,7 @@ export type OrderMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
   promotionId?: Prisma.SortOrder
@@ -606,6 +644,7 @@ export type OrderMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
   promotionId?: Prisma.SortOrder
@@ -618,6 +657,7 @@ export type OrderMinOrderByAggregateInput = {
 export type OrderSumOrderByAggregateInput = {
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
+  creditsMinor?: Prisma.SortOrder
   taxMinor?: Prisma.SortOrder
   totalMinor?: Prisma.SortOrder
 }
@@ -711,6 +751,22 @@ export type OrderUncheckedUpdateManyWithoutPromotionNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
+export type OrderCreateNestedOneWithoutCreditsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCreditsInput, Prisma.OrderUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCreditsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutCreditsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCreditsInput, Prisma.OrderUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCreditsInput
+  upsert?: Prisma.OrderUpsertWithoutCreditsInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutCreditsInput, Prisma.OrderUpdateWithoutCreditsInput>, Prisma.OrderUncheckedUpdateWithoutCreditsInput>
+}
+
 export type EnumOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderStatus
 }
@@ -765,6 +821,7 @@ export type OrderCreateWithoutUserInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -775,6 +832,7 @@ export type OrderCreateWithoutUserInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutUserInput = {
@@ -785,6 +843,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -795,6 +854,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutUserInput = {
@@ -835,6 +895,7 @@ export type OrderScalarWhereInput = {
   currency?: Prisma.StringFilter<"Order"> | string
   subtotalMinor?: Prisma.IntFilter<"Order"> | number
   discountMinor?: Prisma.IntFilter<"Order"> | number
+  creditsMinor?: Prisma.IntFilter<"Order"> | number
   taxMinor?: Prisma.IntFilter<"Order"> | number
   totalMinor?: Prisma.IntFilter<"Order"> | number
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -852,6 +913,7 @@ export type OrderCreateWithoutPromotionInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -862,6 +924,7 @@ export type OrderCreateWithoutPromotionInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPromotionInput = {
@@ -873,6 +936,7 @@ export type OrderUncheckedCreateWithoutPromotionInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -882,6 +946,7 @@ export type OrderUncheckedCreateWithoutPromotionInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPromotionInput = {
@@ -910,6 +975,110 @@ export type OrderUpdateManyWithWhereWithoutPromotionInput = {
   data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPromotionInput>
 }
 
+export type OrderCreateWithoutCreditsInput = {
+  id?: string
+  number: string
+  email: string
+  status?: $Enums.OrderStatus
+  currency: string
+  subtotalMinor: number
+  discountMinor?: number
+  creditsMinor?: number
+  taxMinor?: number
+  totalMinor: number
+  idempotencyKey: string
+  accessTokenHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutOrdersInput
+  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutCreditsInput = {
+  id?: string
+  number: string
+  userId?: string | null
+  email: string
+  status?: $Enums.OrderStatus
+  currency: string
+  subtotalMinor: number
+  discountMinor?: number
+  creditsMinor?: number
+  taxMinor?: number
+  totalMinor: number
+  promotionId?: string | null
+  idempotencyKey: string
+  accessTokenHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutCreditsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCreditsInput, Prisma.OrderUncheckedCreateWithoutCreditsInput>
+}
+
+export type OrderUpsertWithoutCreditsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutCreditsInput, Prisma.OrderUncheckedUpdateWithoutCreditsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCreditsInput, Prisma.OrderUncheckedCreateWithoutCreditsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutCreditsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutCreditsInput, Prisma.OrderUncheckedUpdateWithoutCreditsInput>
+}
+
+export type OrderUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
+  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+}
+
 export type OrderCreateWithoutItemsInput = {
   id?: string
   number: string
@@ -918,6 +1087,7 @@ export type OrderCreateWithoutItemsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -928,6 +1098,7 @@ export type OrderCreateWithoutItemsInput = {
   promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -939,6 +1110,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -948,6 +1120,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -974,6 +1147,7 @@ export type OrderUpdateWithoutItemsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -984,6 +1158,7 @@ export type OrderUpdateWithoutItemsInput = {
   promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -995,6 +1170,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1004,6 +1180,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutPaymentsInput = {
@@ -1014,6 +1191,7 @@ export type OrderCreateWithoutPaymentsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -1024,6 +1202,7 @@ export type OrderCreateWithoutPaymentsInput = {
   promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPaymentsInput = {
@@ -1035,6 +1214,7 @@ export type OrderUncheckedCreateWithoutPaymentsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -1044,6 +1224,7 @@ export type OrderUncheckedCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPaymentsInput = {
@@ -1070,6 +1251,7 @@ export type OrderUpdateWithoutPaymentsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1080,6 +1262,7 @@ export type OrderUpdateWithoutPaymentsInput = {
   promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPaymentsInput = {
@@ -1091,6 +1274,7 @@ export type OrderUncheckedUpdateWithoutPaymentsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1100,6 +1284,7 @@ export type OrderUncheckedUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutRefundsInput = {
@@ -1110,6 +1295,7 @@ export type OrderCreateWithoutRefundsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -1120,6 +1306,7 @@ export type OrderCreateWithoutRefundsInput = {
   promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRefundsInput = {
@@ -1131,6 +1318,7 @@ export type OrderUncheckedCreateWithoutRefundsInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -1140,6 +1328,7 @@ export type OrderUncheckedCreateWithoutRefundsInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
+  credits?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRefundsInput = {
@@ -1166,6 +1355,7 @@ export type OrderUpdateWithoutRefundsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1176,6 +1366,7 @@ export type OrderUpdateWithoutRefundsInput = {
   promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRefundsInput = {
@@ -1187,6 +1378,7 @@ export type OrderUncheckedUpdateWithoutRefundsInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1196,6 +1388,7 @@ export type OrderUncheckedUpdateWithoutRefundsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyUserInput = {
@@ -1206,6 +1399,7 @@ export type OrderCreateManyUserInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   promotionId?: string | null
@@ -1223,6 +1417,7 @@ export type OrderUpdateWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1233,6 +1428,7 @@ export type OrderUpdateWithoutUserInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutUserInput = {
@@ -1243,6 +1439,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1253,6 +1450,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutUserInput = {
@@ -1263,6 +1461,7 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1281,6 +1480,7 @@ export type OrderCreateManyPromotionInput = {
   currency: string
   subtotalMinor: number
   discountMinor?: number
+  creditsMinor?: number
   taxMinor?: number
   totalMinor: number
   idempotencyKey: string
@@ -1297,6 +1497,7 @@ export type OrderUpdateWithoutPromotionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1307,6 +1508,7 @@ export type OrderUpdateWithoutPromotionInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPromotionInput = {
@@ -1318,6 +1520,7 @@ export type OrderUncheckedUpdateWithoutPromotionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1327,6 +1530,7 @@ export type OrderUncheckedUpdateWithoutPromotionInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+  credits?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutPromotionInput = {
@@ -1338,6 +1542,7 @@ export type OrderUncheckedUpdateManyWithoutPromotionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   subtotalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   discountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsMinor?: Prisma.IntFieldUpdateOperationsInput | number
   taxMinor?: Prisma.IntFieldUpdateOperationsInput | number
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1355,12 +1560,14 @@ export type OrderCountOutputType = {
   items: number
   payments: number
   refunds: number
+  credits: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | OrderCountOutputTypeCountItemsArgs
   payments?: boolean | OrderCountOutputTypeCountPaymentsArgs
   refunds?: boolean | OrderCountOutputTypeCountRefundsArgs
+  credits?: boolean | OrderCountOutputTypeCountCreditsArgs
 }
 
 /**
@@ -1394,6 +1601,13 @@ export type OrderCountOutputTypeCountRefundsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.RefundWhereInput
 }
 
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountCreditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditEntryWhereInput
+}
+
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1404,6 +1618,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   currency?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
+  creditsMinor?: boolean
   taxMinor?: boolean
   totalMinor?: boolean
   promotionId?: boolean
@@ -1416,6 +1631,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Order$paymentsArgs<ExtArgs>
   refunds?: boolean | Prisma.Order$refundsArgs<ExtArgs>
+  credits?: boolean | Prisma.Order$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1428,6 +1644,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   currency?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
+  creditsMinor?: boolean
   taxMinor?: boolean
   totalMinor?: boolean
   promotionId?: boolean
@@ -1448,6 +1665,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   currency?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
+  creditsMinor?: boolean
   taxMinor?: boolean
   totalMinor?: boolean
   promotionId?: boolean
@@ -1468,6 +1686,7 @@ export type OrderSelectScalar = {
   currency?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
+  creditsMinor?: boolean
   taxMinor?: boolean
   totalMinor?: boolean
   promotionId?: boolean
@@ -1477,13 +1696,14 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "userId" | "email" | "status" | "currency" | "subtotalMinor" | "discountMinor" | "taxMinor" | "totalMinor" | "promotionId" | "idempotencyKey" | "accessTokenHash" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "userId" | "email" | "status" | "currency" | "subtotalMinor" | "discountMinor" | "creditsMinor" | "taxMinor" | "totalMinor" | "promotionId" | "idempotencyKey" | "accessTokenHash" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   promotion?: boolean | Prisma.Order$promotionArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Order$paymentsArgs<ExtArgs>
   refunds?: boolean | Prisma.Order$refundsArgs<ExtArgs>
+  credits?: boolean | Prisma.Order$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1503,6 +1723,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     items: Prisma.$OrderItemPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     refunds: Prisma.$RefundPayload<ExtArgs>[]
+    credits: Prisma.$CreditEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1513,6 +1734,10 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     currency: string
     subtotalMinor: number
     discountMinor: number
+    /**
+     * Credits used on this order (paid from the credits wallet, not by card).
+     */
+    creditsMinor: number
     taxMinor: number
     totalMinor: number
     promotionId: string | null
@@ -1919,6 +2144,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Order$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refunds<T extends Prisma.Order$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credits<T extends Prisma.Order$creditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$creditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1956,6 +2182,7 @@ export interface OrderFieldRefs {
   readonly currency: Prisma.FieldRef<"Order", 'String'>
   readonly subtotalMinor: Prisma.FieldRef<"Order", 'Int'>
   readonly discountMinor: Prisma.FieldRef<"Order", 'Int'>
+  readonly creditsMinor: Prisma.FieldRef<"Order", 'Int'>
   readonly taxMinor: Prisma.FieldRef<"Order", 'Int'>
   readonly totalMinor: Prisma.FieldRef<"Order", 'Int'>
   readonly promotionId: Prisma.FieldRef<"Order", 'String'>
@@ -2471,6 +2698,30 @@ export type Order$refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.RefundScalarFieldEnum | Prisma.RefundScalarFieldEnum[]
+}
+
+/**
+ * Order.credits
+ */
+export type Order$creditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditEntry
+   */
+  select?: Prisma.CreditEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditEntry
+   */
+  omit?: Prisma.CreditEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditEntryInclude<ExtArgs> | null
+  where?: Prisma.CreditEntryWhereInput
+  orderBy?: Prisma.CreditEntryOrderByWithRelationInput | Prisma.CreditEntryOrderByWithRelationInput[]
+  cursor?: Prisma.CreditEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditEntryScalarFieldEnum | Prisma.CreditEntryScalarFieldEnum[]
 }
 
 /**
