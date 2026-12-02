@@ -17,7 +17,7 @@ Needed from Badr: company legal name, registration country and number, registere
 The app and API are built for these; each one is switched on by configuration, not new code.
 | ID | Needed | Unlocks | Where it goes |
 |---|---|---|---|
-| L-1 | eSIM supplier contract + API keys (B-3; Badr is sending supplier names/prices per country) | Real eSIMs instead of sandbox profiles | new adapter in `packages/provider-adapters` |
+| L-1 | Zendit **live** API key + wallet top-up (test key works, adapter + catalog sync done 2026-12-02); Badr's own retail prices still to come (catalog uses Zendit's retail prices meanwhile) | Real eSIMs instead of test profiles | set ZENDIT_API_KEY (live), ZENDIT_TEST_MODE=false, ALLOW_LIVE_ESIMS=true; run sync:zendit |
 | L-2 | Stripe account (company in a Stripe-supported country) | Card, Apple Pay, Google Pay | `STRIPE_*` in `deploy/vps/.env`, webhook `/v1/webhooks/stripe` |
 | L-3 | Apple Developer Program ($99/yr) | TestFlight + App Store, Sign in with Apple, Apple Pay merchant id `merchant.com.bleusim.app` | `eas build/submit` |
 | L-4 | Google Play Console ($25) + Google OAuth client ids | Play Store; "Continue with Google" | `GOOGLE_CLIENT_IDS` |

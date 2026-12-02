@@ -1,5 +1,5 @@
 import { createDb } from "@bleusim/database";
-import { createSandboxProvider } from "@bleusim/provider-adapters";
+import { createSandboxProvider, zenditFromEnv } from "@bleusim/provider-adapters";
 import { buildApp } from "./app";
 import { makeSealer } from "./crypto";
 import { gatewayFromEnv } from "./payments";
@@ -14,6 +14,8 @@ const db = createDb();
 const app = await buildApp({
   db,
   provider: createSandboxProvider(),
+  // Zendit when ZENDIT_API_KEY is set (Test Mode unless ZENDIT_TEST_MODE=false + ALLOW_LIVE_ESIMS=true)
+  providers: [zenditFromEnv()].filter((p) => p !== undefined),
   sealer: makeSealer(required("ESIM_ENC_KEY", "ZGV2LW9ubHktMzItYnl0ZS1rZXktZm9yLWJsZXVzaW0=")),
   webhookSecret: required("SANDBOX_WEBHOOK_SECRET", "dev-sandbox-webhook-secret"),
   social: socialFromEnv(), // Apple: APPLE_AUDIENCES (default com.bleusim.app); Google: GOOGLE_CLIENT_IDS

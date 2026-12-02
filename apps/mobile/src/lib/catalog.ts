@@ -4,12 +4,16 @@ import { COUNTRIES, REGIONS, type Locale } from "@bleusim/geospatial";
 import { useEffect, useState } from "react";
 import { intlLocale } from "@/i18n";
 import { MEDIA } from "./media";
+import { API_URL } from "./config";
 
-// Catalog from the API when EXPO_PUBLIC_API_URL is set; otherwise the labelled DEV FIXTURE (sandbox) catalog.
-const remote = process.env.EXPO_PUBLIC_API_URL ? createApiClient(process.env.EXPO_PUBLIC_API_URL).catalog : null; // the client adds /v1 itself
+// Catalog from the same API that takes the orders (real supplier plans). Only a development build falls back to
+// the labelled DEV FIXTURE catalog when the local API isn't running; a release build shows the error and a retry.
+const remote = createApiClient(API_URL).catalog; // the client adds /v1 itself
 async function withFallback<T>(fn: (c: CatalogProvider) => Promise<T>): Promise<T> {
-  if (remote) { try { return await fn(remote); } catch { /* API down → fixture */ } }
-  return fn(devFixtureCatalog);
+  try { return await fn(remote); } catch (e) {
+    if (!__DEV__) throw e;
+    return fn(devFixtureCatalog);
+  }
 }
 export const catalog = {
   destinations: () => withFallback((c) => c.listDestinations()),

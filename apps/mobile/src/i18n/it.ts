@@ -11,6 +11,7 @@ const it: Dict = {
     "sandboxBadge": "Sandbox",
     "from": "Da {price}",
     "countries": "{n} paesi",
+    "day": "{n} giorno",
     "days": "{n} giorni",
     "gb": "{n} GB",
     "unlimited": "Illimitato",

@@ -6,7 +6,7 @@ import cookie from "@fastify/cookie";
 import { installUserResolver, authRoutes } from "./auth";
 import { accountRoutes } from "./routes/account";
 import { adminRoutes } from "./routes/admin";
-import { createProvisioner } from "./provisioning";
+import { createProvisioner, providerRouter } from "./provisioning";
 import type { Db } from "@bleusim/database";
 import { ZodError } from "zod";
 import { catalogRoutes } from "./routes/catalog";
@@ -17,9 +17,9 @@ import type { Sealer } from "./crypto";
 import type { PaymentGateway } from "./payments";
 import type { SocialVerifier } from "./social";
 
-export interface AppOptions { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway; social?: SocialVerifier; corsOrigins?: string[]; logger?: boolean }
+export interface AppOptions { db: Db; provider: EsimProvider; /** more suppliers (Zendit, ...), picked by SupplierPlan.supplierId */ providers?: EsimProvider[]; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway; social?: SocialVerifier; corsOrigins?: string[]; logger?: boolean }
 
-export async function buildApp({ db, provider, sealer, webhookSecret, payments, social, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
+export async function buildApp({ db, provider, providers = [], sealer, webhookSecret, payments, social, corsOrigins = ["http://localhost:3000"], logger = false }: AppOptions) {
   const app = Fastify({ logger, trustProxy: true, bodyLimit: 256 * 1024 });
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cors, { origin: corsOrigins, credentials: true });
@@ -34,10 +34,11 @@ export async function buildApp({ db, provider, sealer, webhookSecret, payments, 
     reply.status(status).send({ error: status >= 500 ? "internal_error" : err.code ?? "bad_request", message: status >= 500 ? "Something went wrong" : err.message });
   });
   await app.register(catalogRoutes, { prefix: "/v1", db });
-  await app.register(commerceRoutes, { prefix: "/v1", db, provider, sealer, webhookSecret, payments });
+  const providerFor = providerRouter([provider, ...providers]);
+  await app.register(commerceRoutes, { prefix: "/v1", db, providerFor, sealer, webhookSecret, payments });
   await app.register(authRoutes, { prefix: "/v1", db, secureCookies: process.env.NODE_ENV === "production", social });
-  await app.register(accountRoutes, { prefix: "/v1", db, provider, sealer });
+  await app.register(accountRoutes, { prefix: "/v1", db, providerFor, sealer });
   await app.register(creditRoutes, { prefix: "/v1", db });
-  await app.register(adminRoutes, { prefix: "/v1", db, provisionOrder: createProvisioner({ db, provider, sealer }) });
+  await app.register(adminRoutes, { prefix: "/v1", db, provisionOrder: createProvisioner({ db, providerFor, sealer }) });
   return app;
 }

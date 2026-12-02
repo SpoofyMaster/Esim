@@ -11,6 +11,7 @@ const ar: Dict = {
     "sandboxBadge": "تجريبي",
     "from": "ابتداءً من {price}",
     "countries": "{n} دولة",
+    "day": "يوم واحد",
     "days": "{n} يومًا",
     "gb": "{n} GB",
     "unlimited": "غير محدود",

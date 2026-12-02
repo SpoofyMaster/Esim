@@ -78,7 +78,7 @@ export default function Checkout() {
                 {isCountry ? <Flag iso={dest} size={44} /> : <IconBubble name={dest === "global" ? "globe" : "layers"} tone={dest === "global" ? "pink" : "blue"} size={44} />}
                 <View style={{ flex: 1 }}>
                   <Txt v="h3">{destName(dest, locale, t.common.global)}</Txt>
-                  <Txt v="small">{`${plan.dataGb === null ? t.plans.unlimited : fmt(t.common.gb, { n: plan.dataGb })} · ${fmt(t.common.days, { n: plan.validityDays })}`}</Txt>
+                  <Txt v="small">{`${plan.dataGb === null ? t.plans.unlimited : fmt(t.common.gb, { n: plan.dataGb })} · ${fmt(plan.validityDays === 1 ? t.common.day : t.common.days, { n: plan.validityDays })}`}</Txt>
                 </View>
                 {plan.source === "DEV_FIXTURE" && <Badge text={t.common.sandboxBadge} tone="amber" />}
               </View>

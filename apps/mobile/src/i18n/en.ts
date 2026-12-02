@@ -4,6 +4,7 @@ const en = {
     sandboxBadge: "Sandbox",
     from: "From {price}",
     countries: "{n} countries",
+    day: "{n} day",
     days: "{n} days",
     gb: "{n} GB",
     unlimited: "Unlimited",

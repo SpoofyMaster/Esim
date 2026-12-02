@@ -20,12 +20,15 @@ export default function Plans() {
   const isCountry = !dest.startsWith("region:") && dest !== "global";
   const img = destImage(dest);
 
-  // Best choice: unlimited if offered, else the largest data plan; then the rest by data.
+  // Best choice: the unlimited plan closest to a one-week trip if offered, else the largest data plan.
+  // The rest: data plans by size, then unlimited plans by days.
   const ordered = useMemo(() => {
     const list = [...(plans ?? [])];
-    const unl = list.find((p) => p.dataGb === null);
-    const rest = list.filter((p) => p !== unl).sort((a, b) => (a.dataGb ?? 0) - (b.dataGb ?? 0));
-    return { best: unl ?? rest.pop() ?? null, rest };
+    const week = (p: Plan) => Math.abs(p.validityDays - 7) + (p.validityDays < 7 ? 0.5 : 0);
+    const unl = list.filter((p) => p.dataGb === null).sort((a, b) => week(a) - week(b))[0];
+    const rest = list.filter((p) => p !== unl).sort((a, b) => Number(a.dataGb === null) - Number(b.dataGb === null) || (a.dataGb ?? 0) - (b.dataGb ?? 0) || a.validityDays - b.validityDays);
+    const best = unl ?? [...rest].reverse().find((p) => p.dataGb !== null) ?? null;
+    return { best, rest: rest.filter((p) => p !== best) };
   }, [plans]);
   const [sel, setSel] = useState<string | null>(null);
   useEffect(() => { if (ordered.best) setSel(ordered.best.id); }, [ordered.best]);
@@ -76,7 +79,7 @@ export default function Plans() {
               <Radio on={sel === ordered.best.id} />
               <View style={{ flex: 1 }}>
                 <Txt v="h3" style={{ fontSize: 19 }}>{dataLabel(ordered.best)}</Txt>
-                <Txt v="small">{fmt(t.common.days, { n: ordered.best.validityDays })}{ordered.best.hotspot ? ` · ${t.plans.hotspot}` : ""}</Txt>
+                <Txt v="small">{fmt(ordered.best.validityDays === 1 ? t.common.day : t.common.days, { n: ordered.best.validityDays })}{ordered.best.hotspot ? ` · ${t.plans.hotspot}` : ""}</Txt>
               </View>
               <Txt v="h3" style={{ fontSize: 19 }}>{price(ordered.best)}</Txt>
             </View>
@@ -94,7 +97,7 @@ export default function Plans() {
             <Radio on={sel === p.id} />
             <View style={{ flex: 1 }}>
               <Txt v="h3" style={{ fontSize: 19 }}>{dataLabel(p)}</Txt>
-              <Txt v="small">{fmt(t.common.days, { n: p.validityDays })}{p.hotspot ? ` · ${t.plans.hotspot}` : ""}</Txt>
+              <Txt v="small">{fmt(p.validityDays === 1 ? t.common.day : t.common.days, { n: p.validityDays })}{p.hotspot ? ` · ${t.plans.hotspot}` : ""}</Txt>
             </View>
             <Txt v="h3" style={{ fontSize: 19 }}>{price(p)}</Txt>
           </Tap>

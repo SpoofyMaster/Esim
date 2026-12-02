@@ -4,7 +4,17 @@ import type { Sealer } from "./crypto";
 import { awardForOrder } from "./credits";
 
 /** Provisions every unprovisioned item of a paid order. Safe to call again: items already provisioned are skipped. */
-export function createProvisioner({ db, provider, sealer }: { db: Db; provider: EsimProvider; sealer: Sealer }) {
+/** The provider for a supplier id. Never falls back to another supplier: a Zendit plan must never get a sandbox eSIM. */
+export type ProviderFor = (supplierId: string) => EsimProvider;
+export function providerRouter(providers: EsimProvider[]): ProviderFor {
+  return (supplierId) => {
+    const p = providers.find((x) => x.id === supplierId);
+    if (!p) throw new ProviderError(supplierId, false, `No provider configured for supplier "${supplierId}"`);
+    return p;
+  };
+}
+
+export function createProvisioner({ db, providerFor, sealer }: { db: Db; providerFor: ProviderFor; sealer: Sealer }) {
   return async function provisionOrder(orderId: string): Promise<"FULFILLED" | "PROVISIONING_FAILED"> {
     await db.order.update({ where: { id: orderId }, data: { status: "PROVISIONING" } });
     const order = await db.order.findUniqueOrThrow({ where: { id: orderId }, include: { items: { include: { retailPlan: { include: { supplierPlan: true } }, esim: true } } } });
@@ -14,7 +24,7 @@ export function createProvisioner({ db, provider, sealer }: { db: Db; provider: 
         if (item.topUpOfEsimId) {
           const target = await db.esimProfile.findUniqueOrThrow({ where: { id: item.topUpOfEsimId } });
           const sp = item.retailPlan.supplierPlan;
-          const r = await provider.topUp(target.iccid, sp.externalId, item.id);
+          const r = await providerFor(target.supplierId).topUp(target.iccid, sp.externalId, item.id);
           await db.$transaction([
             db.orderItem.update({ where: { id: item.id }, data: { supplierOrderRef: r.supplierOrderRef, provisionAttempts: 1, provisionedAt: new Date() } }),
             db.esimProfile.update({ where: { id: target.id }, data: { dataTotalMb: target.dataTotalMb === null || sp.dataMb === null ? null : target.dataTotalMb + sp.dataMb } }),
@@ -22,6 +32,7 @@ export function createProvisioner({ db, provider, sealer }: { db: Db; provider: 
           continue;
         }
         const sp = item.retailPlan.supplierPlan;
+        const provider = providerFor(sp.supplierId);
         let attempt = 0;
         for (;;) {
           attempt++;

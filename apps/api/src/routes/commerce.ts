@@ -1,16 +1,15 @@
 // Sandbox commerce: checkout → (sandbox) payment → signed webhook → provisioning → order fulfilled.
 // No real money moves: the only payment provider wired here is "sandbox". Stripe test mode plugs into the same
 // webhook path once keys exist (BLOCKERS B-4).
-import { createProvisioner } from "../provisioning";
+import { createProvisioner, type ProviderFor } from "../provisioning";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Db } from "@bleusim/database";
-import type { EsimProvider } from "@bleusim/provider-adapters";
 import { hmac, sha256, token, verifyHmac, type Sealer } from "../crypto";
 import { CREDIT_RULES, refundSpend, spend } from "../credits";
 import type { PaymentGateway } from "../payments";
 
-export interface CommerceDeps { db: Db; provider: EsimProvider; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway }
+export interface CommerceDeps { db: Db; providerFor: ProviderFor; sealer: Sealer; webhookSecret: string; payments?: PaymentGateway }
 
 const CheckoutBody = z.object({
   retailPlanId: z.string().min(3).max(80),
@@ -22,7 +21,7 @@ const CheckoutBody = z.object({
 
 export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
   const provisionOrder = createProvisioner(deps);
-  const { db, provider, sealer, webhookSecret, payments } = deps;
+  const { db, sealer, webhookSecret, payments } = deps;
 
   /** One payment outcome, from any provider's webhook. Idempotent by event id and by order state. */
   async function settle(evt: { id: string; provider: string; type: "succeeded" | "failed"; paymentRef: string; payload: object }) {

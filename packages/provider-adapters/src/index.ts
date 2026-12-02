@@ -1,5 +1,5 @@
-// Provider-independent eSIM supplier interface (spec §25). Real adapters (eSIM Go, 1GLOBAL, Gigs, ...) are added
-// only from official documentation once contracts and credentials exist. Nothing here calls a real network.
+// Provider-independent eSIM supplier interface (spec §25). Real adapters are added only from official documentation
+// once contracts and credentials exist: Zendit (zendit.ts). The sandbox provider below never calls a network.
 
 export interface ProvisionRequest { supplierPlanExternalId: string; idempotencyKey: string; customerRef: string }
 export interface ProvisionResult { iccid: string; lpa: string; smdpAddress: string; matchingId: string; supplierOrderRef: string; isSandbox: boolean }
@@ -55,3 +55,5 @@ export function createSandboxProvider(opts: { failEveryNth?: number } = {}): Esi
     },
   };
 }
+
+export * from "./zendit";

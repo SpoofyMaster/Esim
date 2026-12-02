@@ -1,12 +1,12 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Db } from "@bleusim/database";
-import type { EsimProvider } from "@bleusim/provider-adapters";
+import type { ProviderFor } from "../provisioning";
 import { requireUser } from "../auth";
 import { sha256, token, type Sealer } from "../crypto";
 
-export async function accountRoutes(app: FastifyInstance, opts: { db: Db; provider: EsimProvider; sealer: Sealer }) {
-  const { db, provider, sealer } = opts;
+export async function accountRoutes(app: FastifyInstance, opts: { db: Db; providerFor: ProviderFor; sealer: Sealer }) {
+  const { db, providerFor, sealer } = opts;
 
   app.get("/me/esims", async (req, reply) => {
     const user = requireUser(req, reply); if (!user) return;
@@ -19,7 +19,7 @@ export async function accountRoutes(app: FastifyInstance, opts: { db: Db; provid
       // Live usage from the supplier; recorded so the dashboard and admin share one history.
       let usedMb = e.dataUsedMb, live = false;
       try {
-        const u = await provider.usage(e.iccid);
+        const u = await providerFor(e.supplierId).usage(e.iccid);
         usedMb = u.usedMb; live = true;
         await db.usageRecord.create({ data: { esimId: e.id, usedMb: u.usedMb, remainingMb: e.dataTotalMb === null ? null : e.dataTotalMb - u.usedMb } });
       } catch { /* show last known usage */ }
