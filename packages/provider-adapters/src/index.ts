@@ -24,11 +24,11 @@ const planGb = (externalId: string) => { const m = /-(\d+)-\d+$/.exec(externalId
  * SANDBOX provider. Deterministic and offline. Issues ICCIDs in a clearly fake range and an SM-DP+ address on the
  * reserved `.invalid` TLD, so a sandbox QR code can never install a real profile on a device.
  */
-export function createSandboxProvider(opts: { failEveryNth?: number } = {}): EsimProvider {
+export function createSandboxProvider(opts: { failEveryNth?: number; /** stand in for a supplier not connected yet (development only) */ id?: string } = {}): EsimProvider {
   const usage = new Map<string, { used: number; total: number | null }>();
   let calls = 0;
   return {
-    id: "dev-sandbox",
+    id: opts.id ?? "dev-sandbox",
     isSandbox: true,
     async provision(req) {
       calls++;

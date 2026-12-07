@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "resolveJsonModule": true, "noEmit": true }, "include": ["src", "scripts", "test"] }

@@ -16,6 +16,9 @@ importers:
       '@bleusim/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@bleusim/geospatial':
+        specifier: workspace:*
+        version: link:../../packages/geospatial
       '@bleusim/provider-adapters':
         specifier: workspace:*
         version: link:../../packages/provider-adapters
@@ -263,7 +266,18 @@ importers:
         specifier: workspace:*
         version: link:../catalog
 
-  packages/catalog: {}
+  packages/catalog:
+    dependencies:
+      '@bleusim/geospatial':
+        specifier: workspace:*
+        version: link:../geospatial
+    devDependencies:
+      tsx:
+        specifier: ^4.20.0
+        version: 4.23.15
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.15)
 
   packages/database:
     dependencies:

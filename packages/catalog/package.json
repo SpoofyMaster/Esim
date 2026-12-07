@@ -1,1 +1,14 @@
-{ "name": "@bleusim/catalog", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts" }
+{
+  "name": "@bleusim/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build:prices": "tsx scripts/build-price-list.ts",
+    "test": "vitest run"
+  },
+  "dependencies": { "@bleusim/geospatial": "workspace:*" },
+  "devDependencies": { "tsx": "^4.20.0", "vitest": "^3.2.0" }
+}

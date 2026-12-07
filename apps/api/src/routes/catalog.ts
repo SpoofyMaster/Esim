@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Db } from "@bleusim/database";
-import type { Plan, DestinationSummary } from "@bleusim/catalog";
+import { planById, type Plan, type DestinationSummary } from "@bleusim/catalog";
 
 const DestId = z.string().regex(/^([a-z]{2}|region:[a-z-]+|global)$/);
 const Currency = z.enum(["USD", "EUR", "GBP", "MAD", "AED", "CAD", "AUD"]).default("USD");
@@ -11,7 +11,7 @@ export async function catalogRoutes(app: FastifyInstance, opts: { db: Db }) {
 
   app.get("/destinations", async (req, reply) => {
     const { currency } = z.object({ currency: Currency }).parse(req.query);
-    if (currency !== "USD") return reply.status(422).send({ error: "currency_unavailable", message: "Only USD is priced in the sandbox catalog" });
+    if (currency !== "USD") return reply.status(422).send({ error: "currency_unavailable", message: "Prices are in USD only for now" });
     const rows = await db.destination.findMany({ where: { active: true }, include: { plans: { where: { active: true }, select: { priceMinor: true, currency: true, source: true } } } });
     const out: (DestinationSummary & { id: string; kind: string })[] = rows
       .filter((d) => d.plans.length)
@@ -34,6 +34,10 @@ export async function catalogRoutes(app: FastifyInstance, opts: { db: Db }) {
     });
     const plans: Plan[] = rows.map((r) => {
       const sp = r.supplierPlan;
+      // Price-list plans: the price list's own description (speed rule, data exit, bundle...), with the price the
+      // database sells at (synced from the same list).
+      const listed = planById(r.id);
+      if (listed) return { ...listed, scope: dest.kind === "COUNTRY" ? listed.scope : dest.kind === "REGION" ? { kind: "region", id: id.slice(7) } : { kind: "global" }, price: { amount: r.priceMinor / 100, currency: r.currency as "USD" } };
       return {
         id: r.id,
         scope: dest.kind === "COUNTRY" ? { kind: "country", iso2: id.toUpperCase() } : dest.kind === "REGION" ? { kind: "region", id: id.slice(7) } : { kind: "global" },
@@ -60,7 +64,9 @@ export async function catalogRoutes(app: FastifyInstance, opts: { db: Db }) {
     const r = await db.retailPlan.findFirst({ where: { id, active: true }, include: { supplierPlan: { include: { coverages: true } }, destination: true } });
     if (!r) return reply.status(404).send({ error: "not_found", message: "Plan not found" });
     const sp = r.supplierPlan;
+    const listed = planById(r.id);
     return {
+      ...(listed ? { usage: listed.usage, dataExit: listed.dataExit, tech: listed.tech, bundle: listed.bundle, networks: listed.networks } : {}),
       id: r.id, destination: { id: r.destination.id, kind: r.destination.kind, names: r.destination.names },
       dataGb: sp.dataMb === null ? null : sp.dataMb / 1024, fairUsage: sp.fairUsage, validityDays: sp.validityDays,
       price: { amount: r.priceMinor / 100, currency: r.currency }, coverageCount: sp.coverages.length,

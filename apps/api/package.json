@@ -8,12 +8,14 @@
     "start": "tsx src/server.ts",
     "grant-role": "tsx src/scripts/grant-role.ts",
     "sync:zendit": "tsx src/scripts/sync-zendit.ts",
+    "sync:prices": "tsx src/scripts/sync-prices.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@bleusim/catalog": "workspace:*",
     "@bleusim/database": "workspace:*",
+    "@bleusim/geospatial": "workspace:*",
     "@bleusim/provider-adapters": "workspace:*",
     "@fastify/cookie": "11.1.5",
     "@fastify/cors": "11.4.3",

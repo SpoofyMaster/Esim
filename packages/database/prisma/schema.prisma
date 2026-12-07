@@ -163,7 +163,7 @@ model SupplierPlan {
   topUp          Boolean      @default(true)
   kycRequired    Boolean      @default(false)
   activationPolicy String     @default("on_first_connection")
-  activationWindowDays Int    @default(180)
+  activationWindowDays Int? // null = the supplier states no installation deadline
   raw            Json?
   syncedAt       DateTime     @default(now())
   coverages      Coverage[]

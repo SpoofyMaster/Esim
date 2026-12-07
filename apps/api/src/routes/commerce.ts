@@ -13,6 +13,8 @@ export interface CommerceDeps { db: Db; providerFor: ProviderFor; sealer: Sealer
 
 const CheckoutBody = z.object({
   retailPlanId: z.string().min(3).max(80),
+  /** Several identical eSIMs in one order (e.g. one per traveller). */
+  quantity: z.number().int().min(1).max(5).default(1),
   email: z.email().max(254),
   idempotencyKey: z.string().min(16).max(80),
   /** Signed-in buyers can pay part or all of the order with their credits. */
@@ -21,7 +23,7 @@ const CheckoutBody = z.object({
 
 export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
   const provisionOrder = createProvisioner(deps);
-  const { db, sealer, webhookSecret, payments } = deps;
+  const { db, providerFor, sealer, webhookSecret, payments } = deps;
 
   /** One payment outcome, from any provider's webhook. Idempotent by event id and by order state. */
   async function settle(evt: { id: string; provider: string; type: "succeeded" | "failed"; paymentRef: string; payload: object }) {
@@ -54,6 +56,12 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
 
     const plan = await db.retailPlan.findFirst({ where: { id: body.retailPlanId, active: true }, include: { supplierPlan: true } });
     if (!plan) return reply.status(404).send({ error: "plan_not_found", message: "This plan is not available" });
+    // Never take a payment for a plan no supplier connection can deliver.
+    try { providerFor(plan.supplierPlan.supplierId); } catch {
+      return reply.status(409).send({ error: "plan_unavailable", message: "This plan can't be bought yet. Nothing was charged." });
+    }
+    const qty = body.quantity;
+    const subtotal = plan.priceMinor * qty;
 
     const accessToken = token();
     const paymentRef = "sbxpay_" + token(12);
@@ -68,13 +76,13 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
       const o = await tx.order.create({
         data: {
           number, email: body.email.toLowerCase(), currency: plan.currency, userId,
-          subtotalMinor: plan.priceMinor, totalMinor: plan.priceMinor,
+          subtotalMinor: subtotal, totalMinor: subtotal,
           idempotencyKey: body.idempotencyKey, accessTokenHash: sha256(accessToken),
-          items: { create: { retailPlanId: plan.id, unitPriceMinor: plan.priceMinor, wholesaleMinor: plan.supplierPlan.wholesaleMinor, supplierId: plan.supplierPlan.supplierId } },
+          items: { create: Array.from({ length: qty }, () => ({ retailPlanId: plan.id, unitPriceMinor: plan.priceMinor, wholesaleMinor: plan.supplierPlan.wholesaleMinor, supplierId: plan.supplierPlan.supplierId })) },
         },
       });
-      const credits = canUseCredits ? await spend(tx, userId!, o.id, plan.priceMinor) : 0;
-      const total = plan.priceMinor - credits;
+      const credits = canUseCredits ? await spend(tx, userId!, o.id, subtotal) : 0;
+      const total = subtotal - credits;
       const paidByCredits = total === 0;
       return tx.order.update({
         where: { id: o.id },
@@ -93,7 +101,7 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
       try { order = await createOrder(); break; }
       catch (e) { if ((e as { code?: string }).code !== "P2034" || attempt === 4) throw e; }
     }
-    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, sandbox: !payments, creditsMinor: order.creditsMinor } } });
+    await db.auditLog.create({ data: { action: "order.created", target: order.id, meta: { plan: plan.id, quantity: qty, sandbox: !payments, creditsMinor: order.creditsMinor } } });
     const base = { orderId: order.id, orderNumber: number, accessToken, credits: { minor: order.creditsMinor, currency: plan.currency }, sandbox: !payments };
 
     // Fully paid with credits: nothing to pay, the eSIM is issued right away.

@@ -267,7 +267,7 @@ export type SupplierPlanGroupByOutputType = {
   topUp: boolean
   kycRequired: boolean
   activationPolicy: string
-  activationWindowDays: number
+  activationWindowDays: number | null
   raw: runtime.JsonValue | null
   syncedAt: Date
   _count: SupplierPlanCountAggregateOutputType | null
@@ -309,7 +309,7 @@ export type SupplierPlanWhereInput = {
   topUp?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   kycRequired?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   activationPolicy?: Prisma.StringFilter<"SupplierPlan"> | string
-  activationWindowDays?: Prisma.IntFilter<"SupplierPlan"> | number
+  activationWindowDays?: Prisma.IntNullableFilter<"SupplierPlan"> | number | null
   raw?: Prisma.JsonNullableFilter<"SupplierPlan">
   syncedAt?: Prisma.DateTimeFilter<"SupplierPlan"> | Date | string
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
@@ -331,7 +331,7 @@ export type SupplierPlanOrderByWithRelationInput = {
   topUp?: Prisma.SortOrder
   kycRequired?: Prisma.SortOrder
   activationPolicy?: Prisma.SortOrder
-  activationWindowDays?: Prisma.SortOrder
+  activationWindowDays?: Prisma.SortOrderInput | Prisma.SortOrder
   raw?: Prisma.SortOrderInput | Prisma.SortOrder
   syncedAt?: Prisma.SortOrder
   supplier?: Prisma.SupplierOrderByWithRelationInput
@@ -357,7 +357,7 @@ export type SupplierPlanWhereUniqueInput = Prisma.AtLeast<{
   topUp?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   kycRequired?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   activationPolicy?: Prisma.StringFilter<"SupplierPlan"> | string
-  activationWindowDays?: Prisma.IntFilter<"SupplierPlan"> | number
+  activationWindowDays?: Prisma.IntNullableFilter<"SupplierPlan"> | number | null
   raw?: Prisma.JsonNullableFilter<"SupplierPlan">
   syncedAt?: Prisma.DateTimeFilter<"SupplierPlan"> | Date | string
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
@@ -379,7 +379,7 @@ export type SupplierPlanOrderByWithAggregationInput = {
   topUp?: Prisma.SortOrder
   kycRequired?: Prisma.SortOrder
   activationPolicy?: Prisma.SortOrder
-  activationWindowDays?: Prisma.SortOrder
+  activationWindowDays?: Prisma.SortOrderInput | Prisma.SortOrder
   raw?: Prisma.SortOrderInput | Prisma.SortOrder
   syncedAt?: Prisma.SortOrder
   _count?: Prisma.SupplierPlanCountOrderByAggregateInput
@@ -406,7 +406,7 @@ export type SupplierPlanScalarWhereWithAggregatesInput = {
   topUp?: Prisma.BoolWithAggregatesFilter<"SupplierPlan"> | boolean
   kycRequired?: Prisma.BoolWithAggregatesFilter<"SupplierPlan"> | boolean
   activationPolicy?: Prisma.StringWithAggregatesFilter<"SupplierPlan"> | string
-  activationWindowDays?: Prisma.IntWithAggregatesFilter<"SupplierPlan"> | number
+  activationWindowDays?: Prisma.IntNullableWithAggregatesFilter<"SupplierPlan"> | number | null
   raw?: Prisma.JsonNullableWithAggregatesFilter<"SupplierPlan">
   syncedAt?: Prisma.DateTimeWithAggregatesFilter<"SupplierPlan"> | Date | string
 }
@@ -424,7 +424,7 @@ export type SupplierPlanCreateInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierPlansInput
@@ -446,7 +446,7 @@ export type SupplierPlanUncheckedCreateInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   coverages?: Prisma.CoverageUncheckedCreateNestedManyWithoutSupplierPlanInput
@@ -466,7 +466,7 @@ export type SupplierPlanUpdateInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierPlansNestedInput
@@ -488,7 +488,7 @@ export type SupplierPlanUncheckedUpdateInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coverages?: Prisma.CoverageUncheckedUpdateManyWithoutSupplierPlanNestedInput
@@ -509,7 +509,7 @@ export type SupplierPlanCreateManyInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
 }
@@ -527,7 +527,7 @@ export type SupplierPlanUpdateManyMutationInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -546,7 +546,7 @@ export type SupplierPlanUncheckedUpdateManyInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -731,7 +731,7 @@ export type SupplierPlanCreateWithoutSupplierInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   coverages?: Prisma.CoverageCreateNestedManyWithoutSupplierPlanInput
@@ -751,7 +751,7 @@ export type SupplierPlanUncheckedCreateWithoutSupplierInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   coverages?: Prisma.CoverageUncheckedCreateNestedManyWithoutSupplierPlanInput
@@ -801,7 +801,7 @@ export type SupplierPlanScalarWhereInput = {
   topUp?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   kycRequired?: Prisma.BoolFilter<"SupplierPlan"> | boolean
   activationPolicy?: Prisma.StringFilter<"SupplierPlan"> | string
-  activationWindowDays?: Prisma.IntFilter<"SupplierPlan"> | number
+  activationWindowDays?: Prisma.IntNullableFilter<"SupplierPlan"> | number | null
   raw?: Prisma.JsonNullableFilter<"SupplierPlan">
   syncedAt?: Prisma.DateTimeFilter<"SupplierPlan"> | Date | string
 }
@@ -819,7 +819,7 @@ export type SupplierPlanCreateWithoutCoveragesInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierPlansInput
@@ -840,7 +840,7 @@ export type SupplierPlanUncheckedCreateWithoutCoveragesInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   retailPlans?: Prisma.RetailPlanUncheckedCreateNestedManyWithoutSupplierPlanInput
@@ -875,7 +875,7 @@ export type SupplierPlanUpdateWithoutCoveragesInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierPlansNestedInput
@@ -896,7 +896,7 @@ export type SupplierPlanUncheckedUpdateWithoutCoveragesInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   retailPlans?: Prisma.RetailPlanUncheckedUpdateManyWithoutSupplierPlanNestedInput
@@ -915,7 +915,7 @@ export type SupplierPlanCreateWithoutRetailPlansInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierPlansInput
@@ -936,7 +936,7 @@ export type SupplierPlanUncheckedCreateWithoutRetailPlansInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
   coverages?: Prisma.CoverageUncheckedCreateNestedManyWithoutSupplierPlanInput
@@ -971,7 +971,7 @@ export type SupplierPlanUpdateWithoutRetailPlansInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierPlansNestedInput
@@ -992,7 +992,7 @@ export type SupplierPlanUncheckedUpdateWithoutRetailPlansInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coverages?: Prisma.CoverageUncheckedUpdateManyWithoutSupplierPlanNestedInput
@@ -1011,7 +1011,7 @@ export type SupplierPlanCreateManySupplierInput = {
   topUp?: boolean
   kycRequired?: boolean
   activationPolicy?: string
-  activationWindowDays?: number
+  activationWindowDays?: number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Date | string
 }
@@ -1029,7 +1029,7 @@ export type SupplierPlanUpdateWithoutSupplierInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coverages?: Prisma.CoverageUpdateManyWithoutSupplierPlanNestedInput
@@ -1049,7 +1049,7 @@ export type SupplierPlanUncheckedUpdateWithoutSupplierInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coverages?: Prisma.CoverageUncheckedUpdateManyWithoutSupplierPlanNestedInput
@@ -1069,7 +1069,7 @@ export type SupplierPlanUncheckedUpdateManyWithoutSupplierInput = {
   topUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kycRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationPolicy?: Prisma.StringFieldUpdateOperationsInput | string
-  activationWindowDays?: Prisma.IntFieldUpdateOperationsInput | number
+  activationWindowDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   raw?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1231,7 +1231,7 @@ export type $SupplierPlanPayload<ExtArgs extends runtime.Types.Extensions.Intern
     topUp: boolean
     kycRequired: boolean
     activationPolicy: string
-    activationWindowDays: number
+    activationWindowDays: number | null
     raw: runtime.JsonValue | null
     syncedAt: Date
   }, ExtArgs["result"]["supplierPlan"]>
