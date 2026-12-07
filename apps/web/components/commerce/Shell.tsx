@@ -4,12 +4,12 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import type { Locale } from "@/lib/i18n";
 // Universe B shell: calm and legible. Localized pages get the full site header and footer;
 // checkout, account and sign-in keep a minimal, distraction-free header.
-export function CommerceShell({ children, step, lang }: { children: React.ReactNode; step?: string; lang?: Locale }) {
+export function CommerceShell({ children, step, lang, wide }: { children: React.ReactNode; step?: string; lang?: Locale; wide?: boolean }) {
   if (lang) {
     return (
       <div className="min-h-dvh bg-white text-ice-900">
         <SiteHeader lang={lang} />
-        <main className="mx-auto max-w-3xl px-5 py-10">{children}</main>
+        <main className={`mx-auto px-5 py-10 ${wide ? "max-w-6xl" : "max-w-3xl"}`}>{children}</main>
         <SiteFooter lang={lang} />
       </div>
     );

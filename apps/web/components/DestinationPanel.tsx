@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n/client";
 import { fmt, intlLocale, localePath, type Dict, type Locale } from "@/lib/i18n";
 
 function detailsHref(s: NonNullable<Selection>) { if (s.kind === "country") { const c = countryByIso2(s.iso2); return c ? `/esim/${slugOf(c)}` : null; } return s.kind === "region" ? `/esim/region/${s.id}` : "/esim/global"; }
-import type { Plan } from "@bleusim/catalog";
+import { planGroups, defaultPlan, usageLabel, type Plan } from "@bleusim/catalog";
 import { catalog, formatPrice } from "@/lib/catalog";
 import { explorer, useExplorer, type Selection } from "@/lib/store";
 
@@ -33,7 +33,14 @@ export function DestinationPanel() {
     let alive = true;
     setLoad({ state: "loading" }); setChosen(null);
     const p = selection.kind === "country" ? catalog.plansForCountry(selection.iso2) : selection.kind === "region" ? catalog.plansForRegion(selection.id) : catalog.globalPlans();
-    p.then((plans) => { if (alive) { setLoad({ state: "ready", plans }); setChosen(plans[2]?.id ?? plans[0]?.id ?? null); } })
+    // Same order as the sales page: recommended first, data plans by size, then unlimited. Region and global
+    // panels show the widest bundle; the sales page ("details") lists every bundle.
+    p.then((all) => {
+      if (!alive) return;
+      const g = planGroups(all)[0];
+      const plans = g ? g.cards.flatMap((c) => (c.kind === "plan" ? [c.plan] : c.options)) : [];
+      setLoad({ state: "ready", plans }); setChosen(g ? defaultPlan(g)?.id ?? null : null);
+    })
       .catch((e: unknown) => alive && setLoad({ state: "error", message: e instanceof Error ? e.message : "Unknown error" }));
     return () => { alive = false; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -111,10 +118,10 @@ export function DestinationPanel() {
         {plan && (
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl bg-white/[0.04] p-4 text-sm">
             <div><dt className="text-ice-400">{P.network}</dt><dd className="text-ice-50">{[...new Set(plan.networks.flatMap((n) => n.tech))].join(" / ")}</dd></div>
-            <div><dt className="text-ice-400">{P.hotspot}</dt><dd className="text-ice-50">{plan.hotspot ? P.allowed : P.no}</dd></div>
-            <div><dt className="text-ice-400">{P.activation}</dt><dd className="text-ice-50">{fmt(P.activationValue, { n: plan.activation.windowDays })}</dd></div>
+            {plan.hotspot && <div><dt className="text-ice-400">{P.hotspot}</dt><dd className="text-ice-50">{P.allowed}</dd></div>}
+            <div><dt className="text-ice-400">{P.activation}</dt><dd className="text-ice-50">{t.plans.startsTitle}</dd></div>
             <div><dt className="text-ice-400">{P.coverage}</dt><dd className="text-ice-50">{plan.coverage.length === 1 ? P.countriesOne : fmt(P.countriesMany, { n: plan.coverage.length })}</dd></div>
-            {plan.fairUsage && <div className="col-span-2"><dt className="text-ice-400">{P.fairUse}</dt><dd className="text-ice-50">{plan.fairUsage}</dd></div>}
+            {usageLabel(plan.usage, plan, t.plans).length > 0 && <div className="col-span-2"><dt className="text-ice-400">{t.plans.includesTitle}</dt><dd className="text-ice-50">{usageLabel(plan.usage, plan, t.plans).join(" · ")}</dd></div>}
           </dl>
         )}
       </div>

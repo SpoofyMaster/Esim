@@ -46,7 +46,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
             <li><a href={L("/cookies")} className="underline-offset-4 hover:underline">{t.cookies}</a></li>
           </ul>
         </div>
-        <p className="mt-6 text-xs text-ice-500">{t.sandbox}</p>
       </div>
     </footer>
   );

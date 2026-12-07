@@ -5,11 +5,14 @@ import { api, API_URL } from "@/lib/api";
 import { formatPrice } from "@/lib/catalog";
 import { SandboxBanner } from "./Shell";
 
-interface PlanDetail { id: string; destination: { names: { en: string } }; dataGb: number | null; validityDays: number; price: { amount: number; currency: string }; coverageCount: number; activation: { windowDays: number }; hotspot: boolean; source: string }
+interface PlanDetail { id: string; destination: { names: { en: string } }; dataGb: number | null; validityDays: number; price: { amount: number; currency: string }; coverageCount: number; activation: { windowDays: number | null }; hotspot: boolean; source: string }
 interface CheckoutRes { orderId: string; accessToken: string; paymentRef: string }
 
 export function CheckoutForm() {
-  const planId = useSearchParams().get("plan") ?? "";
+  const params = useSearchParams();
+  const planId = params.get("plan") ?? "";
+  // Number of identical eSIMs (one per traveller), chosen on the plan page: 1 to 5.
+  const [qty, setQty] = useState(() => Math.min(5, Math.max(1, Number.parseInt(params.get("qty") ?? "1", 10) || 1)));
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [email, setEmail] = useState("");
@@ -28,7 +31,7 @@ export function CheckoutForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setErr(null);
-    try { setPending(await api<CheckoutRes>("/v1/checkout", { method: "POST", json: { retailPlanId: planId, email, idempotencyKey: idemKey } })); }
+    try { setPending(await api<CheckoutRes>("/v1/checkout", { method: "POST", json: { retailPlanId: planId, quantity: qty, email, idempotencyKey: idemKey } })); }
     catch (e) { setErr((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -56,7 +59,7 @@ export function CheckoutForm() {
               <label htmlFor="email" className="block text-sm font-medium">Email for your eSIM</label>
               <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 className="mt-1.5 h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 outline-none focus:border-[var(--focus)]" />
-              <p className="mt-1.5 text-xs text-[var(--fg-muted)]">We send your QR code and installation steps here. <a href={`/login?next=${encodeURIComponent(`/checkout?plan=${planId}`)}`} className="underline">Sign in</a> to keep it in My eSIMs.</p>
+              <p className="mt-1.5 text-xs text-[var(--fg-muted)]">We send your QR code and installation steps here. <a href={`/login?next=${encodeURIComponent(`/checkout?plan=${planId}&qty=${qty}`)}`} className="underline">Sign in</a> to keep it in My eSIMs.</p>
             </div>
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" required checked={compat} onChange={(e) => setCompat(e.target.checked)} className="mt-0.5 size-4 accent-[var(--accent)]" />
@@ -64,7 +67,7 @@ export function CheckoutForm() {
             </label>
             {err && <p role="alert" className="text-sm text-red-700">{err}</p>}
             <button disabled={busy} className="h-12 w-full rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400 disabled:opacity-60">
-              {busy ? "Creating order…" : `Continue to payment · ${formatPrice(plan.price.amount, plan.price.currency)}`}
+              {busy ? "Creating order…" : `Continue to payment · ${formatPrice(plan.price.amount * qty, plan.price.currency)}`}
             </button>
           </form>
         ) : (
@@ -83,13 +86,21 @@ export function CheckoutForm() {
         <p className="text-sm text-[var(--fg-muted)]">{plan.destination.names.en}</p>
         <p className="mt-1 font-display text-2xl font-semibold">{label} <span className="text-base font-normal text-[var(--fg-muted)]">· {plan.validityDays} days</span></p>
         <ul className="mt-4 space-y-1.5 text-sm text-[var(--fg-muted)]">
-          <li>Activates on arrival, within {plan.activation.windowDays} days of purchase</li>
+          <li>{plan.activation.windowDays ? `Activates on arrival, within ${plan.activation.windowDays} days of purchase` : "Starts when it first connects in a covered country"}</li>
           <li>{plan.coverageCount} {plan.coverageCount === 1 ? "country" : "countries"} covered</li>
-          <li>Hotspot {plan.hotspot ? "allowed" : "not allowed"}</li>
+          {plan.hotspot && <li>Hotspot allowed</li>}
           <li>Data only, no phone number</li>
         </ul>
-        <div className="mt-5 flex items-baseline justify-between border-t border-[var(--border)] pt-4">
-          <span className="text-sm">Total</span><span className="font-display text-xl font-semibold">{formatPrice(plan.price.amount, plan.price.currency)}</span>
+        <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4">
+          <span id="qty-l" className="text-sm">eSIMs</span>
+          <div role="group" aria-labelledby="qty-l" className="flex items-center gap-1">
+            <button type="button" aria-label="Remove one eSIM" disabled={!!pending || qty <= 1} onClick={() => setQty((q) => q - 1)} className="grid size-8 place-items-center rounded-full border border-[var(--border)] disabled:opacity-35">−</button>
+            <output aria-live="polite" className="w-7 text-center font-medium">{qty}</output>
+            <button type="button" aria-label="Add one eSIM" disabled={!!pending || qty >= 5} onClick={() => setQty((q) => q + 1)} className="grid size-8 place-items-center rounded-full border border-[var(--border)] disabled:opacity-35">+</button>
+          </div>
+        </div>
+        <div className="mt-3 flex items-baseline justify-between">
+          <span className="text-sm">Total</span><span className="font-display text-xl font-semibold">{formatPrice(plan.price.amount * qty, plan.price.currency)}</span>
         </div>
       </aside>
     </div>

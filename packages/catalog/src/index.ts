@@ -48,5 +48,6 @@ export interface CatalogProvider {
 }
 
 export { devFixtureCatalog, DEV_COVERAGE, regionCoverage } from "./dev-fixture";
-export { priceListCatalog, priceList, planById, planIdOf, priceOf, findPlan, bundles, PRICE_LIST_SUPPLIER, type PriceListDestination } from "./price-list";
-export { usageLabel, dataExitLabel, type UsageStrings } from "./labels";
+export { priceListCatalog, PRICE_LIST_COVERAGE, priceListRegionCoverage, priceList, planById, planIdOf, priceOf, findPlan, bundles, PRICE_LIST_SUPPLIER, type PriceListDestination } from "./price-list";
+export { usageLabel, dataExitLabel, speedLabel, type UsageStrings } from "./labels";
+export { planGroups, defaultPlan, bundleName, type PlanCard, type PlanGroup } from "./display";

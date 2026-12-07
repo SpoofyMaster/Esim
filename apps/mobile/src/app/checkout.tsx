@@ -17,7 +17,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const newKey = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 
 export default function Checkout() {
-  const { dest = "", plan: planId = "" } = useLocalSearchParams<{ dest: string; plan: string }>();
+  const { dest = "", plan: planId = "", qty: qtyParam = "1" } = useLocalSearchParams<{ dest: string; plan: string; qty?: string }>();
+  // Identical eSIMs in one order (one per traveller), chosen on the plans screen: 1 to 5.
+  const qty = Math.min(5, Math.max(1, Number.parseInt(qtyParam, 10) || 1));
   const { t, locale, rtl } = useI18n();
   const { user } = useSession();
   const insets = useSafeAreaInsets();
@@ -32,7 +34,7 @@ export default function Checkout() {
   // Credits wallet (signed-in buyers): on by default when there is a balance in the plan's currency.
   const wallet = useAsync(() => (user ? getCredits().catch(() => null) : Promise.resolve(null)), [user?.id]);
   const [useCredits, setUseCredits] = useState(true);
-  const priceMinor = plan ? Math.round(plan.price.amount * 100) : 0;
+  const priceMinor = plan ? Math.round(plan.price.amount * 100) * qty : 0;
   const available = wallet.data && plan && wallet.data.balance.currency === plan.price.currency ? wallet.data.balance.minor : 0;
   const creditsUsed = useCredits ? Math.min(available, priceMinor) : 0;
   const toPayMinor = priceMinor - creditsUsed;
@@ -43,7 +45,7 @@ export default function Checkout() {
     if (!valid || !plan) return;
     setBusy(true); setError(null);
     try {
-      const o = await api<{ orderId: string; accessToken: string; paymentRef: string | null; paid?: boolean; paymentProvider?: string; clientSecret?: string; publishableKey?: string | null; amount: { currency: string } }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, email: email.trim(), idempotencyKey: idem, useCredits: creditsUsed > 0 } });
+      const o = await api<{ orderId: string; accessToken: string; paymentRef: string | null; paid?: boolean; paymentProvider?: string; clientSecret?: string; publishableKey?: string | null; amount: { currency: string } }>("/checkout", { method: "POST", json: { retailPlanId: plan.id, quantity: qty, email: email.trim(), idempotencyKey: idem, useCredits: creditsUsed > 0 } });
       if (o.paymentProvider === "stripe" && o.clientSecret && o.publishableKey) {
         // Card / Apple Pay / Google Pay. The order screen then waits for Stripe's webhook to confirm and issue the eSIM.
         const r = await payWithStripe({ clientSecret: o.clientSecret, publishableKey: o.publishableKey, email: email.trim(), currency: o.amount.currency });
@@ -78,14 +80,14 @@ export default function Checkout() {
                 {isCountry ? <Flag iso={dest} size={44} /> : <IconBubble name={dest === "global" ? "globe" : "layers"} tone={dest === "global" ? "pink" : "blue"} size={44} />}
                 <View style={{ flex: 1 }}>
                   <Txt v="h3">{destName(dest, locale, t.common.global)}</Txt>
-                  <Txt v="small">{`${plan.dataGb === null ? t.plans.unlimited : fmt(t.common.gb, { n: plan.dataGb })} · ${fmt(plan.validityDays === 1 ? t.common.day : t.common.days, { n: plan.validityDays })}`}</Txt>
+                  <Txt v="small">{`${plan.dataGb === null ? t.plans.unlimited : fmt(t.common.gb, { n: plan.dataGb })} · ${fmt(plan.validityDays === 1 ? t.common.day : t.common.days, { n: plan.validityDays })}${qty > 1 ? ` · × ${qty}` : ""}`}</Txt>
                 </View>
                 {plan.source === "DEV_FIXTURE" && <Badge text={t.common.sandboxBadge} tone="amber" />}
               </View>
               <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.border }} />
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <Txt v="label">{t.checkout.total}</Txt>
-                <Txt v="h2">{formatPrice(plan.price.amount, plan.price.currency, locale)}</Txt>
+                <Txt v="h2">{formatPrice(plan.price.amount * qty, plan.price.currency, locale)}</Txt>
               </View>
             </View>
 

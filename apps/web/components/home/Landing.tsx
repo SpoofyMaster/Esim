@@ -133,7 +133,6 @@ export function Landing({ lang, tabs }: { lang: Locale; tabs: TabDef[] }) {
             <PrimaryLink href={L("/destinations")} className="self-start md:self-auto">{t.viewAll}</PrimaryLink>
           </Reveal>
           <Reveal className="mt-10" delay={0.05}><DestinationTabs tabs={tabs} label={t.tabsLabel} /></Reveal>
-          <p className="mt-5 text-xs text-ice-500">{d.site.sandbox}</p>
         </div>
       </section>
 

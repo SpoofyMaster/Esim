@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { REGIONS, countryByIso2, flagEmoji } from "@bleusim/geospatial";
-import { DEV_COVERAGE, regionCoverage, catalog, formatPrice } from "@/lib/catalog";
+import { COVERAGE, regionCoverage, catalog, formatPrice } from "@/lib/catalog";
 import { explorer, selectionFromUrl, useExplorer } from "@/lib/store";
 import { SearchBox } from "./SearchBox";
 import { DestinationPanel } from "./DestinationPanel";
@@ -44,7 +44,7 @@ export function Explorer() {
 
   const highlight = useMemo(() => {
     if (selection?.kind === "region") return regionCoverage(selection.id);
-    if (selection?.kind === "global") return DEV_COVERAGE;
+    if (selection?.kind === "global") return COVERAGE;
     return [];
   }, [selection]);
 
@@ -55,7 +55,7 @@ export function Explorer() {
     <section className="relative h-dvh min-h-[620px] w-full overflow-hidden bg-space-900" aria-label={t.home.exploreLabel}>
       {/* Globe layer */}
       <div className="absolute inset-0 reveal-fade" style={{ animationDelay: "0.1s" }}>
-        {showGlobe && env && <EarthScene coverage={DEV_COVERAGE} highlight={highlight} quality={env.quality} reducedMotion={env.reduced} />}
+        {showGlobe && env && <EarthScene coverage={COVERAGE} highlight={highlight} quality={env.quality} reducedMotion={env.reduced} />}
         {env && !showGlobe && <StaticEarth />}
       </div>
       {/* Vignette for legibility */}
@@ -123,7 +123,7 @@ function HoverTip({ prices }: { prices: Record<string, { amount: number; currenc
   return (
     <div role="status" className="glass pointer-events-none fixed z-40 rounded-xl px-3 py-2 text-sm" style={{ left: pos.x + 16, top: pos.y + 16 }}>
       <div className="flex items-center gap-2 font-medium text-white"><span aria-hidden>{flagEmoji(iso)}</span>{c?.names[locale]}</div>
-      <div className="text-xs text-ice-300">{p ? <>{fmt(t.home.from, { price: formatPrice(p.amount, p.currency, intlLocale(locale)) })} <span className="text-amber-300/80">· {t.common.sandbox}</span></> : t.common.notAvailable}</div>
+      <div className="text-xs text-ice-300">{p ? <>{fmt(t.home.from, { price: formatPrice(p.amount, p.currency, intlLocale(locale)) })}</> : t.common.notAvailable}</div>
     </div>
   );
 }

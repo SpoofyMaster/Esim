@@ -68,3 +68,8 @@ export const priceListCatalog: CatalogProvider = {
   async plansForRegion(id) { return bundles(id).flatMap((d) => plansOf(d)); },
   async globalPlans() { return bundles("global").flatMap((d) => plansOf(d)); },
 };
+
+/** Every country BleuSIM sells a plan for (its own plans or a bundle), for the globe's coverage layer. */
+export const PRICE_LIST_COVERAGE: string[] = [...new Set(priceList.destinations.flatMap((d) => d.coverage))].sort();
+/** Countries reachable from one region's (or "global") bundles. */
+export const priceListRegionCoverage = (region: string) => [...new Set(bundles(region).flatMap((d) => d.coverage))];
