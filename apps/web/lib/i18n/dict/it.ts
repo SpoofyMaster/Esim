@@ -95,6 +95,7 @@ const it: Dict = {
     total: "{gb} GB da usare entro {days} giorni",
     startsTitle: "Parte quando arrivi",
     startsBody: "Il piano parte la prima volta che l’eSIM si collega a una rete sul posto. Installala a casa prima di partire.",
+    installWindow: "Hai {n} giorni dall’acquisto per installare l’eSIM.",
     startsBodyMulti: "Il piano parte la prima volta che l’eSIM si collega a una rete in un paese coperto. Installala a casa prima di partire.",
     qty: "Numero di eSIM",
     qtyHint: "Una eSIM per telefono: ogni viaggiatore ha bisogno della sua.",

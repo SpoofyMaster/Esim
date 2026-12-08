@@ -17,6 +17,8 @@ export const PRICE_LIST_SUPPLIER = "esimaccess";
 
 const byCode = new Map(priceList.destinations.map((d) => [d.code, d]));
 /** Plan ids are the workbook's SKU in lower case (BLS-MA-10GB-30D → bls-ma-10gb-30d), as used in URLs and the API. */
+/** Workbook rule "Activation": 180 days after purchase to install the eSIM. */
+export const INSTALL_WINDOW_DAYS = 180;
 export const planIdOf = (sku: string) => sku.toLowerCase();
 const toPlan = (d: PriceListDestination, p: RawPlan): Plan => ({
   id: planIdOf(p.id),
@@ -26,8 +28,9 @@ const toPlan = (d: PriceListDestination, p: RawPlan): Plan => ({
   price: p.price,
   coverage: d.coverage,
   networks: p.networks ?? d.networks,
-  // The workbook: data counts from the first connection in the destination. It gives no installation deadline.
-  activation: { policy: "on_first_connection", windowDays: null },
+  // The workbook ("Règles pour le site"): data counts from the first connection in the destination, and the customer
+  // has 180 days after purchase to install the eSIM.
+  activation: { policy: "on_first_connection", windowDays: INSTALL_WINDOW_DAYS },
   // Not stated in the workbook: never claimed.
   hotspot: false,
   topUp: false,

@@ -59,6 +59,9 @@ fc.features.forEach((f, i) => {
 function round(v) { return Math.round(v * 1000) / 1000; }
 
 mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
+// Territories that Natural Earth folds into another country (no shape on the globe) but that the price list sells
+// on their own: listed after the shapes, so their index never points at a TopoJSON feature.
+for (const t of JSON.parse(readFileSync(new URL("../data/territories.json", import.meta.url), "utf8"))) out.push({ index: out.length + 1, ...t });
 writeFileSync(new URL("../data/countries.json", import.meta.url), JSON.stringify(out));
 writeFileSync(new URL("../data/countries-50m.topo.json", import.meta.url), JSON.stringify(topo));
 const missing = out.filter((c) => !c.iso2).map((c) => c.neName);

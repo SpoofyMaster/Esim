@@ -63,55 +63,47 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
 
       <fieldset>
         <legend className="sr-only">{fill(t.choose, { name })}</legend>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-4 pt-2">
+        {/* Plan cards: a grid of equal cards (radio, size, days, price, credits badge). The recommended plan carries a tab
+            on top; the selected card gets a dark outline. */}
+        <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3">
           {group.cards.map((c) => {
             if (c.kind === "unlimited") {
               const sel = c.options.find((o) => o.id === plan.id);
               const shown = sel ?? c.options[Math.min(1, c.options.length - 1)]!;
               const idx = c.options.indexOf(shown);
-              const move = (d: number) => { const o = c.options[idx + d]; if (o) setPlanId(o.id); };
+              const move = (d: number) => { const o = c.options[idx + d]; if (o) { setPlanId(o.id); } };
               const rule = usageLabel(shown.usage, shown, t);
               return (
-                <div key="unlimited" className={`col-span-2 rounded-2xl border bg-white transition ${sel ? "border-blue-500 ring-1 ring-blue-500" : "border-ice-200 hover:border-ice-300"}`}>
-                  <label className="flex cursor-pointer items-start gap-3 p-4">
+                <Card key="unlimited" on={!!sel}>
+                  <label className="flex cursor-pointer flex-col">
                     <input type="radio" name="plan" value={shown.id} checked={!!sel} onChange={() => setPlanId(shown.id)} className="peer sr-only" />
                     <Radio on={!!sel} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-display text-lg font-semibold">{t.unlimited}</span>
-                      {rule[0] && <span className="block text-sm text-ice-600">{rule[0]}</span>}
-                    </span>
-                    <span className="text-end">
-                      <span className="block font-display text-lg font-semibold">{money(shown.price.amount)}</span>
-                      <span className="block text-xs text-ice-500">{fill(t.perDay, { price: money(shown.price.amount / shown.validityDays) })}</span>
-                    </span>
+                    <span className="mt-3 block text-[17px] font-medium leading-tight text-ice-900">{t.unlimited}</span>
                   </label>
-                  <div className="flex items-center justify-between gap-3 border-t border-ice-100 px-4 py-3">
-                    <div role="group" aria-label={t.unlimited} className="flex items-center gap-1 rounded-full bg-ice-50 p-1">
-                      <StepButton label={t.fewerDays} disabled={idx <= 0} onClick={() => move(-1)}>−</StepButton>
-                      <output aria-live="polite" className="min-w-20 text-center text-sm font-semibold">{daysOf(shown.validityDays)}</output>
-                      <StepButton label={t.moreDays} disabled={idx >= c.options.length - 1} onClick={() => move(1)}>+</StepButton>
-                    </div>
+                  <div role="group" aria-label={t.unlimited} className="mt-2 flex items-center justify-between rounded-full border border-ice-200 px-1.5 py-1">
+                    <StepButton label={t.fewerDays} disabled={idx <= 0} onClick={() => { move(-1); }}>−</StepButton>
+                    <output aria-live="polite" className="whitespace-nowrap text-sm"><span className="font-medium text-ice-900">{shown.validityDays}</span> <span className="text-ice-500">{shown.validityDays === 1 ? t.day.replace("{n}", "").trim() : t.days.replace("{n}", "").trim()}</span></output>
+                    <StepButton label={t.moreDays} disabled={idx >= c.options.length - 1} onClick={() => { move(1); }}>+</StepButton>
                   </div>
-                  <Ribbon>{fill(t.credits, { pct: cashbackPct })}</Ribbon>
-                </div>
+                  {rule[0] && <span className="mt-1.5 block text-xs leading-snug text-ice-500">{rule[0]}</span>}
+                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(shown.price.amount)}</span>
+                  <Badge>{fill(t.credits, { pct: cashbackPct })}</Badge>
+                </Card>
               );
             }
             const p = c.plan;
             const on = p.id === plan.id;
             return (
-              <label key={p.id} className={`relative flex cursor-pointer flex-col rounded-2xl border bg-white transition ${on ? "border-blue-500 ring-1 ring-blue-500" : "border-ice-200 hover:border-ice-300"}`}>
-                {p.featured && <span className="absolute -top-2.5 start-3 rounded-full bg-blue-500 px-2.5 py-0.5 text-[11px] font-semibold text-white">{t.recommended}</span>}
-                <span className="flex flex-1 items-start gap-2.5 p-4">
+              <Card key={p.id} on={on} tab={p.featured ? t.recommended : undefined}>
+                <label className="flex flex-1 cursor-pointer flex-col">
                   <input type="radio" name="plan" value={p.id} checked={on} onChange={() => setPlanId(p.id)} className="peer sr-only" />
                   <Radio on={on} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display text-lg font-semibold leading-tight">{fill(gb, { n: p.dataGb! })}</span>
-                    <span className="block text-sm text-ice-600">{daysOf(p.validityDays)}</span>
-                  </span>
-                  <span className="font-display text-base font-semibold">{money(p.price.amount)}</span>
-                </span>
-                <Ribbon>{fill(t.credits, { pct: cashbackPct })}</Ribbon>
-              </label>
+                  <span className="mt-3 block text-[17px] font-medium leading-tight text-ice-900">{fill(gb, { n: p.dataGb! })}</span>
+                  <span className="mt-2 block text-[15px] text-ice-500">{daysOf(p.validityDays)}</span>
+                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(p.price.amount)}</span>
+                  <Badge>{fill(t.credits, { pct: cashbackPct })}</Badge>
+                </label>
+              </Card>
             );
           })}
         </div>
@@ -126,20 +118,23 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
             </ul>
           </div>
         )}
-        <div className="flex gap-3 rounded-2xl border border-ice-200 p-4">
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ice-100 text-blue-500">
+        <div className="flex gap-3 rounded-2xl bg-ice-50 p-4">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-blue-500">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 16l20-6-3-3-6 2-6-4-2 1 4 5-4 1-2-1-1 1z" strokeLinejoin="round" /></svg>
           </span>
-          <div><p className="text-sm font-semibold">{t.startsTitle}</p><p className="mt-0.5 text-sm text-ice-600">{multi ? t.startsBodyMulti : fill(t.startsBody, { name })}</p></div>
+          <div><p className="text-sm font-semibold">{t.startsTitle}</p><p className="mt-0.5 text-sm text-ice-600">{multi ? t.startsBodyMulti : fill(t.startsBody, { name })}{plan.activation.windowDays ? ` ${fill(t.installWindow, { n: plan.activation.windowDays })}` : ""}</p></div>
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-ice-200 p-4">
-        <div><p id="qty-l" className="text-sm font-semibold">{t.qty}</p><p className="text-xs text-ice-600">{t.qtyHint}</p></div>
-        <div role="group" aria-labelledby="qty-l" className="flex items-center gap-1 rounded-full bg-ice-50 p-1">
-          <StepButton label={t.less} disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>−</StepButton>
-          <output aria-live="polite" className="w-8 text-center font-semibold">{qty}</output>
-          <StepButton label={t.more} disabled={qty >= MAX_QTY} onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}>+</StepButton>
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <p id="qty-l" className="flex items-center gap-1.5 text-[15px] font-medium text-ice-900">{t.qty}
+          <span title={t.qtyHint} className="grid size-4 place-items-center rounded-full border border-ice-500 text-[10px] font-semibold text-ice-600" aria-hidden>i</span>
+          <span className="sr-only">{t.qtyHint}</span>
+        </p>
+        <div role="group" aria-labelledby="qty-l" className="flex items-center gap-3 rounded-full border border-ice-200 p-1.5">
+          <StepButton big label={t.less} disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>−</StepButton>
+          <output aria-live="polite" className="min-w-14 text-center text-[15px]"><span className="font-semibold text-ice-900">{qty}</span> <span className="text-ice-500">eSIM</span></output>
+          <StepButton big label={t.more} disabled={qty >= MAX_QTY} onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}>+</StepButton>
         </div>
       </div>
 
@@ -148,12 +143,11 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
         <span className="font-display text-2xl font-semibold">{money(plan.price.amount * qty)}</span>
       </div>
       <a href={`/checkout/?plan=${encodeURIComponent(plan.id)}&qty=${qty}`}
-        className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-blue-500 text-base font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,87,255,.6)] transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+        className="mt-3 flex h-12 w-full items-center justify-center rounded-full bg-blue-500 text-base font-semibold text-white transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
         {t.checkout}
       </a>
       <button type="button" onClick={() => dialog.current?.showModal()}
-        className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-ice-200 text-sm font-medium hover:bg-ice-50">
-        <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M11 18h2" /></svg>
+        className="mt-3 flex h-12 w-full items-center justify-center rounded-full border border-ice-900 text-base font-medium text-ice-900 hover:bg-ice-50">
         {t.compat}
       </button>
       <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ice-600">
@@ -168,13 +162,13 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
         <form method="dialog"><button className="mt-5 h-11 w-full rounded-xl bg-blue-500 font-medium text-white hover:bg-blue-600">{t.close}</button></form>
       </dialog>
 
-      <section className="mt-10">
-        <div role="tablist" aria-label={name} className="flex gap-6 border-b border-ice-200">
+      <section className="mt-6 border-t border-ice-200 pt-6">
+        <div role="tablist" aria-label={name} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-ice-200 p-1">
           {tabs.map((label, i) => (
             <button key={label} role="tab" id={`tab-${i}`} aria-selected={tab === i} aria-controls={`panel-${i}`} tabIndex={tab === i ? 0 : -1}
               onClick={() => setTab(i)}
               onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = (i + (e.key === "ArrowRight" ? 1 : 2)) % 3; setTab(n); document.getElementById(`tab-${n}`)?.focus(); } }}
-              className={`-mb-px border-b-2 pb-3 text-sm font-semibold ${tab === i ? "border-blue-500 text-ice-900" : "border-transparent text-ice-500 hover:text-ice-700"}`}>{label}</button>
+              className={`shrink-0 rounded-full px-4 py-1.5 text-[15px] font-medium transition ${tab === i ? "bg-ice-900 text-white" : "text-ice-900 hover:bg-ice-50"}`}>{label}</button>
           ))}
         </div>
         <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" hidden={tab !== 0} className="pt-5">
@@ -216,17 +210,25 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
   );
 }
 
-function Radio({ on }: { on: boolean }) {
-  return <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500 ${on ? "border-blue-500" : "border-ice-300"}`}>{on && <span className="size-2.5 rounded-full bg-blue-500" />}</span>;
+function Card({ on, tab, children }: { on: boolean; tab?: string; children: React.ReactNode }) {
+  return (
+    <div className={`relative flex min-h-48 flex-col rounded-2xl border bg-white p-4 transition ${on ? "border-ice-900" : "border-ice-200 hover:border-ice-400"} ${tab ? "rounded-t-none sm:rounded-t-none" : ""}`}>
+      {tab && <span className={`absolute -inset-x-px -top-6 flex h-6 items-center justify-center rounded-t-2xl text-xs font-medium text-white ${on ? "bg-ice-900" : "bg-blue-500"}`}>{tab}</span>}
+      {children}
+    </div>
+  );
 }
-function Ribbon({ children }: { children: React.ReactNode }) {
-  return <span className="flex items-center gap-1.5 rounded-b-2xl bg-ice-100 px-4 py-1.5 text-[11px] font-medium text-blue-600"><svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3v.6c.9.15 1.6.7 1.75 1.5h-1.4c-.1-.3-.45-.5-1.1-.5-.7 0-1 .25-1 .6 0 .3.25.5 1.2.7 1.4.3 2.3.7 2.3 1.9 0 .9-.7 1.5-1.75 1.65V12h-1.5v-.6c-1.05-.15-1.8-.8-1.85-1.7h1.45c.1.4.5.65 1.2.65.75 0 1.05-.3 1.05-.65 0-.35-.3-.55-1.3-.75C6.4 8.7 5.6 8.2 5.6 7.1c0-.85.65-1.45 1.65-1.6V4h1.5z" /></svg>{children}</span>;
+function Radio({ on }: { on: boolean }) {
+  return <span aria-hidden className={`block size-4 shrink-0 rounded-full transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500 ${on ? "border-[5px] border-ice-900" : "border border-ice-300"}`} />;
+}
+function Badge({ children }: { children: React.ReactNode }) {
+  return <span className="mt-2 flex items-center justify-center gap-1 self-start whitespace-nowrap rounded-md bg-blue-50 px-1.5 py-0.5 text-[10.5px] font-medium text-blue-700 sm:self-stretch"><svg aria-hidden viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" /><path d="M10.5 8h2" /></svg>{children}</span>;
 }
 function Check() {
   return <svg aria-hidden viewBox="0 0 16 16" className="mt-0.5 size-4 shrink-0 text-blue-500" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 8.5l3 3 7-7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
-function StepButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-label={label} disabled={disabled} onClick={onClick} className="grid size-8 place-items-center rounded-full bg-white text-lg font-semibold text-ice-900 shadow-sm transition hover:bg-ice-100 disabled:opacity-35 disabled:shadow-none">{children}</button>;
+function StepButton({ label, disabled, onClick, big, children }: { label: string; disabled: boolean; onClick: () => void; big?: boolean; children: React.ReactNode }) {
+  return <button type="button" aria-label={label} disabled={disabled} onClick={onClick} className={`grid place-items-center rounded-full text-ice-900 transition hover:bg-ice-100 disabled:text-ice-300 disabled:hover:bg-transparent ${big ? "size-9 border border-ice-300 text-xl" : "size-7 text-lg"}`}>{children}</button>;
 }
 function Row({ k, children }: { k: string; children: React.ReactNode }) {
   return <div className="grid gap-1 py-3 sm:grid-cols-[180px_1fr]"><dt className="font-medium text-ice-900">{k}</dt><dd className="text-ice-700">{children}</dd></div>;

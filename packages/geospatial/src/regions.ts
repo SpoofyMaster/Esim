@@ -6,7 +6,7 @@ export const REGIONS: Region[] = [
   {
     id: "europe",
     names: { en: "Europe", fr: "Europe", es: "Europa", de: "Europa", ar: "أوروبا", pt: "Europa", it: "Europa" },
-    members: "AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA".split(" "),
+    members: "AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA GI".split(" "),
     focus: { lng: 12, lat: 50, distance: 2.35 },
   },
   {
@@ -18,7 +18,7 @@ export const REGIONS: Region[] = [
   {
     id: "africa",
     names: { en: "Africa", fr: "Afrique", es: "África", de: "Afrika", ar: "أفريقيا", pt: "África", it: "Africa" },
-    members: "DZ AO BJ BW BF BI CV CM CF TD KM CD CG CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW".split(" "),
+    members: "DZ AO BJ BW BF BI CV CM CF TD KM CD CG CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW RE YT".split(" "),
     focus: { lng: 18, lat: 3, distance: 2.6 },
   },
   {
@@ -36,7 +36,7 @@ export const REGIONS: Region[] = [
   {
     id: "latin-america",
     names: { en: "Latin America", fr: "Amérique latine", es: "América Latina", de: "Lateinamerika", ar: "أمريكا اللاتينية", pt: "América Latina", it: "America Latina" },
-    members: "AR BO BR CL CO CR CU DO EC SV GT HN NI PA PY PE PR UY VE BZ GY SR".split(" "),
+    members: "AR BO BR CL CO CR CU DO EC SV GT HN NI PA PY PE PR UY VE BZ GY SR GF GP MQ BQ".split(" "),
     focus: { lng: -65, lat: -15, distance: 2.7 },
   },
   {

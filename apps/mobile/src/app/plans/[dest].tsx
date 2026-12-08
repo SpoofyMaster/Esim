@@ -103,43 +103,40 @@ export default function Plans() {
                   const idx = c.options.indexOf(shown);
                   const move = (d: number) => { const o = c.options[idx + d]; if (o) setSel(o.id); };
                   return (
-                    <View key="unl" style={[s.card, s.wide, on && s.cardOn]}>
-                      <Tap onPress={() => setSel(shown.id)} accessibilityRole="radio" accessibilityState={{ checked: !!on }} style={s.cardBody}>
-                        <Radio on={!!on} />
-                        <View style={{ flex: 1 }}>
-                          <Txt v="h3" style={{ fontSize: 18 }}>{k.unlimited}</Txt>
-                          <Txt v="small">{usageLabel(shown.usage, shown, k)[0] ?? ""}</Txt>
+                    <View key="unl" style={s.half}>
+                      <View style={[s.card, on && s.cardOn, { flex: 1 }]}>
+                        <Tap onPress={() => setSel(shown.id)} accessibilityRole="radio" accessibilityState={{ checked: !!on }} accessibilityLabel={`${k.unlimited}, ${daysOf(shown.validityDays)}, ${price(shown.price.amount, shown.price.currency)}`}>
+                          <Radio on={!!on} />
+                          <Txt style={s.cardName}>{k.unlimited}</Txt>
+                        </Tap>
+                        <View style={s.dayStep}>
+                          <Tap onPress={idx > 0 ? () => move(-1) : undefined} disabled={idx <= 0} accessibilityRole="button" accessibilityLabel={k.fewerDays} style={s.dayBtn}><Txt style={[s.dayBtnTxt, idx <= 0 && { color: C.faint }]}>−</Txt></Tap>
+                          <Txt accessibilityLiveRegion="polite" style={s.dayTxt}>{daysOf(shown.validityDays)}</Txt>
+                          <Tap onPress={idx < c.options.length - 1 ? () => move(1) : undefined} disabled={idx >= c.options.length - 1} accessibilityRole="button" accessibilityLabel={k.moreDays} style={s.dayBtn}><Txt style={[s.dayBtnTxt, idx >= c.options.length - 1 && { color: C.faint }]}>+</Txt></Tap>
                         </View>
-                        <View style={{ alignItems: "flex-end" }}>
-                          <Txt v="h3" style={{ fontSize: 17 }}>{price(shown.price.amount, shown.price.currency)}</Txt>
-                          <Txt v="caption">{fmt(k.perDay, { price: price(shown.price.amount / shown.validityDays, shown.price.currency) })}</Txt>
-                        </View>
-                      </Tap>
-                      <View style={s.stepRow}>
-                        <Stepper value={daysOf(shown.validityDays)} less={k.fewerDays} more={k.moreDays} canLess={idx > 0} canMore={idx < c.options.length - 1} onLess={() => move(-1)} onMore={() => move(1)} />
+                        <Txt v="caption" style={{ marginTop: 4 }} numberOfLines={2}>{usageLabel(shown.usage, shown, k)[0] ?? ""}</Txt>
+                        <View style={{ flex: 1 }} />
+                        <Txt style={s.cardPrice}>{price(shown.price.amount, shown.price.currency)}</Txt>
+                        <Badge text={credits} />
                       </View>
-                      <Ribbon text={credits} />
                     </View>
                   );
                 }
                 const p = c.plan;
                 const on = p.id === plan.id;
                 return (
-                  <View key={p.id} style={s.half}>
+                  <View key={p.id} style={[s.half, p.featured && { paddingTop: 0 }]}>
+                    {p.featured && <View style={[s.tabTop, { backgroundColor: on ? C.ink : C.blue }]}><Txt style={s.tabTopTxt}>{k.recommended}</Txt></View>}
                     <Tap onPress={() => setSel(p.id)} accessibilityRole="radio" accessibilityState={{ checked: on }}
                       accessibilityLabel={`${fmt(t.common.gb, { n: p.dataGb! })}, ${daysOf(p.validityDays)}, ${price(p.price.amount, p.price.currency)}`}
-                      style={[s.card, on && s.cardOn, { flex: 1 }]}>
-                      <View style={[s.cardBody, { alignItems: "flex-start" }]}>
-                        <Radio on={on} />
-                        <View style={{ flex: 1 }}>
-                          <Txt v="h3" style={{ fontSize: 18 }}>{fmt(t.common.gb, { n: p.dataGb! })}</Txt>
-                          <Txt v="small">{daysOf(p.validityDays)}</Txt>
-                          <Txt v="label" style={{ marginTop: 6, fontSize: 16 }}>{price(p.price.amount, p.price.currency)}</Txt>
-                        </View>
-                      </View>
-                      <Ribbon text={credits} />
+                      style={[s.card, on && s.cardOn, p.featured && s.cardTabbed, { flex: 1 }]}>
+                      <Radio on={on} />
+                      <Txt style={s.cardName}>{fmt(t.common.gb, { n: p.dataGb! })}</Txt>
+                      <Txt style={s.cardDays}>{daysOf(p.validityDays)}</Txt>
+                      <View style={{ flex: 1 }} />
+                      <Txt style={s.cardPrice}>{price(p.price.amount, p.price.currency)}</Txt>
+                      <Badge text={credits} />
                     </Tap>
-                    {p.featured && <View style={s.badge}><Txt v="caption" style={{ color: "#fff", fontFamily: F.semibold }}>{k.recommended}</Txt></View>}
                   </View>
                 );
               })}
@@ -155,24 +152,23 @@ export default function Plans() {
               <IconBubble name="rocket" tone="blue" size={36} />
               <View style={{ flex: 1, gap: 2 }}>
                 <Txt v="label">{k.startsTitle}</Txt>
-                <Txt v="small" style={{ color: C.ink2 }}>{multi ? k.startsBodyMulti : fmt(k.startsBody, { name })}</Txt>
+                <Txt v="small" style={{ color: C.ink2 }}>{multi ? k.startsBodyMulti : fmt(k.startsBody, { name })}{plan.activation.windowDays ? ` ${fmt(k.installWindow, { n: plan.activation.windowDays })}` : ""}</Txt>
               </View>
             </View>
-            <View style={[s.box, s.boxLine, { backgroundColor: C.card, borderWidth: 1, borderColor: C.border }]}>
-              <View style={{ flex: 1 }}>
-                <Txt v="label">{k.qty}</Txt>
-                <Txt v="caption">{k.qtyHint}</Txt>
-              </View>
-              <Stepper value={String(qty)} less={k.less} more={k.more} canLess={qty > 1} canMore={qty < MAX_QTY} onLess={() => setQty((q) => q - 1)} onMore={() => setQty((q) => q + 1)} />
+            <View style={[s.boxLine, { paddingVertical: 4 }]}>
+              <Tap onPress={() => Alert.alert(k.qty, k.qtyHint, [{ text: k.close }])} accessibilityRole="button" accessibilityHint={k.qtyHint} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Txt v="label">{k.qty}</Txt><Icon name="info" size={15} color={C.muted} />
+              </Tap>
+              <Stepper value={`${qty} eSIM`} less={k.less} more={k.more} canLess={qty > 1} canMore={qty < MAX_QTY} onLess={() => setQty((q) => q - 1)} onMore={() => setQty((q) => q + 1)} />
             </View>
             <Tap onPress={() => Alert.alert(k.compatTitle, k.compatBody, [{ text: k.close }])} accessibilityRole="button" style={s.compat}>
-              <Icon name="phone" size={18} /><Txt v="label">{k.compat}</Txt>
+              <Txt v="label" style={{ fontSize: 16 }}>{k.compat}</Txt>
             </Tap>
 
             <View style={s.tabs} accessibilityRole="tablist">
               {[k.tabFeatures, k.tabDescription, k.tabTechnical].map((x, i) => (
                 <Tap key={x} onPress={() => setTab(i)} accessibilityRole="tab" accessibilityState={{ selected: tab === i }} style={[s.tab, tab === i && s.tabOn]}>
-                  <Txt v="label" style={{ color: tab === i ? C.ink : C.faint }}>{x}</Txt>
+                  <Txt v="label" style={{ color: tab === i ? "#fff" : C.ink }}>{x}</Txt>
                 </Tap>
               ))}
             </View>
@@ -224,10 +220,10 @@ function Technical({ plan, k, nameOf, multi, tech }: { plan: Plan; k: ReturnType
 }
 
 function Radio({ on }: { on: boolean }) {
-  return <View style={[s.radio, on && { borderColor: C.blue }]}>{on && <View style={s.radioDot} />}</View>;
+  return <View style={[s.radio, on && s.radioOn]} />;
 }
-function Ribbon({ text }: { text: string }) {
-  return <View style={s.ribbon}><Icon name="percent" size={13} color={C.blue} /><Txt v="caption" style={{ color: C.blueDark, fontFamily: F.medium, flex: 1, fontSize: 12, lineHeight: 15 }} numberOfLines={2}>{text}</Txt></View>;
+function Badge({ text }: { text: string }) {
+  return <View style={s.creditBadge}><Icon name="percent" size={11} color={C.blueDark} /><Txt style={s.creditTxt} numberOfLines={1}>{text}</Txt></View>;
 }
 function Line({ icon, text }: { icon: IconName; text: string }) {
   return <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start", paddingVertical: 3 }}><Icon name={icon} size={17} color={C.blue} /><Txt v="small" style={{ color: C.ink, flex: 1 }}>{text}</Txt></View>;
@@ -251,25 +247,32 @@ const s = StyleSheet.create({
   dest: { flexDirection: "row", alignItems: "center", gap: 14, backgroundColor: C.fill, borderRadius: R.lg, padding: 16 },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: R.pill, backgroundColor: C.card, borderWidth: 1, borderColor: C.border },
   chipOn: { backgroundColor: C.blue, borderColor: C.blue },
-  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 16, paddingTop: 8 },
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 12, paddingTop: 24 },
   half: { width: "48.5%" },
-  wide: { width: "100%" },
-  card: { backgroundColor: C.card, borderRadius: R.lg, borderWidth: 1.5, borderColor: C.border, overflow: "hidden", ...shadow.card },
-  cardOn: { borderColor: C.blue, borderWidth: 2 },
-  cardBody: { flexDirection: "row", alignItems: "center", gap: 10, padding: 14 },
-  badge: { position: "absolute", top: -10, left: 12, backgroundColor: C.blue, borderRadius: R.pill, paddingHorizontal: 9, paddingVertical: 2 },
-  ribbon: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: C.blueSoft, paddingHorizontal: 12, paddingVertical: 6 },
-  stepRow: { borderTopWidth: 1, borderColor: C.border, paddingHorizontal: 14, paddingVertical: 10, alignItems: "flex-start" },
-  stepper: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.bg, borderRadius: R.pill, padding: 4 },
-  stepBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.card, alignItems: "center", justifyContent: "center", ...shadow.card },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: C.faint, alignItems: "center", justifyContent: "center", marginTop: 2 },
-  radioDot: { width: 11, height: 11, borderRadius: 6, backgroundColor: C.blue },
+  card: { backgroundColor: C.card, borderRadius: 18, borderWidth: 1, borderColor: C.border, padding: 14, minHeight: 176 },
+  cardOn: { borderColor: C.ink },
+  cardTabbed: { borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+  tabTop: { position: "absolute", top: -24, left: 0, right: 0, height: 24, borderTopLeftRadius: 18, borderTopRightRadius: 18, alignItems: "center", justifyContent: "center" },
+  tabTopTxt: { color: "#fff", fontFamily: F.medium, fontSize: 12 },
+  cardName: { fontFamily: F.medium, fontSize: 17, color: C.ink, marginTop: 12 },
+  cardDays: { fontFamily: F.body, fontSize: 15, color: C.muted, marginTop: 8 },
+  cardPrice: { fontFamily: F.medium, fontSize: 17, color: C.ink, marginTop: 14 },
+  creditBadge: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 4, backgroundColor: C.blueSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 3, marginTop: 8 },
+  creditTxt: { color: C.blueDark, fontFamily: F.medium, fontSize: 10.5 },
+  dayStep: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderWidth: 1, borderColor: C.border, borderRadius: R.pill, paddingHorizontal: 4, height: 34, marginTop: 8 },
+  dayBtn: { width: 28, height: 28, alignItems: "center", justifyContent: "center" },
+  dayBtnTxt: { fontSize: 18, color: C.ink, fontFamily: F.medium },
+  dayTxt: { fontSize: 14, color: C.ink, fontFamily: F.medium },
+  stepper: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderColor: C.border, borderRadius: R.pill, padding: 5 },
+  stepBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: C.faint, backgroundColor: C.card, alignItems: "center", justifyContent: "center" },
+  radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: C.faint },
+  radioOn: { borderWidth: 5.5, borderColor: C.ink },
   box: { backgroundColor: C.fill, borderRadius: R.lg, padding: 16, gap: 6 },
   boxLine: { flexDirection: "row", alignItems: "center", gap: 12 },
-  compat: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, height: 50, borderRadius: R.lg, borderWidth: 1, borderColor: C.border, backgroundColor: C.card },
-  tabs: { flexDirection: "row", gap: 18, borderBottomWidth: 1, borderColor: C.border, marginTop: 12 },
-  tab: { paddingBottom: 10, borderBottomWidth: 2, borderColor: "transparent", marginBottom: -1 },
-  tabOn: { borderColor: C.blue },
+  compat: { alignItems: "center", justifyContent: "center", height: 50, borderRadius: R.pill, borderWidth: 1, borderColor: C.ink, backgroundColor: C.card },
+  tabs: { flexDirection: "row", alignSelf: "flex-start", gap: 2, borderWidth: 1, borderColor: C.border, borderRadius: R.pill, padding: 4, marginTop: 12 },
+  tab: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: R.pill },
+  tabOn: { backgroundColor: C.ink },
   techRow: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: C.border, gap: 3 },
   footer: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: "rgba(244,247,252,0.97)", borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.border },
 });

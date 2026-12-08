@@ -4,7 +4,7 @@
 // for the eSIM Access connection. Until that connection exists, the supplier stays marked sandbox.
 import type { Db } from "@bleusim/database";
 import { COUNTRIES, REGIONS } from "@bleusim/geospatial";
-import { priceList, planIdOf, PRICE_LIST_SUPPLIER } from "@bleusim/catalog";
+import { priceList, planIdOf, PRICE_LIST_SUPPLIER, INSTALL_WINDOW_DAYS } from "@bleusim/catalog";
 import supplierMap from "@bleusim/catalog/src/price-list.supplier.json" with { type: "json" };
 
 const slugOf = (name: string) => name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -48,7 +48,7 @@ export async function syncPriceList(db: Db, opts: { only?: string[] } = {}) {
         name: p.id, dataMb: p.dataGb === null ? null : p.dataGb * 1024, fairUsage: null, validityDays: p.validityDays,
         // Wholesale cost isn't in the workbook's site sheet: 0 until the eSIM Access connection reports it.
         wholesaleMinor: 0, currency: p.price.currency, hotspot: false, topUp: false, kycRequired: false,
-        activationPolicy: "on_first_connection", activationWindowDays: null,
+        activationPolicy: "on_first_connection", activationWindowDays: INSTALL_WINDOW_DAYS,
         raw: { priceList: priceList.source, sku: p.id, level: p.level, usage: p.usage, dataExit: p.dataExit, priceStatus: p.priceStatus, bundle: d.kind === "bundle" ? d.code : null, supplier: (supplierMap as Record<string, unknown>)[p.id] ?? null },
         syncedAt: new Date(),
       };

@@ -74,19 +74,19 @@ const BUNDLE_REGION: Record<string, string> = {
   "OCE-8": "oceania", "AUNZ-2": "oceania",
   "GL-120": "global", "GL-139": "global", "AUKUS-3": "global",
 };
-// Held back until PATRIS decides (workbook, Exceptions D: data exits through Israel).
-const HELD: Record<string, string> = Object.fromEntries(["IL", "KE", "LS", "PA", "PF", "FO"].map((c) => [c, "Data exits through Israel: waiting for PATRIS's decision (workbook, Exceptions D)"]));
+// Workbook, Exceptions D: data exits through Israel. Badr (8 Dec 2026) asked for every price to be applied, and the
+// workbook's "Pays de sortie" rule says not to show the data-exit country for these: published, exit country hidden.
+const HIDE_EXIT = new Set(["IL", "KE", "LS", "PA", "PF", "FO"]);
 
 const mapping = new Map(src.supplierMapping.map((m) => [m["Référence BleuSIM (SKU)"] as string, m]));
 const unknown = new Set<string>();
 const dests = new Map<string, any>();
-const skipped = { notPublished: 0, held: 0, noGeography: new Set<string>() };
+const skipped = { notPublished: 0, noGeography: new Set<string>() };
 
 for (const r of src.offers) {
   const code = String(r["Code"]); const kind = r["Type"] === "Région" ? "bundle" : "country";
   if (r["À publier"] !== "Oui") { skipped.notPublished++; continue; }
   if (kind === "country" && !GEO.has(code)) { skipped.noGeography.add(code); continue; }
-  if (HELD[code]) { skipped.held++; continue; }
   const planTech = techsOf(String(r["Technologies"]));
   const operators = kind === "country" ? countryOperators(code, String(r["Opérateurs"])) : bundleOperators(String(r["Opérateurs"]), unknown);
   const coverage = kind === "country" ? [code] : [...new Set(operators.map((o) => o.iso2))];
@@ -103,7 +103,7 @@ for (const r of src.offers) {
     usage: usageOf(String(r["Règle d'usage à afficher"])),
     networks: operators,
     tech: planTech,
-    dataExit: exitOf(String(r["Pays de sortie des données"])),
+    dataExit: HIDE_EXIT.has(code) ? [] : exitOf(String(r["Pays de sortie des données"])),
     priceStatus: STATUS(String(r["Statut du prix"])),
     order: Number(r["Ordre d'affichage"]),
     _supplier: sm ? { id: "esimaccess", slug: sm["Code produit eSIM Access (slug)"], productId: sm["Identifiant produit"], quantity: Number(sm["Quantité à commander"] ?? 1), note: sm["Remarque"] ?? null } : null,
@@ -133,4 +133,4 @@ const out = { source: src.workbook, generatedFrom: "data/price-list.source.json"
 writeFileSync(new URL("../src/price-list.json", import.meta.url), JSON.stringify(out));
 const plans = out.destinations.reduce((n, d) => n + d.plans.length, 0);
 console.log(`${out.destinations.filter((d) => d.kind === "country").length} countries + ${out.destinations.filter((d) => d.kind === "bundle").length} multi-country bundles, ${plans} plans.`,
-  `Skipped: ${skipped.notPublished} not for publication (> $60), ${skipped.held} held (Israel exit), no map shape for ${[...skipped.noGeography].join(" ")}.`);
+  `Skipped: ${skipped.notPublished} not for publication (> $60), no map shape for ${[...skipped.noGeography].join(" ")}.`);

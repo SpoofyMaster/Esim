@@ -95,6 +95,7 @@ const de: Dict = {
     total: "{gb} GB, nutzbar innerhalb von {days} Tagen",
     startsTitle: "Startet bei deiner Ankunft",
     startsBody: "Dein Tarif startet, sobald sich die eSIM zum ersten Mal mit einem Netz vor Ort verbindet. Installiere sie vor der Abreise zu Hause.",
+    installWindow: "Du hast nach dem Kauf {n} Tage Zeit, die eSIM zu installieren.",
     startsBodyMulti: "Dein Tarif startet, sobald sich die eSIM zum ersten Mal mit einem Netz in einem abgedeckten Land verbindet. Installiere sie vor der Abreise zu Hause.",
     qty: "Anzahl der eSIMs",
     qtyHint: "Eine eSIM pro Telefon: Jeder Reisende braucht seine eigene.",

@@ -13,6 +13,8 @@ export interface Country {
   bbox: [number, number, number, number]; // [w, s, e, n]
   areaKm2: number;
   small: boolean;
+  /** Sold on its own but drawn as part of another country on the globe (Natural Earth folds it in). */
+  noShape?: boolean;
 }
 
 export interface Region {
