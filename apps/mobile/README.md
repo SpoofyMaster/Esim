@@ -25,7 +25,7 @@ node scripts/serve-dist.mjs dist & NODE_PATH=$(npm root -g) node scripts/screens
 
 ## iOS release build (App Store Connect)
 
-First upload: build 1.0.0 (1), 8 Dec 2026, team CUAG92WZ8A, app "BLEUSIM" (com.bleusim.app, merchant.com.bleusim.app).
+Uploads: build 1.0.0 (1) and (2, adds the camera purpose string Apple asked for), 8 Dec 2026, team CUAG92WZ8A, app "BLEUSIM" (com.bleusim.app, merchant.com.bleusim.app).
 Local route (as for Iron3), from `apps/mobile`:
 
 1. `CI=1 npx expo prebuild -p ios --no-install`, then add `$StripeDisableSPM = true` as the first line of `ios/Podfile`

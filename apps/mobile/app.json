@@ -9,9 +9,10 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.bleusim.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "BLEUSIM uses the camera only if you choose to scan your payment card at checkout."
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
