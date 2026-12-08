@@ -1,6 +1,6 @@
 code,type,title,url,primary_keyword,secondary_keywords,priority,wave,market,links_to,notes
 U1,article,What is data roaming? How it works and what it costs,/travel-guides/roaming/what-is-data-roaming/,what is data roaming,data roaming; how to avoid roaming charges; how to turn off data roaming iphone; how to turn off data roaming android,P1,1,both,U2; U3; R0; R1; R2; U6,
-U2,article,Is my phone eSIM compatible? The complete list,/travel-guides/esim/is-my-phone-esim-compatible/,is my phone esim compatible,esim compatible phones,P1,1,both,U3; U4; U5; U8,
+U2,article,"Is my phone eSIM compatible? iPhone, Galaxy and Pixel lists",/travel-guides/esim/is-my-phone-esim-compatible/,is my phone esim compatible,esim compatible phones,P1,1,both,U3; U4; U5; U8,
 U3,article,"How to activate an eSIM on iPhone and Android, step by step",/travel-guides/esim/how-to-activate-esim/,how to activate esim,,P1,1,both,U2; U7; U8; U4,
 U4,article,eSIM vs physical SIM: what is the difference?,/travel-guides/esim/esim-vs-physical-sim/,esim vs physical sim,,P2,5,both,U5; U2; U3; U7,
 U5,article,What is an eSIM and how does it work?,/travel-guides/esim/what-is-an-esim/,what is an esim,how does esim work,P2,5,both,U2; U3; U4; U6,
@@ -13,8 +13,8 @@ R2,article,Vodafone UK roaming charges: country by country,/travel-guides/roamin
 R3,article,"Using your UK phone in Turkey: EE, O2, Vodafone, Three, Sky compared",/travel-guides/roaming/uk-phone-in-turkey/,o2 roaming turkey,ee roaming turkey,P1,2,uk,TR-P; TR-V; TR-02; R1; R2; R4; U1,
 R4,article,"Sky Mobile Roaming Passport: when it is worth it, and when an eSIM is cheaper",/travel-guides/roaming/sky-mobile-roaming-passport/,sky mobile roaming,,P2,5,uk,R0; R1; R3; U1,
 TR-V,sales,"Page de vente Turkey eSIM (à optimiser, pas un article)",/esim/turkey/,esim turkey,turkey esim; turkey sim card,P1,2,uk,TR-P; TR-02; TR-03; TR-05; U2; U3,
-TR-P,pillar,Staying connected in Turkey: the complete guide (pilier),/travel-guides/turkey/,,,P1,2,uk,tous les articles TR; TR-V; R3; U1,keyword to research in Semrush
-TR-02,article,Best eSIM for Turkey (2027): plans compared,/travel-guides/turkey/best-esim-for-turkey/,best esim for turkey,does esim work in turkey; holafly turkey; turkey imei registration,P1,2,uk,TR-P; TR-V; TR-03; TR-05; R3; U2; U3,
+TR-P,pillar,"Internet in Turkey: roaming, local SIM, eSIM and Wi-Fi",/travel-guides/turkey/,internet in turkey,mobile data in turkey; wifi in turkey,P1,2,uk,tous les articles TR; TR-V; R3; U1,"keyword to research in Semrush; keyword proposed by editeur-seo, volume unknown (no Semrush export): to confirm by Badr"
+TR-02,article,Best eSIM for Turkey: plans compared,/travel-guides/turkey/best-esim-for-turkey/,best esim for turkey,does esim work in turkey; holafly turkey; turkey imei registration,P1,2,uk,TR-P; TR-V; TR-03; TR-05; R3; U2; U3,
 TR-03,article,Turkey travel tips for first-timers,/travel-guides/turkey/turkey-travel-tips/,turkey travel tips,,P1,2,uk,TR-P; TR-V; TR-05; TR-04; TR-10; TR-12,
 TR-04,article,Best time to visit Turkey (and Cappadocia),/travel-guides/turkey/best-time-to-visit-turkey/,best time to visit turkey,best time to visit cappadocia,P1,2,uk,TR-P; TR-V; TR-11; TR-03,
 TR-05,article,"Istanbulkart: how to buy, top up and use it",/travel-guides/turkey/istanbulkart/,istanbulkart,,P1,2,uk,TR-P; TR-V; TR-08; TR-10; TR-03,

@@ -104,7 +104,7 @@ const es: Dict = {
     checkout: "Ir al pago",
     compat: "Compatibilidad del dispositivo",
     compatTitle: "¿Mi teléfono es compatible con eSIM?",
-    compatBody: "Tu teléfono debe admitir eSIM y estar liberado. Comprobación rápida: marca *#06#. Si aparece un número EID, tu teléfono admite eSIM.",
+    compatBody: "Tu teléfono debe admitir eSIM y no estar bloqueado por un operador. Comprobación rápida: busca un EID en Ajustes (iPhone: General › Información; Google Pixel: Información del teléfono › Estado de la SIM). Si aparece un EID, tu teléfono tiene eSIM.",
     close: "Cerrar",
     trustPay: "Pago seguro",
     trustDelivery: "Código QR por correo justo después del pago",

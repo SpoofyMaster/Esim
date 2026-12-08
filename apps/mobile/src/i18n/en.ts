@@ -72,7 +72,7 @@ const en = {
     checkout: "Go to checkout",
     compat: "Device compatibility",
     compatTitle: "Does my phone support eSIM?",
-    compatBody: "Your phone must support eSIM and be carrier-unlocked. Quick check: dial *#06#. If an EID number appears, your phone supports eSIM.",
+    compatBody: "Your phone must support eSIM and must not be locked to a carrier. Quick check: look for an EID in Settings (iPhone: General › About; Google Pixel: About phone › SIM status). If an EID appears, your phone has an eSIM.",
     close: "Close",
     trustPay: "Secure payment",
     trustDelivery: "QR code by email right after payment",

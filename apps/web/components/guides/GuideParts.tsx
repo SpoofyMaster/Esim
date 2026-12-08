@@ -45,6 +45,7 @@ export function AuthorLine({ fm }: { fm: Frontmatter }) {
       <span>By {a?.confirmed ? <a href={`/about/authors/${a.id}/`} className="font-medium text-ice-900 hover:underline" rel="author">{a.name}</a> : <span className="font-medium text-ice-900">{a?.name ?? fm.author}</span>}</span>
       <span aria-hidden>·</span><span>Updated <time dateTime={fm.dateModified}>{fmtDate(fm.dateModified)}</time></span>
       <span aria-hidden>·</span><span>Facts checked <time dateTime={fm.factsVerifiedAt}>{fmtDate(fm.factsVerifiedAt)}</time></span>
+      <span className="basis-full text-xs text-ice-500">BleuSIM publishes this guide and sells travel eSIMs, including any BleuSIM plans shown here.</span>
     </p>
   );
 }

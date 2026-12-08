@@ -104,7 +104,7 @@ const fr: Dict = {
     checkout: "Passer au paiement",
     compat: "Compatibilité de l’appareil",
     compatTitle: "Mon téléphone est-il compatible eSIM ?",
-    compatBody: "Votre téléphone doit être compatible eSIM et désimlocké. Vérification rapide : composez *#06#. Si un numéro EID s’affiche, votre téléphone accepte l’eSIM.",
+    compatBody: "Votre téléphone doit être compatible eSIM et ne pas être bloqué par un opérateur. Vérification rapide : cherchez un EID dans les Réglages (iPhone : Général › Informations ; Google Pixel : À propos du téléphone › État de la carte SIM). Si un EID s’affiche, votre téléphone a une eSIM.",
     close: "Fermer",
     trustPay: "Paiement sécurisé",
     trustDelivery: "QR code par e-mail juste après le paiement",

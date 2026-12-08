@@ -79,7 +79,7 @@ const pt: Dict = {
     checkout: "Ir para o pagamento",
     compat: "Compatibilidade do dispositivo",
     compatTitle: "O meu telemóvel é compatível com eSIM?",
-    compatBody: "O seu telemóvel tem de suportar eSIM e estar desbloqueado. Verificação rápida: marque *#06#. Se aparecer um número EID, o seu telemóvel suporta eSIM.",
+    compatBody: "O seu telemóvel tem de suportar eSIM e não estar bloqueado por um operador. Verificação rápida: procure um EID nas Definições (iPhone: Geral › Informações; Google Pixel: Acerca do telefone › Estado do SIM). Se aparecer um EID, o seu telemóvel tem eSIM.",
     close: "Fechar",
     trustPay: "Pagamento seguro",
     trustDelivery: "Código QR por e-mail logo após o pagamento",

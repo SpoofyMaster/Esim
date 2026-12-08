@@ -104,7 +104,7 @@ const de: Dict = {
     checkout: "Zur Kasse",
     compat: "Gerätekompatibilität",
     compatTitle: "Unterstützt mein Telefon eSIM?",
-    compatBody: "Dein Telefon muss eSIM unterstützen und ohne SIM-Lock sein. Schnelltest: Wähle *#06#. Wird eine EID angezeigt, unterstützt dein Telefon eSIM.",
+    compatBody: "Dein Telefon muss eSIM unterstützen und darf keinen SIM-Lock haben. Schnelltest: Suche in den Einstellungen nach einer EID (iPhone: Allgemein › Info; Google Pixel: Über das Telefon › SIM-Status). Wird eine EID angezeigt, hat dein Telefon eine eSIM.",
     close: "Schließen",
     trustPay: "Sichere Zahlung",
     trustDelivery: "QR-Code per E-Mail direkt nach der Zahlung",

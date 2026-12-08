@@ -4,6 +4,10 @@
 - id: badr
   name: Badr
   role: Co-founder
-  bio: To be written by Badr before any article is published under this name.
+  bio: >-
+    Badr co-founded BleuSIM, a travel eSIM service, and edits the BleuSIM Travel Guides. Every guide is built from
+    official sources (carrier, regulator and phone-maker pages), checked claim by claim against those sources, then
+    reviewed before it goes live. Each figure links to the page it comes from, with the date it was read.
+    Corrections are welcome at contact@bleusim.com.
   sameAs: []
-  confirmed: false
+  confirmed: true

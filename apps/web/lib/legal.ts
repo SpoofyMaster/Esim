@@ -76,7 +76,7 @@ export const PRIVACY: LegalDoc = {
       "European Economic Area and United Kingdom: you can also complain to your local data protection authority.",
       "Morocco: you have the rights of access, rectification and objection under Law 09-08, and you can contact the CNDP.",
       "United States: residents of states with privacy laws (such as California) can request access to or deletion of their data and are not discriminated against for doing so. We do not sell or share personal data for cross-context behavioural advertising.",
-      "To exercise a right, email us at [privacy contact email]. We may need to verify your identity and will reply within the time the law requires.",
+      "To exercise a right, email us at contact@bleusim.com. We may need to verify your identity and will reply within the time the law requires.",
     ] },
     { id: "children", title: "9. Children", blocks: [
       "BleuSIM is not intended for children under 16, and we do not knowingly collect their data. If you believe a child has given us personal data, contact us and we will delete it.",
@@ -88,7 +88,7 @@ export const PRIVACY: LegalDoc = {
       "We may update this policy when our services or the law change. We will post the new version here with a new date and, for important changes, tell you by email or on the website.",
     ] },
     { id: "contact", title: "12. Contact us", blocks: [
-      `${COMPANY}. Email: [privacy contact email]. Data protection officer (if appointed): [name and contact].`,
+      `${COMPANY}. Email: contact@bleusim.com. Data protection officer (if appointed): [name and contact].`,
     ] },
   ],
 };
@@ -130,7 +130,7 @@ export const TERMS: LegalDoc = {
         "If a plan does not work because of a fault on our side or our network partner’s side and we cannot fix it, we will refund the unused part of the plan or offer a replacement.",
         "Refunds are not available for plans that worked but were not fully used, or for problems caused by an incompatible or locked device.",
       ] },
-      "To request a refund, contact us at [support email] with your order number.",
+      "To request a refund, contact us at contact@bleusim.com with your order number.",
     ] },
     { id: "fair-use", title: "8. Fair use and acceptable use", blocks: [
       "Plans are for personal use while travelling. Unlimited plans are subject to the fair-use limits shown with the plan, after which speeds may be reduced. You must not use the service:",
@@ -163,7 +163,7 @@ export const TERMS: LegalDoc = {
       "These terms are governed by the laws of [country]. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live and can bring a claim in your local courts. Please contact us first; most issues can be solved quickly. EU consumers can also use their national consumer dispute resolution bodies.",
     ] },
     { id: "contact", title: "16. Contact us", blocks: [
-      `${COMPANY}. Email: [support email].`,
+      `${COMPANY}. Email: contact@bleusim.com.`,
     ] },
   ],
 };
@@ -191,7 +191,7 @@ export const COOKIES: LegalDoc = {
       "You can also delete or block cookies in your browser settings. Blocking essential storage may stop parts of the site, such as signing in, from working.",
     ] },
     { id: "contact", title: "5. Contact us", blocks: [
-      "Questions about cookies? Email [privacy contact email]. See our Privacy Policy for more about how we handle personal data.",
+      "Questions about cookies? Email contact@bleusim.com. See our Privacy Policy for more about how we handle personal data.",
     ] },
   ],
 };
