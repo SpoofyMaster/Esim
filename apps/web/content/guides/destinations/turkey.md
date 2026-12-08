@@ -62,7 +62,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [best-esim-for-turkey, turkey-travel-tips, istanbulkart, best-time-to-visit-turkey]
 priority: P1
-status: review
+status: published
 ---
 
 Getting online in Turkey comes down to four options: roaming on your UK plan, a local tourist SIM, a travel eSIM, or Wi-Fi. This guide compares them with the price of each, the date it was read and a link to the official page, then covers the networks, 5G, the IMEI registration rules for phones brought from abroad, and where to find free Wi-Fi. If roaming itself is new to you, start with [what data roaming is and how it is billed](/travel-guides/roaming/what-is-data-roaming/).

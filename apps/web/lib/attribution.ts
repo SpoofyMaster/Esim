@@ -7,7 +7,9 @@
 const TOUCH_KEY = "bleusim.firstTouch";
 const CONSENT_KEY = "bleusim.cookieConsent";
 const TOUCH_TTL_DAYS = 90;
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
+// bleusim.com web stream (property "bleusim.com", account "BleuSIM", created 8 Dec 2026). A measurement ID is public:
+// it ships in every page. NEXT_PUBLIC_GA4_ID overrides it (set it to "" to switch analytics off).
+export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "G-XJWL3GB8GH";
 
 /** Referrers counted as "AI traffic" (T9 segment). */
 export const AI_REFERRERS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "copilot.microsoft.com", "gemini.google.com", "claude.ai"];

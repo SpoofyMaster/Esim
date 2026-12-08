@@ -47,7 +47,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, best-esim-for-turkey, best-time-to-visit-turkey]
 priority: P1
-status: review
+status: published
 ---
 
 The İstanbulkart is the reloadable card that pays for public transport in Istanbul: İETT buses, metro and other rail lines, the Tünel, the nostalgic tram and city ferries. This guide is part of our [Turkey travel guide](/travel-guides/turkey/). It covers what a ride costs, the tourist passes, contactless bank cards and how to top the card up. Every fare comes from the Istanbul Metropolitan Municipality (İBB) tariff valid from 20 July 2026 [2]. Fares change often, so each figure carries its date.

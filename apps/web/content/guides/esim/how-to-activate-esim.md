@@ -56,7 +56,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [is-my-phone-esim-compatible, how-to-delete-esim, what-is-data-roaming]
 priority: P1
-status: review
+status: published
 ---
 
 Activating a travel eSIM takes two moments: you install it at home, then you switch it on when you land. This guide gives the steps for iPhone, Google Pixel and Samsung Galaxy, taken from Apple, Google and Samsung's own support pages (read on 8 December 2026), with the menu names each page uses. Menu names can change with the system version and the region, so each section says which page it follows.

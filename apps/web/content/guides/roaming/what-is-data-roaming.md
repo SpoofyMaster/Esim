@@ -29,8 +29,8 @@ factsVerifiedAt: 2026-12-07
 fieldTest: { done: false }
 author: badr
 reviewedBy: badr
-datePublished: 2026-12-07
-dateModified: 2026-12-07
+datePublished: 2026-12-08
+dateModified: 2026-12-08
 sources:
   - { id: 1, title: "EE Plan Price Guide, Pay Monthly and SIMO, charges applicable from 4 November 2026", url: "https://ee.co.uk/content/dam/help/terms-and-conditions/price-plans/mobile/_ee-pay-monthly-standard-and-non-standard-price-guide-4th_November_2026.pdf", accessed: 2026-12-07 }
   - { id: 2, title: "O2, EU roaming", url: "https://www.o2.co.uk/eu-roaming", accessed: 2026-12-07 }
@@ -65,7 +65,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [uk-roaming-costs, ee-roaming-charges, vodafone-roaming-charges]
 priority: P1
-status: review
+status: published
 ---
 
 Data roaming is what your phone does when it leaves your carrier's coverage: it connects to a partner network abroad so you can keep using mobile data. Your home carrier pays that partner and bills you, often as a daily charge on top of your plan. This guide explains how it works, what UK and US carriers charge (with the date each price was read), and how to switch roaming off on your home line and on for a travel eSIM line.

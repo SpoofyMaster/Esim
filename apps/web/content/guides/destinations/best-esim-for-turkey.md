@@ -54,7 +54,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, istanbulkart, uk-phone-in-turkey]
 priority: P1
-status: review
+status: published
 ---
 
 There is no single best eSIM for Turkey: the right plan depends on how long you stay and how much data you use. This guide compares Turkey plans from Airalo, Holafly, Nomad, Saily and BleuSIM, with each price shown as it appeared on the provider's own site on 8 December 2026, and explains the usage rule behind every "unlimited" plan. For roaming, local SIMs and Wi-Fi as alternatives, see our [complete guide to internet in Turkey](/travel-guides/turkey/).

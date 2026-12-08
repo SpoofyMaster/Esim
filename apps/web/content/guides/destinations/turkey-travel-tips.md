@@ -55,7 +55,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [istanbulkart, best-time-to-visit-turkey, best-esim-for-turkey]
 priority: P1
-status: review
+status: published
 ---
 
 A first trip to Turkey goes more smoothly if you sort a few things out before you land: your passport dates, some Turkish lira, a way to pay for Istanbul's transport, the right clothes for mosque visits and a data connection that works from the arrivals hall. These 14 tips are short; each fact comes from an official source with the date it was read, and most tips link to a longer guide. For everything about mobile data, SIM cards and Wi-Fi, see our [complete guide to staying connected in Turkey](/travel-guides/turkey/). The tips are written for travellers from the UK; rules for other passports differ.

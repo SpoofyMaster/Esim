@@ -59,7 +59,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [how-to-activate-esim, esim-vs-physical-sim, what-is-an-esim]
 priority: P1
-status: review
+status: published
 ---
 
 An eSIM is a SIM built into the phone, installed by download instead of a plastic card. To use a travel eSIM, two things must be true: your phone supports eSIM, and it is not locked to a carrier. This guide shows the 30-second check, then the models each manufacturer lists on its own support pages. List checked on 8 December 2026.

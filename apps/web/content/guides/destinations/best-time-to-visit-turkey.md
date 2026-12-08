@@ -55,7 +55,7 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, best-esim-for-turkey, istanbulkart]
 priority: P1
-status: review
+status: published
 ---
 
 The best time to visit Turkey depends on where you are going. Istanbul, the Aegean and Mediterranean coasts and Cappadocia have different climates, so the right month for one can be the wrong one for another. This guide uses long-term averages from the Turkish State Meteorological Service (MGM) for Istanbul, Izmir, Antalya and Nevşehir, the province that covers Cappadocia [1] [2] [3] [4], plus the 2027 holiday dates published by Turkey's Presidency of Religious Affairs [10] [11]. For getting online once you arrive, start with our [guide to internet in Turkey](/travel-guides/turkey/).
