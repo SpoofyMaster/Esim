@@ -19,6 +19,13 @@ const CheckoutBody = z.object({
   idempotencyKey: z.string().min(16).max(80),
   /** Signed-in buyers can pay part or all of the order with their credits. */
   useCredits: z.boolean().optional(),
+  /** "How did you hear about us?" (SEO mission T9). */
+  heardFrom: z.enum(["search", "ai-assistant", "social", "friend", "article", "other"]).optional(),
+  /** First touch from the buyer's device (utm_* or referring site). */
+  attribution: z.object({
+    source: z.string().max(100), medium: z.string().max(100), campaign: z.string().max(100).optional(),
+    landing: z.string().max(200), at: z.string().max(40),
+  }).strict().optional(),
 });
 
 export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
@@ -78,6 +85,7 @@ export async function commerceRoutes(app: FastifyInstance, deps: CommerceDeps) {
           number, email: body.email.toLowerCase(), currency: plan.currency, userId,
           subtotalMinor: subtotal, totalMinor: subtotal,
           idempotencyKey: body.idempotencyKey, accessTokenHash: sha256(accessToken),
+          heardFrom: body.heardFrom ?? null, ...(body.attribution ? { attribution: body.attribution } : {}),
           items: { create: Array.from({ length: qty }, () => ({ retailPlanId: plan.id, unitPriceMinor: plan.priceMinor, wholesaleMinor: plan.supplierPlan.wholesaleMinor, supplierId: plan.supplierPlan.supplierId })) },
         },
       });

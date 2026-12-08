@@ -4,8 +4,9 @@ import QRCode from "qrcode";
 import { api } from "@/lib/api";
 import { formatPrice } from "@/lib/catalog";
 import { SandboxBanner } from "./Shell";
+import { track } from "@/lib/attribution";
 
-interface Order { number: string; status: string; email: string; total: { minor: number; currency: string }; items: { plan: { destination: { en: string }; dataMb: number | null; validityDays: number; source: string }; esim: { iccid: string; isSandbox: boolean; lpa: string } | null }[] }
+interface Order { id: string; number: string; status: string; email: string; total: { minor: number; currency: string }; items: { plan: { id: string; destination: { en: string }; dataMb: number | null; validityDays: number; source: string }; esim: { iccid: string; isSandbox: boolean; lpa: string } | null }[] }
 
 const STATUS: Record<string, { label: string; tone: string }> = {
   FULFILLED: { label: "Ready to install", tone: "text-emerald-700" },
@@ -27,6 +28,17 @@ export function OrderView({ id }: { id: string }) {
     if (!orderId) { setErr("missing"); return; }
     api<Order>(`/v1/orders/${orderId}`, { headers: { "x-order-token": t } }).then(setOrder).catch((e: Error) => setErr(e.message));
   }, [id]);
+  // GA4 purchase (T9), once per order and only for a paid order: value, currency and the plan's country.
+  useEffect(() => {
+    if (!order || !["PAID", "PROVISIONING", "FULFILLED"].includes(order.status)) return;
+    const key = `bleusim.purchaseSent.${order.id}`;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch { return; }
+    const first = order.items[0]!;
+    track("purchase", {
+      transaction_id: order.number, value: order.total.minor / 100, currency: order.total.currency,
+      items: [{ item_id: first.plan.id, item_name: first.plan.destination.en, item_category: first.plan.destination.en, quantity: order.items.length }],
+    });
+  }, [order]);
   useEffect(() => {
     const lpa = order?.items[0]?.esim?.lpa;
     if (lpa) QRCode.toString(lpa, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#020B1F", light: "#FFFFFF" } }).then(setQr);
@@ -63,8 +75,8 @@ export function OrderView({ id }: { id: string }) {
               <li>Connect to Wi-Fi at home.</li>
               <li>iPhone: Settings → Cellular → Add eSIM → Use QR code. Android: Settings → Network → SIMs → Add eSIM.</li>
               <li>Scan the QR code, or enter the details below manually.</li>
-              <li>Label the line “BLEUSIM” and keep your usual line for calls.</li>
-              <li>On arrival, set BLEUSIM for mobile data and turn on <strong>data roaming</strong> for that line.</li>
+              <li>Label the line “BleuSIM” and keep your usual line for calls.</li>
+              <li>On arrival, set BleuSIM for mobile data and turn on <strong>data roaming</strong> for that line.</li>
             </ol>
             <dl className="mt-5 space-y-3 rounded-2xl border border-[var(--border)] p-4 text-sm">
               <div><dt className="text-[var(--fg-muted)]">SM-DP+ address</dt><dd className="break-all font-mono">{smdp}</dd></div>

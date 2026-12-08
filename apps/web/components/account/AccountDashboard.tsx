@@ -34,7 +34,7 @@ export function AccountDashboard() {
   if (me === null) return (
     <div className="mx-auto max-w-sm text-center">
       <h1 className="font-display text-2xl font-semibold">Sign in to see your eSIMs</h1>
-      <a href="/login?next=/account" className="mt-6 inline-flex h-11 items-center rounded-xl bg-blue-500 px-6 font-medium text-white hover:bg-blue-400">Sign in</a>
+      <a href="/login/?next=/account/" className="mt-6 inline-flex h-11 items-center rounded-xl bg-blue-500 px-6 font-medium text-white hover:bg-blue-400">Sign in</a>
     </div>
   );
   if (err) return <p role="alert" className="text-red-700">{err}</p>;

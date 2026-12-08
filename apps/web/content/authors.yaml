@@ -1,0 +1,15 @@
+# The real people who write, review and sign BleuSIM Travel Guides (SEO mission T12). No invented author, no fake
+# profile. A person appears on the site (and may sign an article) only once "confirmed: true" is set with their own
+# words for bio and experience and links to their public profiles.
+- id: patris
+  name: PATRIS
+  role: Co-founder, editor
+  bio: To be written by PATRIS before any article is published under this name.
+  sameAs: []
+  confirmed: false
+- id: badr
+  name: Badr
+  role: Co-founder
+  bio: To be written by Badr before any article is published under this name.
+  sameAs: []
+  confirmed: false

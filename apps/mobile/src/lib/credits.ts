@@ -1,4 +1,4 @@
-// Credits wallet (referral, cashback, vouchers) from the BLEUSIM API.
+// Credits wallet (referral, cashback, vouchers) from the BleuSIM API.
 import { formatPrice } from "./catalog";
 import { api } from "./session";
 import type { Locale } from "@/i18n";

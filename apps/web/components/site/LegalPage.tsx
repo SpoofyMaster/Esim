@@ -33,7 +33,7 @@ export function LegalPage({ lang, doc, title, children }: { lang: Locale; doc: L
         <section className="relative overflow-hidden bg-gradient-to-b from-ice-50 to-white">
           <div aria-hidden className="drift absolute -top-32 end-[-8%] size-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(57,198,255,0.22),transparent_65%)]" />
           <div className="relative mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-            <nav aria-label="Breadcrumb" className="text-sm text-ice-600"><a href={localePath(lang, "/")} className="hover:underline">BLEUSIM</a> / <span aria-current="page">{title}</span></nav>
+            <nav aria-label="Breadcrumb" className="text-sm text-ice-600"><a href={localePath(lang, "/")} className="hover:underline">BleuSIM</a> / <span aria-current="page">{title}</span></nav>
             <h1 className="reveal mt-4 font-display text-[40px] font-semibold tracking-[-0.03em] text-ice-900 md:text-[56px]">{title}</h1>
             <p className="mt-3 text-ice-600">{fmt(t.lastUpdated, { date })}</p>
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import { DEV_FIXTURE_NOTE } from "@/lib/catalog-format";
 import { useEffect, useState } from "react";
 import { REGIONS, countryByIso2, flagEmoji } from "@bleusim/geospatial";
 import { slugOf } from "@/lib/slug";
@@ -72,7 +73,7 @@ export function DestinationPanel() {
 
       {isFixture && (
         <p className="mx-6 mb-3 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-xs leading-relaxed text-amber-200" role="note">
-          {P.sandboxNote}
+          {DEV_FIXTURE_NOTE}
         </p>
       )}
 
@@ -129,7 +130,7 @@ export function DestinationPanel() {
       {plan && (
         <footer className="border-t border-white/10 px-6 py-4">
           {process.env.NEXT_PUBLIC_API_URL ? (
-            <a href={`/checkout?plan=${plan.id}`} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
+            <a href={`/checkout/?plan=${plan.id}`} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
               {fmt(P.continue, { price: price(plan) })}
             </a>
           ) : (

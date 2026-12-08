@@ -277,6 +277,8 @@ export const OrderScalarFieldEnum = {
   promotionId: 'promotionId',
   idempotencyKey: 'idempotencyKey',
   accessTokenHash: 'accessTokenHash',
+  heardFrom: 'heardFrom',
+  attribution: 'attribution',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

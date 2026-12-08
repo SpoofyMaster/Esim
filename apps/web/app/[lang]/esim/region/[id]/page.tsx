@@ -1,8 +1,9 @@
 import { DESTINATION_IMAGES } from "@/lib/media";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DestinationPage } from "@/components/DestinationPage";
-import { regionById, serverCatalog, INDEXABLE, langAlternates } from "@/lib/server-catalog";
+import { regionById, serverCatalog } from "@/lib/server-catalog";
 import { REGIONS } from "@bleusim/geospatial";
 import { LOCALES, fmt, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const t = getDict(lang);
   const name = r.names[lang];
   const path = `/esim/region/${r.id}`;
-  return { title: fmt(t.meta.regionTitle, { name }), description: fmt(t.meta.regionDescription, { name }), alternates: { canonical: localePath(lang, path), languages: langAlternates(path) }, robots: { index: INDEXABLE, follow: true } };
+  return { title: fmt(t.meta.regionTitle, { name }), description: fmt(t.meta.regionDescription, { name }), ...pageSeo(lang, path) };
 }
 export default async function Page({ params }: P) {
   const { lang, id } = await params;

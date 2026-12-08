@@ -1,3 +1,5 @@
+import { Measurement } from "@/components/Measurement";
+import { pageSeo, SITE_URL } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "@fontsource-variable/inter";
@@ -9,7 +11,7 @@ import "../globals.css";
 import { LOCALES, dirOf, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
 import { I18nProvider } from "@/lib/i18n/client";
-import { langAlternates } from "@/lib/server-catalog";
+
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
@@ -19,11 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLocale(lang)) return {};
   const t = getDict(lang);
   return {
-    metadataBase: new URL("https://bleusim.com"),
-    title: { default: t.meta.title, template: "%s · BLEUSIM" },
+    metadataBase: new URL(SITE_URL),
+    title: { default: t.meta.title, template: "%s · BleuSIM" },
     description: t.meta.description,
-    alternates: { canonical: localePath(lang, "/"), languages: langAlternates("/") },
-    openGraph: { siteName: "BLEUSIM", type: "website", locale: lang },
+    ...pageSeo(lang, "/"),
+    openGraph: { siteName: "BleuSIM", type: "website", locale: lang },
     icons: { icon: "/brand/favicon.svg" },
   };
 }
@@ -34,7 +36,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme="light">
-      <body className="min-h-dvh bg-white text-ice-900"><I18nProvider locale={lang} t={getDict(lang)}>{children}</I18nProvider></body>
+      <body className="min-h-dvh bg-white text-ice-900"><I18nProvider locale={lang} t={getDict(lang)}>{children}</I18nProvider><Measurement /></body>
     </html>
   );
 }

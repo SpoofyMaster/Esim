@@ -31,5 +31,6 @@ export interface MediaVideo { src: string; poster: string; label: string }
 export const DESTINATION_VIDEOS: Record<string, MediaVideo> = {};
 
 const widthsOf = (m: MediaImage) => m.widths ?? ([1200, 2400] as const);
-export const srcSet = (m: MediaImage) => widthsOf(m).map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(", ");
+// Images whose first width is 1200 also have a 640 px copy for phones (scripts/make-small-images.mjs).
+export const srcSet = (m: MediaImage) => [...(widthsOf(m)[0] === 1200 ? [640] : []), ...widthsOf(m)].map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(", ");
 export const src = (m: MediaImage) => `/media/${m.base}-${widthsOf(m)[0]}.webp`;

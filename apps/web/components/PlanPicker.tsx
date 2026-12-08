@@ -19,12 +19,14 @@ export interface PlanPickerProps {
   cashbackPct: number;
   /** "{n} GB" in the page language. */
   gb: string;
+  /** Guides next to the purchase box (compatibility, activation), once published. */
+  help?: { href: string; label: string }[];
 }
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 export const MAX_QTY = 5;
 
-export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, names, cashbackPct, gb }: PlanPickerProps) {
+export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, names, cashbackPct, gb, help = [] }: PlanPickerProps) {
   const groups = useMemo(() => planGroups(plans), [plans]);
   const [g, setG] = useState(0);
   const group = groups[g] ?? groups[0]!;
@@ -145,7 +147,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
         <span className="text-sm text-ice-600">{t.totalLabel}</span>
         <span className="font-display text-2xl font-semibold">{money(plan.price.amount * qty)}</span>
       </div>
-      <a href={`/checkout?plan=${encodeURIComponent(plan.id)}&qty=${qty}`}
+      <a href={`/checkout/?plan=${encodeURIComponent(plan.id)}&qty=${qty}`}
         className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-blue-500 text-base font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,87,255,.6)] transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
         {t.checkout}
       </a>
@@ -157,6 +159,8 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
       <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ice-600">
         {[t.trustPay, t.trustDelivery, t.trustData].map((x) => <li key={x} className="flex items-center gap-1.5"><Check />{x}</li>)}
       </ul>
+
+      {help.length > 0 && <p className="mt-3 text-center text-xs text-ice-600">{help.map((h, i) => <span key={h.href}>{i > 0 && " · "}<a href={h.href} className="text-blue-600 underline">{h.label}</a></span>)}</p>}
 
       <dialog ref={dialog} aria-labelledby="compat-h" className="m-auto max-w-md rounded-3xl p-6 backdrop:bg-ice-900/40">
         <h2 id="compat-h" className="font-display text-xl font-semibold">{t.compatTitle}</h2>
@@ -198,6 +202,12 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
             {exit && <Row k={t.techDataExit}>{exit}<span className="block text-xs text-ice-500">{t.techDataExitHint}</span></Row>}
             <Row k={t.techActivation}>{t.techActivationValue}</Row>
             <Row k={t.techType}>{t.techTypeValue}</Row>
+            {/* Every plan of this bundle with its price: the same list as the page's structured data (T5). */}
+            <Row k={t.techPrices}>
+              <ul className="space-y-1">
+                {group.plans.map((p) => <li key={p.id}>{p.dataGb === null ? t.unlimited : fill(gb, { n: p.dataGb })} · {daysOf(p.validityDays)}: <span className="font-medium text-ice-900">{money(p.price.amount)}</span></li>)}
+              </ul>
+            </Row>
             <Row k={t.techSku}><code className="text-xs">{plan.id.toUpperCase()}</code></Row>
           </dl>
         </div>

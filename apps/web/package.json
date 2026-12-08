@@ -8,7 +8,13 @@
     "build:static": "node scripts/build-static.mjs",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "prepare-assets": "node scripts/prepare-assets.mjs"
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "content:check": "tsx scripts/seo.ts check",
+    "links": "tsx scripts/seo.ts links",
+    "stale": "tsx scripts/seo.ts stale",
+    "check:brand": "tsx scripts/seo.ts brand",
+    "indexnow": "node scripts/indexnow.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@bleusim/api-client": "workspace:*",
@@ -22,13 +28,16 @@
     "@react-three/fiber": "9.8.2",
     "d3-geo": "3.1.2",
     "gsap": "3.15.1",
+    "marked": "16.4.2",
     "next": "16.4.6",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
     "three": "0.187.0",
-    "topojson-client": "3.1.0"
+    "topojson-client": "3.1.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -41,6 +50,8 @@
     "@types/three": "^0.187.0",
     "@types/topojson-client": "^3.1.0",
     "tailwindcss": "4.3.5",
-    "typescript": "^5.9.0"
+    "tsx": "4.23.15",
+    "typescript": "^5.9.0",
+    "vitest": "3.2.4"
   }
 }

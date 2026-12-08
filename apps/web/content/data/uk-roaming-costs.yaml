@@ -1,0 +1,61 @@
+# UK mobile roaming costs by country (SEO mission T16, editorial map R0). Original, dated data: every row comes from
+# the carrier's own price page, with the date it was read. Rows are added by redacteur-roaming and checked by
+# verificateur-faits; the page stays out of the index until PATRIS sets published: true.
+# Set to true by PATRIS only, after the fact check (until then: noindex, not in the sitemap).
+published: false
+updated: 2026-12-07
+rows:
+  - carrier: EE
+    destination: "EU (EU/EEA/Switzerland zone)"
+    dailyCost: "£2.72 per day"
+    conditions: "Daily EU Charge to use your UK plan allowance; handset and SIM plans launched from 7 July 2021 (older plans: no extra cost); applied for a UK day, midnight to midnight"
+    checkedOn: 2026-12-07
+    sourceUrl: https://ee.co.uk/content/dam/help/terms-and-conditions/price-plans/mobile/_ee-pay-monthly-standard-and-non-standard-price-guide-4th_November_2026.pdf
+  - carrier: EE
+    destination: "Turkey"
+    dailyCost: "£6.00 per day"
+    conditions: "Roaming Pass ROW Zone 1, 24 hours from purchase, uses your UK plan allowance; £30.00 per week, £50.00 per 15 days"
+    checkedOn: 2026-12-07
+    sourceUrl: https://ee.co.uk/content/dam/help/terms-and-conditions/price-plans/mobile/_ee-pay-monthly-standard-and-non-standard-price-guide-4th_November_2026.pdf
+  - carrier: O2
+    destination: "EU (Europe Zone)"
+    dailyCost: "No extra cost"
+    conditions: "UK allowance in the Europe Zone, roaming limit of 25GB (or your UK data allowance if smaller)"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.o2.co.uk/eu-roaming
+  - carrier: O2
+    destination: "Turkey"
+    dailyCost: "£7 a day"
+    conditions: "O2 Travel Bolt On (Pay Monthly), separate allowance, data speed limited to 2Mbps"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.o2.co.uk/help/international-and-network/using-your-phone-abroad/o2-travel
+  - carrier: Vodafone
+    destination: "EU (Zone B)"
+    dailyCost: "£2.75 daily charge"
+    conditions: "Plans bought on or after 11 August 2021 without European roaming included; plans bought before 11 August 2021 include Zone B up to 25GB"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.vodafone.co.uk/mobile/global-roaming
+  - carrier: Vodafone
+    destination: "Turkey (Zone C, with North Cyprus)"
+    dailyCost: "£8 a day"
+    conditions: "Plans bought on or after 11 August 2021 (£6 a day on older plans); included up to 25GB on plans with the 84 Global Roam destinations"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.vodafone.co.uk/mobile/global-roaming
+  - carrier: Three
+    destination: "EU (Go Roam in Europe)"
+    dailyCost: "£2.75"
+    conditions: "Daily roaming charge for customers who joined or upgraded on or after 18 December 2025, from 1 April 2026 (£2 for those who joined 1 October 2021 to 17 December 2025); up to 12GB of data in Go Roam destinations"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.three.co.uk/support/roaming-and-calling-abroad/roaming-abroad/go-roam
+  - carrier: Three
+    destination: "Turkey (Go Roam Around the World Extra)"
+    dailyCost: "£8"
+    conditions: "Daily roaming charge for customers who joined or upgraded on or after 18 December 2025, from 1 April 2026 (£7 for those who joined 1 October 2021 to 17 December 2025); a Go Roam pass can give up to 2 days roaming free"
+    checkedOn: 2026-12-07
+    sourceUrl: https://www.three.co.uk/support/roaming-and-calling-abroad/roaming-abroad/go-roam
+# - carrier: EE
+#   destination: Turkey
+#   dailyCost: "£2.59 a day"        # exactly as the carrier states it
+#   conditions: "Roam Further pass"
+#   checkedOn: 2026-12-14
+#   sourceUrl: https://...

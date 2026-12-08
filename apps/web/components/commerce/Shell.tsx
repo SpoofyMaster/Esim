@@ -18,7 +18,7 @@ export function CommerceShell({ children, step, lang, wide }: { children: React.
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--fg)]">
       <header className="border-b border-[var(--border)]">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
-          <a href="/" aria-label="BLEUSIM home" className="h-7"><Logo className="h-7" adaptive /></a>
+          <a href="/" aria-label="BleuSIM home" className="h-7"><Logo className="h-7" adaptive /></a>
           {step && <span className="text-sm text-[var(--fg-muted)]">{step}</span>}
         </div>
       </header>

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { API_URL } from "./config";
 
-// Email sign-in against the BLEUSIM API (cookie session, kept by the native HTTP stack).
+// Email sign-in against the BleuSIM API (cookie session, kept by the native HTTP stack).
 export interface User { id: string; email: string }
 export class OfflineError extends Error {}
 

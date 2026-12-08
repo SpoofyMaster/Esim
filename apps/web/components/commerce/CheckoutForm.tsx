@@ -4,6 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { api, API_URL } from "@/lib/api";
 import { formatPrice } from "@/lib/catalog";
 import { SandboxBanner } from "./Shell";
+import { readTouch, track } from "@/lib/attribution";
+
+/** "How did you hear about us?" (T9). The values match the API's HEARD_FROM list. */
+const HEARD_FROM: [string, string][] = [["search", "Google or another search engine"], ["ai-assistant", "ChatGPT / AI assistant"], ["social", "Social media"], ["friend", "Friend or family"], ["article", "A travel article or blog"], ["other", "Other"]];
 
 interface PlanDetail { id: string; destination: { names: { en: string } }; dataGb: number | null; validityDays: number; price: { amount: number; currency: string }; coverageCount: number; activation: { windowDays: number | null }; hotspot: boolean; source: string }
 interface CheckoutRes { orderId: string; accessToken: string; paymentRef: string }
@@ -17,21 +21,26 @@ export function CheckoutForm() {
   const [err, setErr] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [compat, setCompat] = useState(false);
+  const [heardFrom, setHeardFrom] = useState("");
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<CheckoutRes | null>(null);
   const idemKey = useMemo(() => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2, 10)), []);
 
   useEffect(() => {
-    if (!API_URL) { setErr("Checkout needs the BLEUSIM API (NEXT_PUBLIC_API_URL is not set)."); return; }
+    if (!API_URL) { setErr("Checkout needs the BleuSIM API (NEXT_PUBLIC_API_URL is not set)."); return; }
     if (!/^[a-z0-9-]{3,80}$/.test(planId)) { setErr("No plan selected."); return; }
     api<PlanDetail>(`/v1/plans/${planId}`).then(setPlan).catch((e: Error) => setErr(e.message));
     api<{ user: { email: string } }>("/v1/me").then((m) => setEmail((v) => v || m.user.email)).catch(() => { /* guest checkout */ });
   }, [planId]);
 
+  // First touch (utm_* or referring site), sent with the order so sales can be traced to their channel.
+  const touch = () => { const t = readTouch(); return t ? { source: t.source, medium: t.medium, campaign: t.campaign, landing: t.landing, at: t.at } : null; };
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setErr(null);
-    try { setPending(await api<CheckoutRes>("/v1/checkout", { method: "POST", json: { retailPlanId: planId, quantity: qty, email, idempotencyKey: idemKey } })); }
+    try { setPending(await api<CheckoutRes>("/v1/checkout", { method: "POST", json: { retailPlanId: planId, quantity: qty, email, idempotencyKey: idemKey, ...(heardFrom ? { heardFrom } : {}), ...(touch() ? { attribution: touch() } : {}) } }));
+      track("begin_checkout", { currency: plan!.price.currency, value: plan!.price.amount * qty, items: [{ item_id: planId, item_name: plan!.destination.names.en, quantity: qty, price: plan!.price.amount }] });
+    }
     catch (e) { setErr((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -40,7 +49,7 @@ export function CheckoutForm() {
     setBusy(true); setErr(null);
     try {
       await api(`/v1/sandbox/payments/${pending.paymentRef}/complete`, { method: "POST", json: { outcome } });
-      window.location.assign(`/order/${pending.orderId}#t=${pending.accessToken}`);
+      window.location.assign(`/order/${pending.orderId}/#t=${pending.accessToken}`);
     } catch (e) { setErr((e as Error).message); setBusy(false); }
   }
 
@@ -59,7 +68,15 @@ export function CheckoutForm() {
               <label htmlFor="email" className="block text-sm font-medium">Email for your eSIM</label>
               <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 className="mt-1.5 h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 outline-none focus:border-[var(--focus)]" />
-              <p className="mt-1.5 text-xs text-[var(--fg-muted)]">We send your QR code and installation steps here. <a href={`/login?next=${encodeURIComponent(`/checkout?plan=${planId}&qty=${qty}`)}`} className="underline">Sign in</a> to keep it in My eSIMs.</p>
+              <p className="mt-1.5 text-xs text-[var(--fg-muted)]">We send your QR code and installation steps here. <a href={`/login/?next=${encodeURIComponent(`/checkout/?plan=${planId}&qty=${qty}`)}`} className="underline">Sign in</a> to keep it in My eSIMs.</p>
+            </div>
+            <div>
+              <label htmlFor="heard" className="block text-sm font-medium">How did you hear about us? <span className="font-normal text-[var(--fg-muted)]">(optional)</span></label>
+              <select id="heard" value={heardFrom} onChange={(e) => setHeardFrom(e.target.value)}
+                className="mt-1.5 h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 outline-none focus:border-[var(--focus)]">
+                <option value="">Choose an answer</option>
+                {HEARD_FROM.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
             </div>
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" required checked={compat} onChange={(e) => setCompat(e.target.checked)} className="mt-0.5 size-4 accent-[var(--accent)]" />

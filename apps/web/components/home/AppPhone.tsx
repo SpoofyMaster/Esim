@@ -16,7 +16,7 @@ export function HandPhone({ lang, variant = "studio", className = "" }: { lang: 
   return (
     <div className={`relative aspect-[3712/4608] w-full [container-type:inline-size] ${className}`}>
       <div aria-hidden className="absolute overflow-hidden" style={{ left: `${h.left}%`, top: `${h.top}%`, width: `${h.width}%`, height: `${h.height}%`, borderRadius: `${h.width * 0.09}cqw` }}>
-        {/* Real screenshot of the BLEUSIM app home in this language (iOS simulator). */}
+        {/* Real screenshot of the BleuSIM app home in this language (iOS simulator). */}
         <img src={`/media/app-home-${lang}.jpg`} alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center" />
       </div>
       <img src={`${base}-900.webp`} srcSet={`${base}-900.webp 900w, ${base}-1600.webp 1600w`} sizes="(min-width: 1024px) 480px, 90vw"

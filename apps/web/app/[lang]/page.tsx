@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/catalog-format";
 import { fmt, intlLocale, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
 import { DESTINATION_IMAGES, src } from "@/lib/media";
+import { jsonLd, organizationLd, websiteLd } from "@/lib/brand";
 
 const regionImage = (id: string) => { const m = DESTINATION_IMAGES[`region:${id}`]; return m ? src(m) : undefined; };
 import type { Plan } from "@bleusim/catalog";
@@ -45,18 +46,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       cards: REGIONS.map((r, i) => {
         const plans = regionPlans[i] ?? [];
         const c = cheapest(plans);
-        const n = plans[0]?.coverage.length ?? 0;
+        const n = new Set(plans.flatMap((p) => p.coverage)).size;
         return { key: r.id, title: r.names[lang], sub: c ? `${price(c.price)} · ${fmt(t.countriesN, { n })}` : getDict(lang).common.notAvailable, href: L(`/esim/region/${r.id}`), image: regionImage(r.id) };
       }),
     },
     {
       id: "global", label: t.tabGlobal,
-      cards: [{ key: "global", title: getDict(lang).common.global, sub: (() => { const c = cheapest(globalPlans); return c ? `${price(c.price)} · ${fmt(t.countriesN, { n: c.coverage.length })}` : t.globalBody; })(), href: L("/esim/global") }],
+      cards: [{ key: "global", title: getDict(lang).common.global, sub: (() => { const c = cheapest(globalPlans); return c ? `${price(c.price)} · ${fmt(t.countriesN, { n: new Set(globalPlans.flatMap((p) => p.coverage)).size })}` : t.globalBody; })(), href: L("/esim/global") }],
     },
   ];
 
   return (
     <>
+      {/* Organization and WebSite (SEO mission T5, T16): the same description sentence as the About page. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([organizationLd(), websiteLd()]) }} />
       <SiteHeader lang={lang} />
       <Landing lang={lang} tabs={tabs} />
       <SiteFooter lang={lang} />

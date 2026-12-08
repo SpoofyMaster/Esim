@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 
-// Line icons drawn for BLEUSIM (24px grid, 1.9 stroke).
+// Line icons drawn for BleuSIM (24px grid, 1.9 stroke).
 const P: Record<string, React.ReactNode> = {
   home: <Path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.5Z" />,
   sim: <><Path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><Rect x="9" y="11" width="6" height="6" rx="1" /></>,
@@ -48,7 +48,7 @@ export function Icon({ name, size = 24, color = "#0D1526", stroke = 1.9 }: { nam
   );
 }
 
-/** BLEUSIM symbol: planet, orbit and a live (pink) node. */
+/** BleuSIM symbol: planet, orbit and a live (pink) node. */
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 32 32">

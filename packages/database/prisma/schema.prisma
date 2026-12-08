@@ -281,6 +281,10 @@ model Order {
   promotion      Promotion?  @relation(fields: [promotionId], references: [id])
   idempotencyKey String      @unique
   accessTokenHash String
+  /// Checkout answer to "How did you hear about us?" (SEO mission T9): search, ai-assistant, social, friend, article, other.
+  heardFrom      String?
+  /// First touch kept on the buyer's device until checkout: { source, medium, campaign, landing, at }.
+  attribution    Json?
   items          OrderItem[]
   payments       Payment[]
   refunds        Refund[]

@@ -1,8 +1,10 @@
+import { DEV_FIXTURE_NOTE } from "@/lib/catalog-format";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COUNTRIES, REGIONS, flagEmoji } from "@bleusim/geospatial";
 import { CommerceShell } from "@/components/commerce/Shell";
-import { serverCatalog, slugOf, INDEXABLE, langAlternates } from "@/lib/server-catalog";
+import { serverCatalog, slugOf } from "@/lib/server-catalog";
 import { formatPrice } from "@/lib/catalog-format";
 import { fmt, intlLocale, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
@@ -12,7 +14,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDict(lang);
-  return { title: t.meta.destinationsTitle, description: t.meta.destinationsDescription, alternates: { canonical: localePath(lang, "/destinations"), languages: langAlternates("/destinations") }, robots: { index: INDEXABLE, follow: true } };
+  return { title: t.meta.destinationsTitle, description: t.meta.destinationsDescription, ...pageSeo(lang, "/destinations") };
 }
 export default async function Page({ params }: P) {
   const { lang } = await params;
@@ -26,7 +28,7 @@ export default async function Page({ params }: P) {
   return (
     <CommerceShell lang={lang}>
       <h1 className="font-display text-4xl font-semibold tracking-tight">{t.directory.title}</h1>
-      {fixture && <p role="note" className="mt-2 text-sm text-amber-900">{t.directory.sandbox}</p>}
+      {fixture && <p role="note" className="mt-2 text-sm text-amber-900">{DEV_FIXTURE_NOTE}</p>}
       <h2 className="mt-10 font-display text-xl font-semibold">{t.directory.regions}</h2>
       <ul className="mt-3 flex flex-wrap gap-2">{REGIONS.map((r) => <li key={r.id}><a href={L(`/esim/region/${r.id}`)} className="inline-block rounded-full border border-[var(--border)] px-4 py-2 text-sm hover:bg-[var(--bg-subtle)]">{r.names[lang]}</a></li>)}<li><a href={L("/esim/global")} className="inline-block rounded-full border border-[var(--border)] px-4 py-2 text-sm hover:bg-[var(--bg-subtle)]">{t.common.global}</a></li></ul>
       <h2 className="mt-10 font-display text-xl font-semibold">{t.directory.countries}</h2>

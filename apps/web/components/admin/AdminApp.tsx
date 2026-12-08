@@ -37,7 +37,7 @@ export function AdminApp() {
   const go = (id: string) => { setTab(id); history.replaceState(null, "", `#${id}`); };
 
   if (me === null) return <div aria-busy className="m-10 h-40 animate-pulse rounded-2xl bg-[var(--bg-subtle)]" />;
-  if (me === "signin") return <Center title="Sign in to the back office"><a href="/login?next=/admin" className="mt-6 inline-flex h-11 items-center rounded-xl bg-blue-500 px-6 font-medium text-white hover:bg-blue-400">Sign in</a></Center>;
+  if (me === "signin") return <Center title="Sign in to the back office"><a href="/login/?next=/admin/" className="mt-6 inline-flex h-11 items-center rounded-xl bg-blue-500 px-6 font-medium text-white hover:bg-blue-400">Sign in</a></Center>;
   if (me === "denied") return <Center title="This account has no back-office access"><p className="mt-2 text-sm text-[var(--fg-muted)]">Ask an administrator to give your account a staff role.</p></Center>;
 
   const tabs = TABS.filter((t) => me.permissions.includes(t.need));
@@ -47,7 +47,7 @@ export function AdminApp() {
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--fg)] md:grid md:grid-cols-[220px_1fr]">
       <aside className="border-b border-[var(--border)] p-4 md:min-h-dvh md:border-b-0 md:border-r">
-        <a href="/" aria-label="BLEUSIM home" className="block h-7"><Logo className="h-7" adaptive /></a>
+        <a href="/" aria-label="BleuSIM home" className="block h-7"><Logo className="h-7" adaptive /></a>
         <p className="mt-1 text-xs text-[var(--fg-muted)]">Back office</p>
         <nav aria-label="Back office" className="mt-6 flex gap-1 overflow-x-auto md:flex-col">
           {tabs.map((t) => (

@@ -1,8 +1,10 @@
 import type { Plan } from "@bleusim/catalog";
 import { COUNTRIES, flagEmoji } from "@bleusim/geospatial";
-import { dataExitLabel } from "@bleusim/catalog";
+import { dataExitLabel, planGroups } from "@bleusim/catalog";
 import { CommerceShell } from "@/components/commerce/Shell";
 import { PlanPicker } from "@/components/PlanPicker";
+import { pillarOf, travelTips } from "@/lib/content/site";
+import { visibleDocs } from "@/lib/content/load";
 import { formatPrice } from "@/lib/catalog-format";
 import { SITE, slugOf } from "@/lib/server-catalog";
 import { type MediaImage, type MediaVideo, src, srcSet } from "@/lib/media";
@@ -41,6 +43,12 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
   const il = intlLocale(lang);
   const L = (p: string) => localePath(lang, p);
   const pl = getDict(lang).plans;
+  // Travel Guides are English only: the sales page in English links to the country's pillar and three guides
+  // (SEO mission T11, T13), only once they are published.
+  const countrySlug = kind === "country" ? path.split("/").filter(Boolean)[1]! : null;
+  const tips = lang === "en" && countrySlug ? travelTips(countrySlug) : [];
+  const pillar = lang === "en" && countrySlug ? pillarOf(countrySlug) : null;
+  const helpGuides = lang === "en" ? visibleDocs().filter((d) => d.fm.category === "esim" && ["is-my-phone-esim-compatible", "how-to-activate-esim"].includes(d.fm.slug)) : [];
   const exits = [...new Set(plans.flatMap((p) => p.dataExit ?? []))];
   const exitText = dataExitLabel(exits, (i) => names[i] ?? i, pl.europe, pl.or);
   const operators = kind === "country" && sample ? [...new Set(sample.networks.map((x) => x.operator + (x.tech.length ? ` (${x.tech.join("/")})` : "")))] : [];
@@ -60,17 +68,18 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "BLEUSIM", item: SITE + L("/") },
+        { "@type": "ListItem", position: 1, name: "BleuSIM", item: SITE + L("/") },
         { "@type": "ListItem", position: 2, name: t.destinations, item: SITE + L("/destinations") },
         { "@type": "ListItem", position: 3, name: fmt(t.title, { name }), item: SITE + L(path) },
       ],
     },
     { "@type": "FAQPage", inLanguage: lang, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     // Offer data is published only for real supplier offers, never for sandbox fixtures.
-    // One Offer per plan, each priced from the price list (the same numbers as the cards).
+    // One Offer per plan of the bundle shown when the page opens, each priced from the price list: the same
+    // numbers as the cards and the "All plans" list in the HTML (T5).
     ...(live && cheapest ? [{
       "@type": "Product", name: fmt(t.title, { name }), brand: { "@type": "Brand", name: "BleuSIM" }, category: "eSIM data plan",
-      offers: plans.filter((p) => p.source === "SUPPLIER").map((p) => ({
+      offers: (planGroups(plans)[0]?.plans ?? []).filter((p) => p.source === "SUPPLIER").map((p) => ({
         "@type": "Offer", sku: p.id.toUpperCase(), name: `${p.dataGb === null ? c.unlimited : fmt(c.gb, { n: p.dataGb })} · ${fmt(c.days, { n: p.validityDays })}`,
         price: p.price.amount.toFixed(2), priceCurrency: p.price.currency, availability: "https://schema.org/InStock", url: SITE + L(path),
       })),
@@ -81,7 +90,7 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
   return (
     <CommerceShell lang={lang} wide>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav aria-label={t.breadcrumb} className="text-sm text-[var(--fg-muted)]"><a href={L("/")} className="hover:underline">BLEUSIM</a> / <a href={L("/destinations")} className="hover:underline">{t.destinations}</a> / <span aria-current="page">{name}</span></nav>
+      <nav aria-label={t.breadcrumb} className="text-sm text-[var(--fg-muted)]"><a href={L("/")} className="hover:underline">BleuSIM</a> / <a href={L("/destinations")} className="hover:underline">{t.destinations}</a> / <span aria-current="page">{name}</span></nav>
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
           {image ? (
@@ -107,7 +116,7 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
           {plans.length > 0 ? (
             <>
               <h2 className="mb-4 mt-8 font-display text-xl font-semibold">{fmt(pl.choose, { name })}</h2>
-              <PlanPicker plans={plans} strings={pl} intl={il} name={name} kind={kind} regionName={name} names={names} cashbackPct={CASHBACK_PCT} gb={c.gb} />
+              <PlanPicker plans={plans} strings={pl} intl={il} name={name} kind={kind} regionName={name} names={names} cashbackPct={CASHBACK_PCT} gb={c.gb} help={helpGuides.map((d) => ({ href: d.url, label: d.fm.title }))} />
             </>
           ) : (
             <p className="mt-10 rounded-2xl border border-[var(--border)] p-6 text-[var(--fg-muted)]">{fmt(t.notSold, { name })} <a href={L("/esim/global")} className="text-[var(--accent)] underline">{t.seeGlobalPlans}</a></p>
@@ -131,6 +140,16 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
               ...(sample.kycRequired ? [[t.factKyc, t.factKycYes]] : []),
             ].map(([k, v]) => <div key={k} className="rounded-2xl bg-[var(--bg-subtle)] p-4"><dt className="text-sm text-[var(--fg-muted)]">{k}</dt><dd className="mt-1">{v}</dd></div>)}
           </dl>
+        </section>
+      )}
+
+      {(tips.length > 0 || pillar) && (
+        <section aria-labelledby="tips-h" className="mt-12">
+          <h2 id="tips-h" className="font-display text-2xl font-semibold tracking-tight">Travel tips for {name}</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+            {tips.map((d) => <li key={d.url}><a href={d.url} className="block h-full rounded-2xl border border-[var(--border)] p-4 hover:border-blue-500"><span className="font-medium">{d.fm.title}</span></a></li>)}
+          </ul>
+          {pillar && <p className="mt-4 text-sm"><a href={pillar.url} className="text-[var(--accent)] underline">{pillar.fm.title}</a></p>}
         </section>
       )}
 

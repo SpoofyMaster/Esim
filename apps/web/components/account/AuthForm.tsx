@@ -14,7 +14,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     try {
       await api(`/v1/auth/${mode}`, { method: "POST", json: isReg ? { email, password, name: name || undefined } : { email, password } });
       const next = new URLSearchParams(location.search).get("next");
-      location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+      location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account/");
     } catch (e) { setErr((e as Error).message); setBusy(false); }
   }
   const field = "mt-1.5 h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 outline-none focus:border-[var(--focus)]";
@@ -34,7 +34,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <button disabled={busy} className="h-12 w-full rounded-xl bg-blue-500 font-medium text-white hover:bg-blue-400 disabled:opacity-60">{busy ? "Please wait…" : isReg ? "Create account" : "Sign in"}</button>
       </form>
       <p className="mt-6 text-center text-sm text-[var(--fg-muted)]">
-        {isReg ? <>Already have an account? <a className="text-[var(--accent)] underline" href="/login">Sign in</a></> : <>New to BLEUSIM? <a className="text-[var(--accent)] underline" href="/register">Create an account</a></>}
+        {isReg ? <>Already have an account? <a className="text-[var(--accent)] underline" href="/login/">Sign in</a></> : <>New to BleuSIM? <a className="text-[var(--accent)] underline" href="/register/">Create an account</a></>}
       </p>
     </div>
   );

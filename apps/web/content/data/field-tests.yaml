@@ -1,0 +1,15 @@
+# BleuSIM field tests (SEO mission T16, /how-we-test/results/). One row per measurement, following /how-we-test/.
+# Nothing is entered here unless it was measured on site.
+# Set to true by PATRIS only, after the fact check (until then: noindex, not in the sitemap).
+published: false
+updated: null
+rows: []
+# - date: 2027-01-10
+#   place: Istanbul, Kadıköy
+#   country: turkey
+#   network: Turkcell 5G
+#   downloadMbps: 0
+#   uploadMbps: 0
+#   latencyMs: 0
+#   device: iPhone 15
+#   app: Speedtest by Ookla

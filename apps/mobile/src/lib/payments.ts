@@ -15,7 +15,7 @@ export async function payWithStripe(o: { clientSecret: string; publishableKey: s
     await stripe.initStripe({ publishableKey: o.publishableKey, merchantIdentifier: APPLE_MERCHANT_ID, urlScheme: "bleusim" });
     const testEnv = o.publishableKey.startsWith("pk_test_");
     const init = await stripe.initPaymentSheet({
-      merchantDisplayName: "BLEUSIM",
+      merchantDisplayName: "BleuSIM",
       paymentIntentClientSecret: o.clientSecret,
       defaultBillingDetails: { email: o.email },
       applePay: { merchantCountryCode: MERCHANT_COUNTRY },

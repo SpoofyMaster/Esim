@@ -1,0 +1,56 @@
+# robots.txt for the day the site opens (SEO mission T6). NOT ACTIVE: app/robots.txt serves "Disallow: /" until
+# SITE_INDEXABLE=true is set at build time, on PATRIS's written go-ahead (T18). {{SITE_URL}} is filled in at build.
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /login/
+Disallow: /register/
+Disallow: /admin/
+Disallow: /api/
+
+# Search engines and the search robots of AI assistants: explicitly allowed
+User-agent: Googlebot
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+User-agent: Bingbot
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+User-agent: PerplexityBot
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /admin/
+
+# Training robots (GPTBot, ClaudeBot, Google-Extended): PATRIS's decision (T6). The mission recommends allowing
+# them; until he decides they fall under "User-agent: *" above. To block them instead, add for each:
+#   User-agent: GPTBot
+#   Disallow: /
+
+Sitemap: {{SITE_URL}}/sitemap.xml

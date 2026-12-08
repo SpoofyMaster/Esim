@@ -73,7 +73,7 @@ export function Explorer() {
         {heroHidden && <div className="reveal absolute left-1/2 top-4 hidden w-[min(440px,36vw)] -translate-x-1/2 lg:block md:top-5"><SearchBox size="md" /></div>}
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <a href="/account" className="whitespace-nowrap rounded-full border border-white/15 px-3 py-2 text-sm md:px-4 text-ice-100 transition hover:border-white/35 hover:text-white">{t.common.myEsims}</a>
+          <a href="/account/" className="whitespace-nowrap rounded-full border border-white/15 px-3 py-2 text-sm md:px-4 text-ice-100 transition hover:border-white/35 hover:text-white">{t.common.myEsims}</a>
         </div>
       </header>
 

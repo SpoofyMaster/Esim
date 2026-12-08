@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { GA4_ID } from "@/lib/attribution";
 
 const KEY = "bleusim.cookieConsent";
 type Prefs = { analytics: boolean; marketing: boolean; savedAt?: string };
@@ -29,15 +30,15 @@ export function CookiePreferences() {
   function save(p: Prefs) {
     const v = { ...p, savedAt: new Date().toISOString() };
     setPrefs(v);
-    try { localStorage.setItem(KEY, JSON.stringify(v)); setSaved("Your cookie preferences are saved."); } catch { setSaved("Your browser blocked saving preferences."); }
+    try { localStorage.setItem(KEY, JSON.stringify(v)); window.dispatchEvent(new Event("bleusim:consent")); setSaved("Your cookie preferences are saved."); } catch { setSaved("Your browser blocked saving preferences."); }
   }
   return (
     <section lang="en" dir="ltr" aria-labelledby="prefs-h" className="mt-6 rounded-3xl border border-ice-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(13,21,38,0.5)] md:p-8">
       <h2 id="prefs-h" className="font-display text-2xl font-semibold tracking-tight text-ice-900">Manage your preferences</h2>
-      <p className="mt-2 text-ice-600">Choose which optional cookies BLEUSIM may use on this device. Essential storage is always on because the site needs it to work.</p>
+      <p className="mt-2 text-ice-600">Choose which optional cookies BleuSIM may use on this device. Essential storage is always on because the site needs it to work.</p>
       <div className="mt-4 divide-y divide-ice-100">
         <Toggle id="c-essential" label="Essential" desc="Sign-in, security and remembering these choices. Always active." checked disabled />
-        <Toggle id="c-analytics" label="Analytics" desc="Would help us understand how the site is used. Not in use today: nothing is loaded even if you allow it." checked={prefs.analytics} onChange={(v) => setPrefs({ ...prefs, analytics: v })} />
+        <Toggle id="c-analytics" label="Analytics" desc={GA4_ID ? "Google Analytics 4: which pages are visited and which lead to a purchase. Loaded only if you allow it." : "Would help us understand how the site is used. Not in use today: nothing is loaded even if you allow it."} checked={prefs.analytics} onChange={(v) => setPrefs({ ...prefs, analytics: v })} />
         <Toggle id="c-marketing" label="Marketing" desc="Would measure advertising campaigns. Not in use today: nothing is loaded even if you allow it." checked={prefs.marketing} onChange={(v) => setPrefs({ ...prefs, marketing: v })} />
       </div>
       <div className="mt-6 flex flex-wrap gap-3">

@@ -1,4 +1,4 @@
-// In-app checkout: plan summary, delivery email, sandbox payment through the BLEUSIM API, then the order QR.
+// In-app checkout: plan summary, delivery email, sandbox payment through the BleuSIM API, then the order QR.
 // If the API can't be reached the Pay button explains it: no fake orders.
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, TextInput, View } from "react-native";

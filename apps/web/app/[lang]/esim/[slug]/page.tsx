@@ -1,8 +1,9 @@
 import { DESTINATION_IMAGES, DESTINATION_VIDEOS, MOROCCO_GALLERY } from "@/lib/media";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DestinationPage } from "@/components/DestinationPage";
-import { countryBySlug, serverCatalog, slugOf, INDEXABLE, langAlternates } from "@/lib/server-catalog";
+import { countryBySlug, serverCatalog, slugOf } from "@/lib/server-catalog";
 import { COUNTRIES } from "@bleusim/geospatial";
 import { LOCALES, fmt, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
@@ -24,9 +25,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return {
     title: fmt(t.meta.countryTitle, { name }),
     description: fmt(t.meta.countryDescription, { name }),
-    alternates: { canonical: localePath(lang, path), languages: langAlternates(path) },
-    robots: { index: INDEXABLE, follow: true },
-    openGraph: { title: `${fmt(t.page.title, { name })} · BLEUSIM`, url: localePath(lang, path), locale: lang },
+    ...pageSeo(lang, path),
+    openGraph: { title: `${fmt(t.page.title, { name })} · BleuSIM`, url: localePath(lang, path), locale: lang },
   };
 }
 export default async function Page({ params }: P) {

@@ -68,7 +68,7 @@ export default function Profile() {
       <RowCard title={t.profile.privacy} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/privacy")} />
       <RowCard title={t.profile.terms} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/terms")} />
       <RowCard title={t.profile.cookies} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/cookies")} />
-      <Txt v="caption" style={{ textAlign: "center", marginTop: 16 }}>BLEUSIM · {fmt(t.profile.version, { v: Constants.expoConfig?.version ?? "0.1.0" })}</Txt>
+      <Txt v="caption" style={{ textAlign: "center", marginTop: 16 }}>BleuSIM · {fmt(t.profile.version, { v: Constants.expoConfig?.version ?? "0.1.0" })}</Txt>
       <SandboxNote text={t.profile.sandboxBuild} />
     </Screen>
   );

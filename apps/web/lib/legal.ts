@@ -1,22 +1,22 @@
-// Legal documents (English). DRAFTS: written for BLEUSIM from scratch, structured after common travel-eSIM practice.
+// Legal documents (English). DRAFTS: written for BleuSIM from scratch, structured after common travel-eSIM practice.
 // Text in [square brackets] is a placeholder that must be completed, and every document needs review by a lawyer before launch.
 export type Block = string | { list: string[] } | { table: { head: string[]; rows: string[][] } };
 export interface LegalSection { id: string; title: string; blocks: Block[] }
 export interface LegalDoc { title: string; updated: string; intro: string; sections: LegalSection[] }
 
-const COMPANY = "[BLEUSIM legal entity name], [registered address], [company registration number]";
+const COMPANY = "[BleuSIM legal entity name], [registered address], [company registration number]";
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   updated: "2026-11-26",
-  intro: "This policy explains what personal data BLEUSIM collects when you visit our website, buy an eSIM data plan or contact us, why we use it, who we share it with and the choices you have. We collect only what we need to sell, deliver and support your eSIM.",
+  intro: "This policy explains what personal data BleuSIM collects when you visit our website, buy an eSIM data plan or contact us, why we use it, who we share it with and the choices you have. We collect only what we need to sell, deliver and support your eSIM.",
   sections: [
     { id: "who-we-are", title: "1. Who we are", blocks: [
-      `BLEUSIM is operated by ${COMPANY} (“BLEUSIM”, “we”, “us”). We are the controller of the personal data described in this policy.`,
+      `BleuSIM is operated by ${COMPANY} (“BleuSIM”, “we”, “us”). We are the controller of the personal data described in this policy.`,
       "If you have a question about this policy or your data, contact us using the details in section 12.",
     ] },
     { id: "data-we-collect", title: "2. Personal data we collect", blocks: [
-      "Depending on how you use BLEUSIM, we collect the following categories of data:",
+      "Depending on how you use BleuSIM, we collect the following categories of data:",
       { list: [
         "Account data: your email address, a securely hashed password and your account preferences.",
         "Order data: the plans you buy, the destination, order amounts, currency, date and time, and the eSIM identifiers (such as the ICCID) assigned to your purchase.",
@@ -39,13 +39,13 @@ export const PRIVACY: LegalDoc = {
       ] },
     ] },
     { id: "sharing", title: "4. Who we share data with", blocks: [
-      "We do not sell your personal data. We share it only with service providers who need it to run BLEUSIM, under contracts that require them to protect it:",
+      "We do not sell your personal data. We share it only with service providers who need it to run BleuSIM, under contracts that require them to protect it:",
       { list: [
         "Mobile network partners and eSIM platforms, to issue and activate your eSIM and report usage.",
         "Our payment provider, to process payments and prevent fraud.",
         "Hosting, email and customer support providers who process data on our behalf.",
         "Professional advisers, and authorities or courts when the law requires it.",
-        "A buyer or successor if BLEUSIM is involved in a merger or sale, subject to this policy.",
+        "A buyer or successor if BleuSIM is involved in a merger or sale, subject to this policy.",
       ] },
       "Current providers: [list of processors and their countries].",
     ] },
@@ -79,7 +79,7 @@ export const PRIVACY: LegalDoc = {
       "To exercise a right, email us at [privacy contact email]. We may need to verify your identity and will reply within the time the law requires.",
     ] },
     { id: "children", title: "9. Children", blocks: [
-      "BLEUSIM is not intended for children under 16, and we do not knowingly collect their data. If you believe a child has given us personal data, contact us and we will delete it.",
+      "BleuSIM is not intended for children under 16, and we do not knowingly collect their data. If you believe a child has given us personal data, contact us and we will delete it.",
     ] },
     { id: "cookies", title: "10. Cookies and similar technologies", blocks: [
       "We use only the storage needed to run the website, such as keeping you signed in and remembering your recent searches. See our Cookie Preferences page for the full list and your choices.",
@@ -96,20 +96,20 @@ export const PRIVACY: LegalDoc = {
 export const TERMS: LegalDoc = {
   title: "Terms of Service",
   updated: "2026-11-26",
-  intro: "These terms are the agreement between you and BLEUSIM when you use our website and buy or use an eSIM data plan. Please read them before you buy. By placing an order you accept these terms.",
+  intro: "These terms are the agreement between you and BleuSIM when you use our website and buy or use an eSIM data plan. Please read them before you buy. By placing an order you accept these terms.",
   sections: [
     { id: "about", title: "1. About these terms", blocks: [
       `The service is provided by ${COMPANY}. These terms apply together with our Privacy Policy and the plan details shown before you buy. If they conflict, the plan details shown at checkout apply to that plan.`,
     ] },
     { id: "service", title: "2. The service", blocks: [
-      "BLEUSIM sells prepaid mobile data plans delivered as eSIM profiles for use while travelling. Plans are data only: they do not include a phone number, voice calls or SMS unless the plan clearly says so.",
-      "Data connectivity is provided by our mobile network partners in each destination. BLEUSIM is not itself a mobile network operator.",
+      "BleuSIM sells prepaid mobile data plans delivered as eSIM profiles for use while travelling. Plans are data only: they do not include a phone number, voice calls or SMS unless the plan clearly says so.",
+      "Data connectivity is provided by our mobile network partners in each destination. BleuSIM is not itself a mobile network operator.",
     ] },
     { id: "account", title: "3. Eligibility and your account", blocks: [
       "You must be at least 18 years old, or the age of majority where you live, to buy a plan. Keep your sign-in details confidential; you are responsible for activity on your account. Tell us straight away if you think your account has been misused.",
     ] },
     { id: "compatibility", title: "4. Device compatibility", blocks: [
-      "To use BLEUSIM your device must support eSIM and must not be locked to a carrier. It is your responsibility to check compatibility before you buy. Some features, such as hotspot sharing, depend on your device and on the plan.",
+      "To use BleuSIM your device must support eSIM and must not be locked to a carrier. It is your responsibility to check compatibility before you buy. Some features, such as hotspot sharing, depend on your device and on the plan.",
     ] },
     { id: "plans", title: "5. Plans, installation, activation and validity", blocks: [
       { list: [
@@ -148,7 +148,7 @@ export const TERMS: LegalDoc = {
       "We may suspend or end the service if you seriously break these terms, if we suspect fraud, or if the law or a network partner requires it. Where possible we will tell you first. You can close your account at any time; closing it does not refund plans you have already used.",
     ] },
     { id: "ip", title: "11. Intellectual property", blocks: [
-      "The BLEUSIM name, logo, website, globe experience and content belong to BLEUSIM or its licensors. You may use them only to use the service as intended.",
+      "The BleuSIM name, logo, website, globe experience and content belong to BleuSIM or its licensors. You may use them only to use the service as intended.",
     ] },
     { id: "disclaimers", title: "12. Disclaimers", blocks: [
       "Except as stated in these terms and to the extent the law allows, the service is provided “as is”. Nothing in these terms affects the rights you have as a consumer under the law of the country where you live.",
@@ -171,13 +171,13 @@ export const TERMS: LegalDoc = {
 export const COOKIES: LegalDoc = {
   title: "Cookie Policy",
   updated: "2026-11-26",
-  intro: "This page explains the cookies and similar browser storage BLEUSIM uses and lets you choose which optional categories you allow.",
+  intro: "This page explains the cookies and similar browser storage BleuSIM uses and lets you choose which optional categories you allow.",
   sections: [
     { id: "what", title: "1. What cookies are", blocks: [
       "Cookies are small text files a website stores in your browser. Similar technologies, such as local storage, keep information on your device in the same way. Some are essential to make a website work; others are optional and used for analytics or advertising.",
     ] },
-    { id: "what-we-use", title: "2. What BLEUSIM uses today", blocks: [
-      "BLEUSIM currently uses only essential and functional storage. We do not use analytics or advertising cookies, and no third-party trackers are loaded on our pages.",
+    { id: "what-we-use", title: "2. What BleuSIM uses today", blocks: [
+      "BleuSIM currently uses only essential and functional storage. We do not use analytics or advertising cookies, and no third-party trackers are loaded on our pages.",
       { table: { head: ["Name", "Type", "Purpose", "Duration"], rows: [
         ["bs_session", "Essential cookie", "Keeps you signed in to your account securely.", "30 days"],
         ["bleusim.cookieConsent", "Essential (local storage)", "Remembers the choices you make on this page.", "Until you clear it"],

@@ -1,5 +1,5 @@
 "use client";
-// BLEUSIM logo: "Orbit" symbol + wordmark. Symbol = planet with a connection orbit and a live node.
+// BleuSIM logo: "Orbit" symbol + wordmark. Symbol = planet with a connection orbit and a live node.
 // The planet slowly turns on its axis: a strip of continents drifts across it (one turn every 12s) under fixed
 // lighting, so it reads as a rotating globe. It uses SVG's own <animateTransform>, because Safari does not run
 // CSS animations on these SVG shapes; the animation is paused for people who ask for reduced motion.

@@ -1,4 +1,4 @@
-// BLEUSIM mobile tokens (mirror packages/design-tokens): light, soft ice background, blue primary, pink accent.
+// BleuSIM mobile tokens (mirror packages/design-tokens): light, soft ice background, blue primary, pink accent.
 export const C = {
   bg: "#F4F7FC",
   card: "#FFFFFF",

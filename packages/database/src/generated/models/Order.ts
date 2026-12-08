@@ -57,6 +57,7 @@ export type OrderMinAggregateOutputType = {
   promotionId: string | null
   idempotencyKey: string | null
   accessTokenHash: string | null
+  heardFrom: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +77,7 @@ export type OrderMaxAggregateOutputType = {
   promotionId: string | null
   idempotencyKey: string | null
   accessTokenHash: string | null
+  heardFrom: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -95,6 +97,8 @@ export type OrderCountAggregateOutputType = {
   promotionId: number
   idempotencyKey: number
   accessTokenHash: number
+  heardFrom: number
+  attribution: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -132,6 +136,7 @@ export type OrderMinAggregateInputType = {
   promotionId?: true
   idempotencyKey?: true
   accessTokenHash?: true
+  heardFrom?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -151,6 +156,7 @@ export type OrderMaxAggregateInputType = {
   promotionId?: true
   idempotencyKey?: true
   accessTokenHash?: true
+  heardFrom?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -170,6 +176,8 @@ export type OrderCountAggregateInputType = {
   promotionId?: true
   idempotencyKey?: true
   accessTokenHash?: true
+  heardFrom?: true
+  attribution?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -276,6 +284,8 @@ export type OrderGroupByOutputType = {
   promotionId: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom: string | null
+  attribution: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -318,6 +328,8 @@ export type OrderWhereInput = {
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
   idempotencyKey?: Prisma.StringFilter<"Order"> | string
   accessTokenHash?: Prisma.StringFilter<"Order"> | string
+  heardFrom?: Prisma.StringNullableFilter<"Order"> | string | null
+  attribution?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -343,6 +355,8 @@ export type OrderOrderByWithRelationInput = {
   promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   accessTokenHash?: Prisma.SortOrder
+  heardFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  attribution?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -371,6 +385,8 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   totalMinor?: Prisma.IntFilter<"Order"> | number
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
   accessTokenHash?: Prisma.StringFilter<"Order"> | string
+  heardFrom?: Prisma.StringNullableFilter<"Order"> | string | null
+  attribution?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -396,6 +412,8 @@ export type OrderOrderByWithAggregationInput = {
   promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   accessTokenHash?: Prisma.SortOrder
+  heardFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  attribution?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -423,6 +441,8 @@ export type OrderScalarWhereWithAggregatesInput = {
   promotionId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   idempotencyKey?: Prisma.StringWithAggregatesFilter<"Order"> | string
   accessTokenHash?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  heardFrom?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  attribution?: Prisma.JsonNullableWithAggregatesFilter<"Order">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -440,6 +460,8 @@ export type OrderCreateInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -465,6 +487,8 @@ export type OrderUncheckedCreateInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -486,6 +510,8 @@ export type OrderUpdateInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -511,6 +537,8 @@ export type OrderUncheckedUpdateInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -534,6 +562,8 @@ export type OrderCreateManyInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -551,6 +581,8 @@ export type OrderUpdateManyMutationInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -570,6 +602,8 @@ export type OrderUncheckedUpdateManyInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -604,6 +638,8 @@ export type OrderCountOrderByAggregateInput = {
   promotionId?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   accessTokenHash?: Prisma.SortOrder
+  heardFrom?: Prisma.SortOrder
+  attribution?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -631,6 +667,7 @@ export type OrderMaxOrderByAggregateInput = {
   promotionId?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   accessTokenHash?: Prisma.SortOrder
+  heardFrom?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -650,6 +687,7 @@ export type OrderMinOrderByAggregateInput = {
   promotionId?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   accessTokenHash?: Prisma.SortOrder
+  heardFrom?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -826,6 +864,8 @@ export type OrderCreateWithoutUserInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
@@ -849,6 +889,8 @@ export type OrderUncheckedCreateWithoutUserInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -901,6 +943,8 @@ export type OrderScalarWhereInput = {
   promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
   idempotencyKey?: Prisma.StringFilter<"Order"> | string
   accessTokenHash?: Prisma.StringFilter<"Order"> | string
+  heardFrom?: Prisma.StringNullableFilter<"Order"> | string | null
+  attribution?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
@@ -918,6 +962,8 @@ export type OrderCreateWithoutPromotionInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -941,6 +987,8 @@ export type OrderUncheckedCreateWithoutPromotionInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -988,6 +1036,8 @@ export type OrderCreateWithoutCreditsInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -1012,6 +1062,8 @@ export type OrderUncheckedCreateWithoutCreditsInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -1048,6 +1100,8 @@ export type OrderUpdateWithoutCreditsInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -1072,6 +1126,8 @@ export type OrderUncheckedUpdateWithoutCreditsInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -1092,6 +1148,8 @@ export type OrderCreateWithoutItemsInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -1116,6 +1174,8 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
@@ -1152,6 +1212,8 @@ export type OrderUpdateWithoutItemsInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -1176,6 +1238,8 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
@@ -1196,6 +1260,8 @@ export type OrderCreateWithoutPaymentsInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -1220,6 +1286,8 @@ export type OrderUncheckedCreateWithoutPaymentsInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -1256,6 +1324,8 @@ export type OrderUpdateWithoutPaymentsInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -1280,6 +1350,8 @@ export type OrderUncheckedUpdateWithoutPaymentsInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -1300,6 +1372,8 @@ export type OrderCreateWithoutRefundsInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -1324,6 +1398,8 @@ export type OrderUncheckedCreateWithoutRefundsInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -1360,6 +1436,8 @@ export type OrderUpdateWithoutRefundsInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -1384,6 +1462,8 @@ export type OrderUncheckedUpdateWithoutRefundsInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -1405,6 +1485,8 @@ export type OrderCreateManyUserInput = {
   promotionId?: string | null
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1422,6 +1504,8 @@ export type OrderUpdateWithoutUserInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
@@ -1445,6 +1529,8 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -1467,6 +1553,8 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1485,6 +1573,8 @@ export type OrderCreateManyPromotionInput = {
   totalMinor: number
   idempotencyKey: string
   accessTokenHash: string
+  heardFrom?: string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1502,6 +1592,8 @@ export type OrderUpdateWithoutPromotionInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
@@ -1525,6 +1617,8 @@ export type OrderUncheckedUpdateWithoutPromotionInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -1547,6 +1641,8 @@ export type OrderUncheckedUpdateManyWithoutPromotionInput = {
   totalMinor?: Prisma.IntFieldUpdateOperationsInput | number
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   accessTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  heardFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attribution?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1624,6 +1720,8 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   promotionId?: boolean
   idempotencyKey?: boolean
   accessTokenHash?: boolean
+  heardFrom?: boolean
+  attribution?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
@@ -1650,6 +1748,8 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   promotionId?: boolean
   idempotencyKey?: boolean
   accessTokenHash?: boolean
+  heardFrom?: boolean
+  attribution?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
@@ -1671,6 +1771,8 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   promotionId?: boolean
   idempotencyKey?: boolean
   accessTokenHash?: boolean
+  heardFrom?: boolean
+  attribution?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
@@ -1692,11 +1794,13 @@ export type OrderSelectScalar = {
   promotionId?: boolean
   idempotencyKey?: boolean
   accessTokenHash?: boolean
+  heardFrom?: boolean
+  attribution?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "userId" | "email" | "status" | "currency" | "subtotalMinor" | "discountMinor" | "creditsMinor" | "taxMinor" | "totalMinor" | "promotionId" | "idempotencyKey" | "accessTokenHash" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "userId" | "email" | "status" | "currency" | "subtotalMinor" | "discountMinor" | "creditsMinor" | "taxMinor" | "totalMinor" | "promotionId" | "idempotencyKey" | "accessTokenHash" | "heardFrom" | "attribution" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   promotion?: boolean | Prisma.Order$promotionArgs<ExtArgs>
@@ -1743,6 +1847,14 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     promotionId: string | null
     idempotencyKey: string
     accessTokenHash: string
+    /**
+     * Checkout answer to "How did you hear about us?" (SEO mission T9): search, ai-assistant, social, friend, article, other.
+     */
+    heardFrom: string | null
+    /**
+     * First touch kept on the buyer's device until checkout: { source, medium, campaign, landing, at }.
+     */
+    attribution: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -2188,6 +2300,8 @@ export interface OrderFieldRefs {
   readonly promotionId: Prisma.FieldRef<"Order", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"Order", 'String'>
   readonly accessTokenHash: Prisma.FieldRef<"Order", 'String'>
+  readonly heardFrom: Prisma.FieldRef<"Order", 'String'>
+  readonly attribution: Prisma.FieldRef<"Order", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }

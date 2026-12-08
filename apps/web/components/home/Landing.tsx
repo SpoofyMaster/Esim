@@ -101,7 +101,7 @@ export function Landing({ lang, tabs }: { lang: Locale; tabs: TabDef[] }) {
             </div>
             <div aria-hidden className="float-slow absolute -right-3 top-[14%] hidden sm:flex md:-right-8 items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_24px_50px_-20px_rgba(13,21,38,0.45)] backdrop-blur">
               <span className="grid size-9 place-items-center rounded-full bg-blue-500 text-white"><Symbol className="size-6" /></span>
-              <span><span className="block text-xs text-ice-600">BLEUSIM</span><span className="block text-sm font-medium text-ice-900">5G · {t.heroConnected}</span></span>
+              <span><span className="block text-xs text-ice-600">BleuSIM</span><span className="block text-sm font-medium text-ice-900">5G · {t.heroConnected}</span></span>
             </div>
           </div>
         </div>

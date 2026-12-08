@@ -33,7 +33,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
             <SearchIcon />{t.searchDestinations}
           </a>
           <LanguageSwitcher tone="adaptive" />
-          <a href="/account" className="hidden h-10 items-center whitespace-nowrap rounded-full bg-blue-500 px-4 text-sm font-medium text-white transition hover:bg-blue-600 sm:inline-flex">{d.common.myEsims}</a>
+          <a href="/account/" className="hidden h-10 items-center whitespace-nowrap rounded-full bg-blue-500 px-4 text-sm font-medium text-white transition hover:bg-blue-600 sm:inline-flex">{d.common.myEsims}</a>
           <details className="relative lg:hidden">
             <summary aria-label={t.menu} className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-ice-200 text-ice-900">
               <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -41,7 +41,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
             <div className="absolute end-0 top-12 w-64 rounded-2xl border border-ice-100 bg-white p-2 shadow-[0_24px_60px_-24px_rgba(13,21,38,0.4)]">
               {links.map(([label, href]) => <a key={href} href={href} className="block rounded-xl px-4 py-3 text-ice-900 hover:bg-ice-50">{label}</a>)}
               <a href={L("/destinations")} className="block rounded-xl px-4 py-3 text-ice-900 hover:bg-ice-50">{t.searchDestinations}</a>
-              <a href="/account" className="mt-1 block rounded-xl bg-blue-500 px-4 py-3 text-center font-medium text-white">{d.common.myEsims}</a>
+              <a href="/account/" className="mt-1 block rounded-xl bg-blue-500 px-4 py-3 text-center font-medium text-white">{d.common.myEsims}</a>
             </div>
           </details>
         </div>
