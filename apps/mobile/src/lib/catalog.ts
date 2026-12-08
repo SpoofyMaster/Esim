@@ -6,15 +6,12 @@ import { intlLocale } from "@/i18n";
 import { MEDIA } from "./media";
 import { API_URL } from "./config";
 
-// Catalog from the same API that takes the orders (BleuSIM's price list, synced to the database). Only a development
-// build falls back to the bundled price list (same prices) when the local API isn't running; a release build shows
-// the error and a retry, since it couldn't take the order anyway.
+// Catalog from the same API that takes the orders (BleuSIM's price list, synced to the database). When that API
+// can't be reached, the app shows the bundled price list: the same file the website is built from, so plans and
+// prices always match bleusim.com. Paying still needs the API; checkout says so if it is offline.
 const remote = createApiClient(API_URL).catalog; // the client adds /v1 itself
 async function withFallback<T>(fn: (c: CatalogProvider) => Promise<T>): Promise<T> {
-  try { return await fn(remote); } catch (e) {
-    if (!__DEV__) throw e;
-    return fn(priceListCatalog);
-  }
+  try { return await fn(remote); } catch { return fn(priceListCatalog); }
 }
 export const catalog = {
   destinations: () => withFallback((c) => c.listDestinations()),
