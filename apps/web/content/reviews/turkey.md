@@ -1,7 +1,7 @@
 <!-- Review written by relecteur-final on 08/12/2026 (production chain step 5, SEO mission T17). Inputs: content/briefs/turkey.md, content/factchecks/turkey.md (first pass, re-check, SEO pass), documentation/seo/09 (T10, T11, T13, T14, T17), documentation/seo/10 card TR-P, /editorial-policy/. -->
 # Review: Internet in Turkey (TR-P, pillar)
 
-**Verdict: ready for Badr.** `status` moved from `factcheck` to `review`. Nothing blocks the article itself. Point 9 (no explicit BleuSIM disclosure) and point 10 (TR-02 contradicts this page on MCKS) must be settled before publication; see "What Badr must do".
+**Verdict: ready for Badr.** `status` moved from `factcheck` to `review`. Nothing blocks the article itself. Point 10 (TR-02 and MCKS) is now resolved, and the disclosure (point 9) is done; see "What Badr must do".
 
 ## Points
 
@@ -13,17 +13,17 @@
 6. **Quick answer matches the body.** Four options (roaming, local SIM, travel eSIM, Wi-Fi), each with the same figure and source as the options table and the sections below.
 7. **Citations: every figure and rule carries `[n]`.** Unsourced lines are general advice, not facts: "Turkish lira prices change often", "Outside city centres, expect 4G for now" (an inference from [1]: 5G started in the provincial centres), "A local SIM gives you a Turkish number, which some local apps and services ask for", "Hotels, cafés and restaurants often offer Wi-Fi too". Not blocking; Badr may drop the "local apps" clause if he wants every claim sourced.
 8. **No invented author, review, statistic or experience. No Saily copy** (Saily is not mentioned; nothing from `research/` reused). No forbidden expression: no "guaranteed", "works everywhere", "cheapest", "tested". "Unlimited" carries its rule in the same sentence (2 GB a day at full speed, then 500 kbps).
-9. **BleuSIM facts: only validated ones.** 3 / 10 / 20 GB for 30 days and the 7-day unlimited rule match `price-list.json` (BLS-TR-*, all `validated`); prices only through `<PlanPrice>`. The 15-day unlimited plan (`new_to_validate`) is not mentioned. **Disclosure: not present.** The article names BleuSIM in the options table and in "Which option suits your trip?", but neither the text nor the guide template (`ProductBox`, `AuthorBox`) says that BleuSIM, which publishes the guide, sells these plans. The only hint is the "editorial policy" link in the author box. This is site-wide (U1, already at `review`, has the same gap), so I did not add a sentence to this article alone. See "What Badr must do", item 2.
-10. **Linked page contradicts this one (TR-02, still `draft`).** The IMEI section ends with "More detail is in our comparison of eSIM plans for Turkey". But `best-esim-for-turkey.md` (keyFacts, FAQ, IMEI section) says MCKS states 120 days and does not mention the 365-day figure, while this page's re-check read MCKS as 365 days. Not blocking here (TR-02 renders as plain text until published), but TR-02 must be aligned before it goes live.
+9. **BleuSIM facts: only validated ones.** 3 / 10 / 20 GB for 30 days and the 7-day unlimited rule match `price-list.json` (BLS-TR-*, all `validated`); prices only through `<PlanPrice>`. The 15-day unlimited plan (`new_to_validate`) is not mentioned. **Disclosure: done (08/12/2026).** The guide template's `AuthorLine` (`components/guides/GuideParts.tsx`) now shows on every guide: "BleuSIM publishes this guide and sells travel eSIMs, including any BleuSIM plans shown here." This covers the BleuSIM mentions in the options table and in "Which option suits your trip?".
+10. **Resolved 08/12/2026: TR-02 now agrees with this page** (its IMEI section, FAQ 2 and keyFact give 120 days of use per both pages, cut-off 120 vs 365 days). Original finding: **Linked page contradicts this one (TR-02, then `draft`).** The IMEI section ends with "More detail is in our comparison of eSIM plans for Turkey". But `best-esim-for-turkey.md` (keyFacts, FAQ, IMEI section) says MCKS states 120 days and does not mention the 365-day figure, while this page's re-check read MCKS as 365 days. Not blocking here (TR-02 renders as plain text until published), but TR-02 must be aligned before it goes live.
 11. **Neutrality: good.** Four options side by side; the text says to use your plan if it already includes Turkey (Vodafone Xtra Global Roam) and that there is "no single answer". The eSIM's limit (needs a compatible phone) is stated.
 12. **Links (T13): OK.** U1 (twice, different anchors), TR-V, TR-02 (two anchors), U2, U3, TR-03, TR-04, TR-05. R3 (`uk-phone-in-turkey`) is still missing because it is not written: put it back when it is (mandatory link on card TR-P).
 13. **Plain English and voice: good.** Short sentences, UK spelling, GBP and USD never converted, Turkish names spelt correctly.
 
 ## What Badr must do before publishing
 
-1. **Confirm your author profile** in `content/authors.yaml` (`id: badr`): real bio, `sameAs` if any, `confirmed: true`. Today the bio is a placeholder and `confirmed: false`.
-2. **Decide the disclosure.** Suggested, once for all guides: a line in the template (for example in `ProductBox`) such as "BleuSIM publishes this guide and sells the eSIM plans shown here." Then U1, TR-P, TR-04 and U2 are covered together.
+1. ~~Confirm your author profile.~~ **Done 08/12/2026** (`content/authors.yaml`: bio written, `confirmed: true`).
+2. ~~Decide the disclosure.~~ **Done 08/12/2026:** line added to the template (`AuthorLine`); covers U1, TR-P, TR-04 and U2.
 3. **Optional: settle 120 vs 365 days** with BTK (consumer line or the regulation) if you want one figure; the article is correct as it stands because it shows both.
-4. **Align TR-02** (`best-esim-for-turkey.md`) with this page on MCKS (365 days) before publishing TR-02.
+4. ~~Align TR-02 with this page on MCKS.~~ **Done 08/12/2026** (see the TR-02 review).
 5. **Optional field data:** Vodafone Türkiye's tourist package and İBB Wi-Fi can be added back if you read vodafone.com.tr and wifi.ibb.istanbul yourself.
-6. **Set `status: published`** once 1, 2 and 4 are done. Keep `datePublished` / `dateModified` at the real publication date; the IMEI fee (54,258 TL, 2026) will be flagged by `stale` in January 2027.
+6. **Set `status: published`** once 1 is done. Keep `datePublished` / `dateModified` at the real publication date; the IMEI fee (54,258 TL, 2026) will be flagged by `stale` in January 2027.

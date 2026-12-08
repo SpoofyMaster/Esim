@@ -1,7 +1,7 @@
 ---
 type: article
 code: U3
-title: "How to activate an eSIM on iPhone and Android"
+title: "How to activate an eSIM on iPhone and Android, step by step"
 metaDescription: "How to activate a travel eSIM on iPhone, Pixel and Samsung: install it on Wi-Fi before you leave, then switch on data and roaming for the eSIM line only."
 slug: how-to-activate-esim
 category: esim
@@ -50,13 +50,13 @@ faq:
   - q: "Should data roaming be on for the eSIM?"
     a: "Yes, on the eSIM line. On a dual-SIM iPhone, Apple's steps are: tap Mobile Data, tap the number you want to modify, tap Mobile Data Options, then turn on Data Roaming [4]. Keep Data Roaming off on your home line if your plan does not cover the destination."
   - q: "Can I delete the eSIM after the trip?"
-    a: "Do not remove it while you still need the plan. If you have already deleted it, email BleuSIM support at contact@bleusim.com. Our guide on how to delete an eSIM covers when it is safe to remove one."
+    a: "Do not remove it while you still need the plan. If you have already deleted it, email BleuSIM support at contact@bleusim.com."
   - q: "My eSIM is not working: what should I check?"
     a: "Check that the eSIM line is turned on, that it is the line chosen for mobile data, and that data roaming is on for it. On an iPhone, Apple then suggests turning Airplane Mode on and off and restarting [5]. On a Pixel, Google suggests powering the phone off, not restarting, waiting 30 seconds, then turning it on [9]. If it still does not connect, contact your eSIM provider."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [is-my-phone-esim-compatible, how-to-delete-esim, what-is-data-roaming]
 priority: P1
-status: factcheck
+status: review
 ---
 
 Activating a travel eSIM takes two moments: you install it at home, then you switch it on when you land. This guide gives the steps for iPhone, Google Pixel and Samsung Galaxy, taken from Apple, Google and Samsung's own support pages (read on 8 December 2026), with the menu names each page uses. Menu names can change with the system version and the region, so each section says which page it follows.
@@ -66,9 +66,9 @@ Activating a travel eSIM takes two moments: you install it at home, then you swi
 - **Check that your phone supports eSIM** and is not locked to your carrier: see [is my phone eSIM compatible?](/travel-guides/esim/is-my-phone-esim-compatible/). Apple lists iPhone XS, iPhone XS Max, iPhone XR or later [1].
 - **Connect to Wi-Fi.** Apple asks you to connect your iPhone to a Wi-Fi network or hotspot [1]; Samsung asks for a Wi-Fi or mobile data connection [10].
 - **Have your QR code ready.** BleuSIM sends the QR code by email right after payment.
-- **Do not delete the eSIM while you still need the plan.** If you have already deleted it, email BleuSIM support at contact@bleusim.com. See [how to delete an eSIM](/travel-guides/esim/how-to-delete-esim/) for when it is safe.
+- **Do not delete the eSIM while you still need the plan.** If you have already deleted it, email BleuSIM support at contact@bleusim.com.
 
-Your home SIM stays in place: the travel eSIM is a second line used for data. If you want to keep calls and texts on your usual number, see [eSIM with a phone number](/travel-guides/esim/esim-with-phone-number/). For the difference between the two kinds of SIM, see [eSIM vs physical SIM](/travel-guides/esim/esim-vs-physical-sim/).
+Your home line stays in place: the travel eSIM is a second line used for data.
 
 ## How do I install an eSIM on iPhone?
 

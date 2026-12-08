@@ -108,3 +108,18 @@
 | Link to BleuSIM's Terms | last paragraph | — | ✅ | Removed (Terms were still a draft). |
 
 Nothing remains for the writer. Before publishing, Badr should check that a BleuSIM support contact exists (see the note above).
+
+# SEO pass: 2026-12-08 (editeur-seo, step 4)
+
+SEO and structure only: no fact, figure or source changed. `npx tsx scripts/seo.ts check`: 0 errors, 0 warnings. `links`: 7 inbound, 2 outbound; no orphan, no repeated anchor.
+
+- **Title:** "How to activate an eSIM on iPhone and Android, step by step" (59 characters), up from 45. Now matches document 10 and the U3 row of `keyword-map.csv`; primary keyword "how to activate esim" first; no clickbait.
+- **Meta description** (153 characters): leads with "How to activate a travel eSIM". Kept.
+- **Keyword map:** "how to activate esim" belongs only to U3. The section keywords (how to install esim iphone / android / samsung) are covered by the three install H2s. FAQ 4 (deleting) stays a one-line answer, so it does not compete with U8 "how to delete esim". No cannibalisation.
+- **Structure:** one H1; install and arrival H2s written as questions, except "Before you start" and "My eSIM is not working: the 5 checks"; answer within 40 to 70 words with figures; 5 FAQ questions; no images, so no alt text to check; slug matches the map URL.
+- **Internal links (doc 10: U2, U7, U8, U4):** only U2 exists, and it is linked ("is my phone eSIM compatible?"). U1 is linked too ("what is data roaming?"). Links to pages that do not exist are removed:
+  - U8 `/travel-guides/esim/how-to-delete-esim/`: "See how to delete an eSIM for when it is safe." in "Before you start", and "Our guide on how to delete an eSIM covers when it is safe to remove one." in FAQ 4.
+  - U7 `/travel-guides/esim/esim-with-phone-number/` and U4 `/travel-guides/esim/esim-vs-physical-sim/`: the two pointer sentences after "Before you start".
+  - **Put the U8, U7 and U4 links back when those pages are written.** `relatedSlugs` still names `how-to-delete-esim`; the template skips it until it exists.
+- **For Badr (fact, not changed):** "Before you start" and FAQ 4 now say "email BleuSIM support at contact@bleusim.com". The address was added after the re-check above and has no source; confirm it is BleuSIM's live support inbox (the Terms in `lib/legal.ts` still have a "[support email]" placeholder).
+- Status stays `factcheck`.

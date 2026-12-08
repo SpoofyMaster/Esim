@@ -81,3 +81,16 @@
 | BleuSIM 10 GB, 30 days, `<PlanPrice>` | tip 14 | `price-list.json` (BLS-TR-10GB-30D, validated), 08/12/2026 | ✅ | Unchanged. |
 
 Nothing remains for the writer.
+
+# SEO pass: 2026-12-08 (editeur-seo, step 4)
+
+SEO and structure only: no fact, figure or source changed. `npx tsx scripts/seo.ts check`: 0 errors, 0 warnings. `links`: 9 inbound, 6 outbound; no orphan, no repeated anchor.
+
+- **Title** (54 characters): "Turkey travel tips for first-timers: 14 things to know". Primary keyword first; "14" matches the 14 numbered tips; no clickbait. Kept. The TR-03 row title in `keyword-map.csv` is updated to match.
+- **Meta description** (153 characters): starts with the primary keyword. Kept.
+- **Keyword map:** "turkey travel tips" belongs only to TR-03. To keep clear of TR-09 ("is turkey safe to travel"), the H2 "Is Turkey safe for first-time visitors?" is now "How do I stay safe on a first trip to Turkey?", and FAQ 5's question is now "What does the FCDO say about safety in Turkey?" (answer unchanged). "Do you tip in Turkey?" is kept as in the brief: one short tip, no "tipping in turkey" wording.
+- **Structure:** one H1; every H2 written as a question; answer within 40 to 70 words with figures; 5 FAQ questions; one table (Markdown, rendered as `<table>`); no images, so no alt text to check; slug matches the map URL.
+- **Internal links (doc 10: TR-P, TR-V, TR-05, TR-04, TR-10, TR-12):** pillar link in the first 150 words (check passes); TR-V in the body and the product box; TR-05 and TR-04 linked. TR-10 and TR-12 do not exist yet and are mentioned as plain text ("is planned"): **link them when they are written.** TR-07 (visa) is also mentioned as planned; link it when written. Edits:
+  - Sales page anchor varied: "Turkey eSIM page" → "Turkey eSIM shop page" (the old anchor was also used in U1).
+  - Added a link to U3 in tip 4 ("eSIM activation steps for iPhone and Android"), the page that explains the per-line settings.
+- Status stays `factcheck`.

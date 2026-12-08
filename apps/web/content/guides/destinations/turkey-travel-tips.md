@@ -11,7 +11,7 @@ primaryKeyword: turkey travel tips
 secondaryKeywords: []
 intent: informational
 answer: >-
-  First-timers in Turkey most often get four things wrong: money, transport, mosque visits and getting online. Pay in Turkish lira, and leave 50 and 100 US dollar notes at home, since FCDO says banks may refuse them [1]. Use an Istanbulkart in Istanbul, dress modestly in mosques [1], carry your passport [1] and set up an eSIM before you fly. Emergency number: 112 [10].
+  On a first trip to Turkey, four things are worth sorting out early: money, transport, mosque visits and getting online. Pay in Turkish lira, and leave 50 and 100 US dollar notes at home, since FCDO says banks may refuse them [1]. Use an Istanbulkart in Istanbul, dress modestly in mosques [1], carry your passport [1] and set up mobile data before you fly. Emergency number: 112 [10].
 keyFacts:
   - { label: "Visa, British citizens (tourism)", value: "No visa for up to 90 days in any 180-day period", source: 2 }
   - { label: "Passport validity", value: "Expiry date at least 150 days after the date you arrive, and at least 1 blank page", source: 2 }
@@ -50,12 +50,12 @@ faq:
     a: "FCDO gives 112 for ambulance, fire and police in Turkey [10]. Save it in your phone before you go, alongside your travel insurer's assistance line."
   - q: "What should I wear to visit a mosque in Turkey?"
     a: "FCDO asks visitors to dress modestly when visiting a mosque or a religious shrine, to avoid causing offence [1]. Mosques are places of worship: Diyanet publishes each day's prayer times for Istanbul [5], so you can plan your visit around them."
-  - q: "Is Turkey safe for first-time visitors?"
+  - q: "What does the FCDO say about safety in Turkey?"
     a: "For an up-to-date answer, read the FCDO travel advice for Turkey, which is reviewed regularly; it was updated on 18 November 2026 [3]. It advises against all travel to within 10km of the border with Syria [3], and warns that street robbery and pickpocketing are common in Istanbul's major tourist areas [1]."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [istanbulkart, best-time-to-visit-turkey, best-esim-for-turkey]
 priority: P1
-status: factcheck
+status: review
 ---
 
 A first trip to Turkey goes more smoothly if you sort a few things out before you land: your passport dates, some Turkish lira, a way to pay for Istanbul's transport, the right clothes for mosque visits and a data connection that works from the arrivals hall. These 14 tips are short; each fact comes from an official source with the date it was read, and most tips link to a longer guide. For everything about mobile data, SIM cards and Wi-Fi, see our [complete guide to staying connected in Turkey](/travel-guides/turkey/). The tips are written for travellers from the UK; rules for other passports differ.
@@ -68,7 +68,7 @@ A first trip to Turkey goes more smoothly if you sort a few things out before yo
 
 **3. Choose your season.** Weather, crowds and prices vary a lot between Istanbul, the coast and Cappadocia. See [the best time to visit Turkey](/travel-guides/turkey/best-time-to-visit-turkey/).
 
-**4. Set up your mobile data at home.** If you use a travel eSIM, install it before you fly, while you still have Wi-Fi you trust. Tip 14 explains the settings.
+**4. Set up your mobile data at home.** If you use a travel eSIM, install it before you fly, while you still have Wi-Fi you trust. Tip 14 explains the settings, and our [eSIM activation steps for iPhone and Android](/travel-guides/esim/how-to-activate-esim/) cover the install.
 
 ## Should I use cash or card in Turkey?
 
@@ -80,7 +80,7 @@ A first trip to Turkey goes more smoothly if you sort a few things out before yo
 
 ## How do I get around Istanbul?
 
-**8. Get an Istanbulkart.** It is Istanbul's transport card. On IETT's tariff, a full fare with an Istanbulkart costs ₺46.20 from 20 July 2026, on IETT and private public buses, the Tünel, the nostalgic tram and the rail systems [11]. Where to buy one, what the card costs and how to top it up are in our [Istanbulkart guide](/travel-guides/turkey/istanbulkart/).
+**8. Get an Istanbulkart.** It is Istanbul's transport card. On IETT's tariff, a full fare with an Istanbulkart costs ₺46.20 from 20 July 2026, on IETT and private public buses, the Tünel, the nostalgic tram and the rail systems [11]. Fares, tourist passes and how to top the card up are in our [Istanbulkart guide](/travel-guides/turkey/istanbulkart/).
 
 **9. Use apps for taxis and directions.** BiTaksi is a taxi-hailing app from Bitaksi Mobil Teknoloji; its App Store listing describes it as a way to request the closest taxi [7]. Google Maps is useful for directions. Both need mobile data, which is one more reason to be online from arrival. A guide to Uber in Istanbul and its alternatives is planned.
 
@@ -96,7 +96,7 @@ A first trip to Turkey goes more smoothly if you sort a few things out before yo
 
 **13. Tip as a courtesy, not as a rule.** We did not find tipping guidance on GoTürkiye or in the FCDO advice read on 8 December 2026, so there is no official rate to quote here. A dedicated guide to tipping, with customs for restaurants, taxis and hotels, is planned.
 
-## Is Turkey safe for first-time visitors?
+## How do I stay safe on a first trip to Turkey?
 
 Read the FCDO travel advice for the current picture [3]; we do not add our own assessment. Points from that advice that matter on a first trip: street robbery and pickpocketing are common in Istanbul's major tourist areas, so keep your belongings secure [1]; buy your own drinks and keep sight of them [1]; and illegally produced or counterfeit alcohol has caused deaths, so seek urgent help if you show signs of poisoning after drinking [1]. FCDO gives 112 for ambulance, fire and police [10]. For anything medical, follow FCDO's advice and your travel insurer's instructions.
 
@@ -110,6 +110,6 @@ Read the FCDO travel advice for the current picture [3]; we do not add our own a
 | Istanbul Airport Wi-Fi | Free for passengers on the iGA network; login with a code sent by SMS, or with an access code from a kiosk that scans your passport [6] | iGA Istanbul Airport [6] |
 | Local SIM card | Bought in Turkey from Turkcell, Vodafone or Türk Telekom shops; Türk Telekom's tourist SIM is sold in stores and at the airport [12] | Türk Telekom [12] |
 
-If you travel with an eSIM, the setting that matters is per line. On an iPhone with two lines, Apple's steps are: tap the number you want to modify, tap Mobile Data Options, then turn on Data Roaming [8]. Do this for the eSIM line, and keep Data Roaming off on your UK line unless your plan includes Turkey. Our [guide to the best eSIM for Turkey](/travel-guides/turkey/best-esim-for-turkey/) compares plans, and the [Turkey eSIM page](/esim/turkey/) lists the plans.
+If you travel with an eSIM, the setting that matters is per line. On an iPhone with two lines, Apple's steps are: tap the number you want to modify, tap Mobile Data Options, then turn on Data Roaming [8]. Do this for the eSIM line, and keep Data Roaming off on your UK line unless your plan includes Turkey. Our [guide to the best eSIM for Turkey](/travel-guides/turkey/best-esim-for-turkey/) compares plans, and BleuSIM's [Turkey eSIM shop page](/esim/turkey/) lists the plans.
 
 A BleuSIM 10 GB plan for Turkey, valid 30 days, costs <PlanPrice country="turkey" plan="10gb" />. Your UK number stays on your home SIM; the eSIM gives you data only.

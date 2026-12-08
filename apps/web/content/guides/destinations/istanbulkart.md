@@ -1,7 +1,7 @@
 ---
 type: article
 code: TR-05
-title: "Istanbulkart: how to buy, top up and use it"
+title: "Istanbulkart: fares, top-ups and how to use it"
 metaDescription: "Istanbulkart explained: fares in Turkish lira from the official 2026 tariff, transfers, tourist passes, contactless bank cards and the official top-up app."
 slug: istanbulkart
 category: destinations
@@ -18,7 +18,7 @@ keyFacts:
   - { label: "Single-use electronic ticket (no İstanbulkart)", value: "TRY 65.00 for one pass, TRY 120.00 for two, TRY 530.00 for ten", source: 2 }
   - { label: "Contactless bank card (credit, debit, prepaid)", value: "Charged at the limited-use electronic ticket tariff, not the İstanbulkart fare", source: 2 }
   - { label: "Tourist İstanbulkart pass", value: "1 day TRY 615.00 (30 passes), 3 days TRY 1,380.00 (70), 7 days TRY 4,000.00 (200)", source: 2 }
-  - { label: "İETT buses to Istanbul Airport (H-1, H-2, H-3, H-6, H-8)", value: "TRY 92.40 per journey", source: 3 }
+  - { label: "İETT buses to Istanbul Airport (H-1, H-2, H-3, H-6, H-8)", value: "TRY 92.40 per journey, from 20 July 2026", source: 2 }
   - { label: "Marmaray (Halkalı–Gebze), 1 to 7 stations", value: "TRY 37.40 full fare", source: 2 }
   - { label: "Official app", value: "İstanbulkart - Dijital Hesabım, published by Belbim", source: 5 }
 factsVerifiedAt: 2026-12-08
@@ -40,21 +40,21 @@ faq:
     a: "The official tariff provides for it: when a credit, debit or prepaid card is used, the line's limited-use electronic ticket tariff applies [2]. That is TRY 65.00 for a one-pass ticket, against TRY 46.20 for a first boarding with an İstanbulkart [2]."
   - q: "Is there a tourist İstanbulkart?"
     a: "The tariff lists a Tourist İstanbulkart pass: 1 day for TRY 615.00 (30 passes), 3 days for TRY 1,380.00 (70 passes), 5 days for TRY 3,080.00 (150 passes), 7 days for TRY 4,000.00 (200 passes) and 15 days for TRY 6,160.00 (300 passes) [2]."
-  - q: "Do children need their own İstanbulkart?"
+  - q: "Do children pay on Istanbul public transport?"
     a: "Children aged 7 and over pay a fare, according to the official tariff [2]."
   - q: "What happens if I lose an anonymous İstanbulkart?"
     a: "Belbim's terms say that anonymous cards are not blacklisted, and their balance is not moved or refunded, so the balance is lost with the card [4]. Only a personalised card can be blocked [4]."
 product: { country: turkey, highlightPlan: 10gb }
-relatedSlugs: []
+relatedSlugs: [turkey-travel-tips, best-esim-for-turkey, best-time-to-visit-turkey]
 priority: P1
-status: draft
+status: review
 ---
 
 The İstanbulkart is the reloadable card that pays for public transport in Istanbul: İETT buses, metro and other rail lines, the Tünel, the nostalgic tram and city ferries. This guide is part of our [Turkey travel guide](/travel-guides/turkey/). It covers what a ride costs, the tourist passes, contactless bank cards and how to top the card up. Every fare comes from the Istanbul Metropolitan Municipality (İBB) tariff valid from 20 July 2026 [2]. Fares change often, so each figure carries its date.
 
 ## What is the İstanbulkart?
 
-The İstanbulkart is a payment card issued by Belbim Elektronik Para ve Ödeme Hizmetleri AŞ [4]. You load Turkish lira onto it and tap it on the reader at the gate, on the bus or at the ferry pier. The card can be anonymous or personalised. Belbim's terms say that an anonymous card can be used and topped up by anyone who holds it [4].
+The İstanbulkart is a payment card issued by Belbim Elektronik Para ve Ödeme Hizmetleri AŞ [4]. You load Turkish lira onto it and tap it on the reader at the gate, on the bus or at the ferry pier. The card can be anonymous or personalised [4]. An anonymous card carries a risk: if you lose it, the balance is gone and anyone who finds it can use it [4]. Belbim's terms also say the holder should not lend the card or let others use it [4].
 
 The fare tariff applies to İstanbulkart and QR payments alike. It covers İETT buses, rail systems, the Tünel, the nostalgic tram, private public buses (ÖHO) and Ulaşım A.Ş. lines [2]. The İBB tariff says cash fares are not collected by hand on rail, buses and sea transport [2].
 
@@ -75,9 +75,9 @@ These are full-fare (Tam) prices in Turkish lira, from the İBB tariff valid fro
 
 How the rules work, per the tariff [2]:
 
-- **Transfers:** the whole transfer window is 120 minutes. No transfer is given at the same point or location: for example, at Zeytinburnu the metrobüs, tram and metro count as one point [2].
+- **Transfers:** the whole transfer window is 120 minutes. No transfer is given at the same point or location [2].
 - **Metrobüs:** there is no transfer discount when you change onto the metrobüs, but there is one when you change from it to another line [1]. Tap your card again on the refund machine at the station exit to get back the difference [1].
-- **Marmaray and the metrobüs** take the maximum fare when you board and refund the unused distance when you exit [2]. On Marmaray there is no refund if you exit at the station where you entered [2].
+- **Marmaray and the Halkalı–Istanbul Airport–Gayrettepe metro** take the maximum fare when you board and refund the unused distance when you exit [2]. On Marmaray there is no refund if you exit at the station where you entered [2].
 - **Night fares:** rail, bus and sea lines (except the metrobüs) that run between 00:30 and 05:30 charge double the normal fare [2].
 - **Children** aged 7 and over pay a fare [2].
 
@@ -96,9 +96,7 @@ A one-pass ticket costs TRY 65.00, against TRY 46.20 for a first boarding with t
 
 ## Can I pay with a contactless bank card?
 
-The tariff covers it. When an "open-loop" card is used (credit card, debit card or prepaid card), the line's limited-use electronic ticket tariff applies [2]. In practice, a first boarding paid by bank card is charged like a one-pass ticket, TRY 65.00, rather than the İstanbulkart fare of TRY 46.20 (from 20 July 2026) [2].
-
-Which gates, buses and piers accept bank cards, and whether a foreign-issued card works: [VERIFY: Metro Istanbul / İstanbulkart official announcement on open-loop payment].
+The tariff covers it. When an "open-loop" card is used (credit card, debit card or prepaid card), the line's limited-use electronic ticket tariff applies [2]. In practice, a first boarding paid by bank card is charged like a one-pass ticket, TRY 65.00, rather than the İstanbulkart fare of TRY 46.20 (from 20 July 2026) [2]. Each transfer paid by bank card also counts as one limited-use pass, so it costs a full TRY 65.00 too: there is no transfer discount [2].
 
 ## Is there a tourist İstanbulkart?
 
@@ -112,13 +110,9 @@ The İBB tariff lists a "Tourist İstanbulkart" pass (Turistik İstanbulkart abo
 | 7 days | TRY 4,000.00 (from 20 July 2026) [2] | 200 [2] |
 | 15 days | TRY 6,160.00 (from 20 July 2026) [2] | 300 [2] |
 
-Where to buy the tourist pass and which lines it covers: [VERIFY: istanbulkart.istanbul, tourist card page].
-
 ## Where can I buy an İstanbulkart?
 
 Belbim's terms say the card is obtained only through authorised channels: its representatives (Temsilciler), Belbim service points and the İstanbulkart website [4]. Belbim lists its application centres, representatives and member businesses on istanbulkart.istanbul [4].
-
-Ticket machines at stations and the airports, and the price of the card itself: [VERIFY: istanbulkart.istanbul/price-limit and sales points page; Metro Istanbul "Travel cards" page].
 
 ## How do I top up the İstanbulkart?
 
@@ -127,37 +121,33 @@ Belbim's terms describe two ways [4]:
 1. **At a top-up point:** Belbim representatives, Belbim service points and unmanned service points [4]. Belbim asks you to check that the card number on the receipt is yours before you leave the machine [4].
 2. **Online, on the website or the mobile app:** the amount is held as a top-up instruction. To see it on the card balance, you tap the card on an online reader (a bus validator, a Biletmatik machine, a ticket vending machine or a POS at a representative), or on an NFC phone with the Belbim app installed [4].
 
-Which payment methods the machines accept (cash, bank card): [VERIFY: istanbulkart.istanbul, top-up points page].
-
 ## Which app do I need?
 
-The official app is **İstanbulkart - Dijital Hesabım**, published by Belbim [5]. Its App Store listing says it lets you pay for public transport with QR codes, top up your İstanbulkart with Turkish lira, load a pass, set automatic top-ups and transfer money between İstanbulkarts [5]. The listing we opened is on the Turkish App Store, in Turkish and English [5].
-
-Whether the app is available in the UK App Store and Google Play, and whether it accepts a UK phone number and a UK bank card: [VERIFY: app store listings and İstanbulkart FAQ].
+The official app is **İstanbulkart - Dijital Hesabım**, published by Belbim [5]. Its App Store listing says it lets you pay for public transport with QR codes, top up your İstanbulkart with Turkish lira, load a pass, set automatic top-ups and transfer money between İstanbulkarts [5]. The official app is listed on the Turkish App Store, in Turkish and English [5].
 
 ## Can several people share one card?
 
-The tariff sets a 30-minute "repeat" rule: a discounted, pass or free card cannot claim its privilege twice at the same point within 30 minutes. If it is tapped again, a regular paid pass is used if the balance allows [2]. Whether a full-fare İstanbulkart can pay for a companion at the same gate: [VERIFY: İstanbulkart official FAQ].
+The tariff sets a 30-minute "repeat" rule: a discounted, pass or free card cannot claim its privilege twice at the same point within 30 minutes. If it is tapped again, a regular paid pass is used if the balance allows [2]. The tariff's example: at Zeytinburnu, the metrobüs, tram and metro count as one point [2]. Belbim's terms say the holder should not lend the card or let others use it, so plan on one card each [4].
 
 ## How do I get to the airports with the İstanbulkart?
 
-- **Istanbul Airport, İETT buses H-1, H-2, H-3, H-6 and H-8:** TRY 92.40 per journey [3], 2 passes for limited-use tickets [3]. These lines do not take a transfer discount but give one [3].
+- **Istanbul Airport, İETT buses H-1, H-2, H-3, H-6 and H-8:** TRY 92.40 per journey (from 20 July 2026) [2][3], 2 passes for limited-use tickets [2][3]. These lines do not take a transfer discount but give one [3].
 - **Istanbul Airport, HVL airport transit buses:** from TRY 350.00 (HVL-8 to Halkalı) to TRY 530.00 (HVL-10 to Sabiha Gökçen), from 20 July 2026 [2]. Except for online sales, only the İstanbulkart, QR, credit card or debit card are accepted, without transfer, discount or pass cards [2].
 - **Halkalı–Istanbul Airport–Gayrettepe metro line:** TRY 37.40 for 1 to 3 stations and up to TRY 73.19 for 15 to 16 stations, full fare from 20 July 2026 [2].
-- **Sabiha Gökçen Airport:** E10 to Kadıköy costs TRY 92.40, E3 to 4. Levent TRY 138.60, SG-1 to Kadıköy TRY 300.30 and SG-2 to Taksim TRY 485.10 [3].
+- **Sabiha Gökçen Airport:** E10 to Kadıköy costs TRY 92.40, E3 to 4. Levent TRY 138.60, SG-1 to Kadıköy TRY 300.30 and SG-2 to Taksim TRY 485.10 (from 20 July 2026) [2][3].
 
-For the wider picture of getting around the city, see our Istanbul travel guide and the guide to Uber in Istanbul (both coming soon), and the Turkey travel tips guide.
+For the wider picture of getting around the city, see our Istanbul travel guide and the guide to Uber in Istanbul (both coming soon), and our [first-timer tips for Turkey](/travel-guides/turkey/turkey-travel-tips/).
 
 ## Before you land: mobile data for the app and maps
 
 Topping up in the app, checking routes and buying a QR ticket all need mobile data from the moment you arrive. If you plan to rely on the app, set up data before you fly:
 
-- Install a travel eSIM at home, on Wi-Fi, so it is ready when you land.
+- [Install a travel eSIM at home, on Wi-Fi](/travel-guides/esim/how-to-activate-esim/), so it is ready when you land.
 - On arrival, turn data roaming **on for the eSIM line only**, and leave it off on your home SIM if your plan does not include Turkey. Our guide to [what data roaming is](/travel-guides/roaming/what-is-data-roaming/) explains the per-line setting.
 
 The plan shown below covers Turkey; its price comes from our price list.
 
-## Lost card and unused balance
+## What happens to a lost or unused card?
 
 - **Anonymous cards:** Belbim does not blacklist, move or refund the balance of an anonymous İstanbulkart if it is lost or stolen [4]. Keep the balance low if you do not register the card.
-- **Dormant cards:** after 3 years without any transaction (top-up or spending), a fee of TRY 2 a month is charged, without exceeding the card balance [4].
+- **Dormant cards:** after 3 years without any transaction (top-up or spending), the card is closed for use and a fee of TRY 2 a month is charged retroactively for each month, without exceeding the card balance [4]. The balance left can be refunded on request [4].

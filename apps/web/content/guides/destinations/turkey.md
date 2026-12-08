@@ -20,7 +20,7 @@ keyFacts:
   - { label: "Local SIM, Turkcell", value: "Tourist Welcome Pack: 1,800 TL for 28 days, 20 GB and 200 local minutes (offer valid until 31 December 2026)", source: 2 }
   - { label: "Local SIM, Türk Telekom", value: "Welcome 10GB: 320 TL for 7 days; Welcome 25GB: 420 TL for 28 days", source: 4 }
   - { label: "Phone brought from abroad (BTK consumer page)", value: "Usable for 120 days from entry without IMEI registration", source: 5 }
-  - { label: "Phone brought from abroad (BTK's MCKS registration site)", value: "Must be registered within 365 days of entry, or it is cut off; the two BTK pages differ, so longer stays should check MCKS", source: 14 }
+  - { label: "Phone brought from abroad (BTK's MCKS registration site)", value: "Usable for 120 days from entry without registration; an unregistered phone is cut off after 365 days (BTK's consumer page says 120 days)", source: 14 }
   - { label: "O2 Travel Bolt On (Turkey included)", value: "£7 a day, speed limited to 2Mbps", source: 6 }
   - { label: "Three, Go Roam Around the World Extra (Turkey)", value: "£8 a day if you joined or upgraded on or after 18 December 2025; £7 a day if you joined between 1 October 2021 and 17 December 2025", source: 7 }
   - { label: "Vodafone UK", value: "Turkey is one of 84 Global Roam destinations included on Xtra Global Roam plans", source: 8 }
@@ -54,7 +54,7 @@ faq:
   - q: "Can I buy a SIM card at Istanbul Airport?"
     a: "Türk Telekom says its tourist SIM is sold by dealers at the airport and in any Türk Telekom store [4]. Turkcell lets you apply online with a valid passport, then activate an eSIM in the Turkcell app or a physical SIM in a Turkcell store in Türkiye, within 90 days before or after arrival [3]."
   - q: "Do I need to register my phone's IMEI in Turkey?"
-    a: "Not for a short trip. Turkey's regulator BTK says on its consumer page that a phone brought from abroad can be used for 120 days from your date of entry without registration [5]. BTK's device registration site, MCKS, now gives 365 days to register before the phone is cut off [14]. The two pages differ, so if you are staying longer, check MCKS. Registering means paying a fee, 54,258 TL in 2026 [15]."
+    a: "Not for a short trip. BTK's consumer page [5] and its device registration site, MCKS [14], both say a phone brought from abroad can be used for 120 days from entry without registration. They differ on the deadline: BTK says an unregistered phone is cut off after 120 days [5], MCKS after 365 days [14]. If you are staying longer, check MCKS. Registering means paying a fee, 54,258 TL in 2026 [15]."
   - q: "Will my UK phone work in Turkey?"
     a: "Yes, if roaming is on, but Turkey is outside the EU and UK carriers charge for it separately. O2's Travel Bolt On costs £7 a day [6], and Three charges £8 a day to customers who joined or upgraded on or after 18 December 2025 [7]. Vodafone's Xtra Global Roam plans include Turkey [8]."
   - q: "Is there free Wi-Fi at Istanbul Airport?"
@@ -116,7 +116,7 @@ For US visitors: Verizon lists Turkey as a TravelPass country at $12 a day [9], 
 
 ## Do I need to register my phone's IMEI in Turkey?
 
-Not for a normal holiday. BTK, Turkey's telecoms regulator, says on its consumer page that a phone brought from abroad can be used for 120 days from the date of entry without registration [5]. BTK's device registration site, MCKS, gives a different figure: it says a phone brought from abroad must be registered within 365 days of entry, or it is cut off [14]. The two official pages do not agree, so if you are staying for months rather than weeks, check MCKS before you go.
+Not for a normal holiday. BTK, Turkey's telecoms regulator, says on its consumer page [5], and its device registration site MCKS [14] agrees, that a phone brought from abroad can be used for 120 days from the date of entry without registration. The two pages differ on the deadline: BTK says an unregistered phone is cut off after 120 days [5], MCKS after 365 days [14]. If you are staying for months rather than weeks, check MCKS before you go.
 
 Visitors who stay longer register the phone and pay a fee: 54,258 TL in 2026, according to Turkey's Ministry of Trade [15]. The amount is revised each year. Foreign nationals without a Turkish foreigner ID number apply at an operator's subscriber registration centre [5]. BTK's pages do not cover foreign roaming lines [5] [14]. More detail is in [our comparison of eSIM plans for Turkey](/travel-guides/turkey/best-esim-for-turkey/).
 
@@ -139,7 +139,7 @@ There is no single answer; it depends on what your UK plan already includes and 
 
 - [Turkey travel tips for first-timers](/travel-guides/turkey/turkey-travel-tips/)
 - [Best time to visit Turkey](/travel-guides/turkey/best-time-to-visit-turkey/)
-- [Istanbulkart: how to buy, top up and use it](/travel-guides/turkey/istanbulkart/)
+- [Istanbulkart: fares, top-ups and how to use it](/travel-guides/turkey/istanbulkart/)
 - [Best eSIM for Turkey](/travel-guides/turkey/best-esim-for-turkey/)
 
 Prices for roaming and local SIMs change often. Every figure in this guide carries the date it was read and a link to the official page.
