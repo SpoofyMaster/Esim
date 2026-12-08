@@ -80,7 +80,7 @@ Counting note: the last two rows show where the `[VERIFY]` markers are. They are
 
 **Other open items**
 - The `content:check` / `links` / `stale` checks could not be run from this session (`pnpm` is not on the PATH). Run them before the next step.
-- The brief notes that `patris` is not yet confirmed in `content/authors.yaml` and that no published page links to U1. These are not fact-check issues, but they still block publication.
+- The brief notes that `badr` is not yet confirmed in `content/authors.yaml` and that no published page links to U1. These are not fact-check issues, but they still block publication.
 
 ---
 
@@ -124,14 +124,14 @@ Counting note: the last two rows show where the `[VERIFY]` markers are. They are
 
 ## Corrections for the writer (second pass)
 
-1. **❌ Spending limit (keyFacts and EU section).** Remove the "£45 (excluding VAT)" keyFact and the sentence "The UK kept a spending limit after leaving the EU … [14] … [17]". Put it back only once someone has read the Ofcom statement [17] and it states a current default limit, quoting the exact wording and the rule it comes from. PATRIS can open the Ofcom PDF in a normal browser; it is behind a bot check that agents may not pass. A safe replacement, sourced: tell readers to check or set a spend cap with their carrier (e.g. Vodafone's "Spend Manager" and roaming bars on [5]; Three's Spend Cap note on [6]).
+1. **❌ Spending limit (keyFacts and EU section).** Remove the "£45 (excluding VAT)" keyFact and the sentence "The UK kept a spending limit after leaving the EU … [14] … [17]". Put it back only once someone has read the Ofcom statement [17] and it states a current default limit, quoting the exact wording and the rule it comes from. Badr can open the Ofcom PDF in a normal browser; it is behind a bot check that agents may not pass. A safe replacement, sourced: tell readers to check or set a spend cap with their carrier (e.g. Vodafone's "Spend Manager" and roaming bars on [5]; Three's Spend Cap note on [6]).
 2. **⚠️ yaml, Vodafone EU row:** change `sourceUrl` to https://www.vodafone.co.uk/mobile/global-roaming, or add the charge checker as the source of the 11 August 2021 condition.
 3. Once 1 is done, the fact checker sets `status: factcheck` and confirms `factsVerifiedAt`; nothing else blocks the facts.
 
 ## Open items (second pass)
 
 - Ofcom [17] could not be read: it needs a human check (see correction 1).
-- `inbound-links` warning (1 of 3): see the brief's proposal to link U1 from /esim/turkey/, /esim/morocco/, /esim/egypt/. PATRIS decides.
+- `inbound-links` warning (1 of 3): see the brief's proposal to link U1 from /esim/turkey/, /esim/morocco/, /esim/egypt/. Badr decides.
 
 ---
 
@@ -146,4 +146,4 @@ Counting note: the last two rows show where the `[VERIFY]` markers are. They are
   - ✅ Note for later: the page itself dates from 31 December 2020; the `stale` check will flag it in time.
 - **yaml, Vodafone EU row:** `sourceUrl` now points to vodafone.co.uk/mobile/global-roaming. The charge checker there confirms £2.75 a day and the 11 August 2021 condition. "Price from 14 April 2026" appears only in the Charges Guide PDF [4]. ✅ for the figure and condition; a minor ⚠️ remains on that date, which does not block (optional: drop the date or name the PDF in `conditions`).
 - **Final counts (article + yaml): 47 ✅, 0 ❌, 1 ⚠️; no `[VERIFY]`.** The 47 is the second pass's 48 minus the yaml Vodafone EU row, which is now the ⚠️ above. The two ❌ facts were removed from the article rather than fixed, so they no longer count.
-- **Action:** `status: factcheck` set; `factsVerifiedAt: 2026-12-07` confirmed. `published: false` left in the yaml. The open `inbound-links` warning (1 of 3) is for PATRIS.
+- **Action:** `status: factcheck` set; `factsVerifiedAt: 2026-12-07` confirmed. `published: false` left in the yaml. The open `inbound-links` warning (1 of 3) is for Badr.

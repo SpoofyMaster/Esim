@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     return {
       title: "UK mobile roaming costs by country", description: "What EE, O2, Vodafone, Three and Sky charge per day abroad, read from each carrier's own price page and dated.",
       alternates: { canonical: absolute(url) },
-      // Out of the index until PATRIS sets published: true (after the fact check).
+      // Out of the index until Badr sets published: true (after the fact check).
       robots: d.published ? robotsFor("en", url) : { index: false, follow: true },
     };
   }

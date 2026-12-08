@@ -1,5 +1,5 @@
 // IndexNow (SEO mission T18/T19): tells Bing, Yandex, Seznam... that pages changed. NOT run by the build.
-// Only after PATRIS's written go-ahead to open the site. Needs INDEXNOW_KEY (8 to 128 letters, digits or dashes):
+// Only after Badr's written go-ahead to open the site. Needs INDEXNOW_KEY (8 to 128 letters, digits or dashes):
 // build-static.mjs then writes out/<key>.txt, which must be online before this script runs.
 //   INDEXNOW_KEY=... SITE_URL=https://bleusim.com node scripts/indexnow.mjs [url ...]   (no url: every sitemap url)
 import { readFileSync, existsSync } from "node:fs";

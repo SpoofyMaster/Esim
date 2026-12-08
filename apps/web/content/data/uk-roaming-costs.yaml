@@ -1,7 +1,7 @@
 # UK mobile roaming costs by country (SEO mission T16, editorial map R0). Original, dated data: every row comes from
 # the carrier's own price page, with the date it was read. Rows are added by redacteur-roaming and checked by
-# verificateur-faits; the page stays out of the index until PATRIS sets published: true.
-# Set to true by PATRIS only, after the fact check (until then: noindex, not in the sitemap).
+# verificateur-faits; the page stays out of the index until Badr sets published: true.
+# Set to true by Badr only, after the fact check (until then: noindex, not in the sitemap).
 published: false
 updated: 2026-12-07
 rows:

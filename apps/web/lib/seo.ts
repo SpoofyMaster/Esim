@@ -4,7 +4,7 @@
 // - Every page address ends with a slash (/esim/turkey/); the other form redirects (301 on Hostinger).
 // - Which language versions may be indexed is decided by LANGUAGE_INDEX: it drives the robots meta, the sitemaps
 //   and hreflang together, so a noindex page can never be in a sitemap or be an hreflang target.
-// - Nothing is indexable while the lock is closed (SITE_INDEXABLE unset): it opens only on PATRIS's written
+// - Nothing is indexable while the lock is closed (SITE_INDEXABLE unset): it opens only on Badr's written
 //   go-ahead (T18), together with robots.open.txt.
 import { LOCALES, localePath, type Locale } from "./i18n";
 
@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.SITE_URL ?? "https://bleusim.com").replace(
 /** The lock (T18). Closed by default. */
 export const SITE_OPEN = process.env.SITE_INDEXABLE === "true";
 
-/** T4, default recommended by the mission and pending PATRIS's confirmation: English indexable; other languages
+/** T4, default recommended by the mission and pending Badr's confirmation: English indexable; other languages
  * stay online for visitors but are noindex, out of the sitemaps and out of hreflang until a native speaker has
  * reviewed them. */
 export const LANGUAGE_INDEX: Record<Locale, boolean> = { en: true, fr: false, es: false, de: false, ar: false, pt: false, it: false };

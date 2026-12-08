@@ -1,4 +1,4 @@
-// robots.txt. Closed ("Disallow: /") until the site opens on PATRIS's written go-ahead (SEO mission T18):
+// robots.txt. Closed ("Disallow: /") until the site opens on Badr's written go-ahead (SEO mission T18):
 // then SITE_INDEXABLE=true at build time serves deploy/seo/robots.open.txt (T6) instead.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

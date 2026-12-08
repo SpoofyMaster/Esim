@@ -27,8 +27,8 @@ keyFacts:
   - { label: "T-Mobile International Pass", value: "$10 for 1 day (2GB), $50 for 10 days (15GB), $75 for 30 days (30GB)", source: 17 }
 factsVerifiedAt: 2026-12-07
 fieldTest: { done: false }
-author: patris
-reviewedBy: patris
+author: badr
+reviewedBy: badr
 datePublished: 2026-12-07
 dateModified: 2026-12-07
 sources:

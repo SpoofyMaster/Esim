@@ -1,5 +1,5 @@
 # robots.txt for the day the site opens (SEO mission T6). NOT ACTIVE: app/robots.txt serves "Disallow: /" until
-# SITE_INDEXABLE=true is set at build time, on PATRIS's written go-ahead (T18). {{SITE_URL}} is filled in at build.
+# SITE_INDEXABLE=true is set at build time, on Badr's written go-ahead (T18). {{SITE_URL}} is filled in at build.
 User-agent: *
 Allow: /
 Disallow: /account/
@@ -48,8 +48,8 @@ Disallow: /checkout/
 Disallow: /order/
 Disallow: /admin/
 
-# Training robots (GPTBot, ClaudeBot, Google-Extended): PATRIS's decision (T6). The mission recommends allowing
-# them; until he decides they fall under "User-agent: *" above. To block them instead, add for each:
+# Training robots (GPTBot, ClaudeBot, Google-Extended): Badr's decision (T6). The mission recommends allowing
+# them; until Badr decides they fall under "User-agent: *" above. To block them instead, add for each:
 #   User-agent: GPTBot
 #   Disallow: /
 

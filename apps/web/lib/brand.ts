@@ -7,7 +7,7 @@ export const BRAND = "BleuSIM";
 export const BRAND_DESCRIPTION = "BleuSIM is a travel eSIM brand that shows the local carrier and data routing country for every destination.";
 /** The company that operates BleuSIM (mission T12). */
 export const OPERATOR = "Vibe Digital LLC";
-/** Support address: published only once Badr/PATRIS provide it (never invented). */
+/** Support address: published only once Badr provide it (never invented). */
 export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL ?? null;
 /** Official profiles (Organization.sameAs), added as they are created. */
 export const SAME_AS: string[] = [];

@@ -44,7 +44,7 @@ export function assertPublishable() {
 
 export interface RoamingRow { carrier: string; destination: string; dailyCost: string; conditions: string; checkedOn: string; sourceUrl: string }
 export interface FieldTestRow { date: string; place: string; country: string; network: string; downloadMbps: number; uploadMbps?: number; latencyMs?: number; device: string; app: string }
-/** A data file (content/data/<name>.yaml). `published: true` is set by PATRIS only, after the fact check: until
+/** A data file (content/data/<name>.yaml). `published: true` is set by Badr only, after the fact check: until
  * then the page is noindex and out of the sitemap, like a draft article. */
 export function dataFile<T>(name: string): { updated: string | null; rows: T[]; published: boolean } {
   const f = join(CONTENT_DIR, "data", `${name}.yaml`);
