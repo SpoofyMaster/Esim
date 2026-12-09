@@ -121,6 +121,11 @@ class BleuSIM_Fulfilment
     /** Paid in Stripe test mode: marked at checkout on bleusim.com, or the gateway is in test mode for shop orders. */
     public static function is_test_order(WC_Order $order): bool
     {
+        // Temporary switch for an end-to-end check with the real supplier (Stripe test card, real eSIM): set it in
+        // wp-config only for the duration of that check.
+        if (defined('BLEUSIM_TEST_ORDERS_USE_REAL_SUPPLIER') && BLEUSIM_TEST_ORDERS_USE_REAL_SUPPLIER) {
+            return false;
+        }
         if ($order->get_meta('_bleusim_test') !== '') {
             return $order->get_meta('_bleusim_test') === 'yes';
         }
