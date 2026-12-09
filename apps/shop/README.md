@@ -51,3 +51,17 @@ WooCommerce stays the engine: the page calls the plugin's REST API on shop.bleus
 - Refunds: from the WooCommerce order as usual (the transaction id is the Stripe charge).
 - Apple Pay / Google Pay on bleusim.com: `wp bleusim pay-domain bleusim.com` once Stripe is connected.
 - Local tests: `define('BLEUSIM_STRIPE_MOCK', true);` (fake Stripe) with `BLEUSIM_ESA_MOCK`.
+
+## Accounts and BleuSIM credits (plugin 1.2)
+
+- Sign-in: Supabase project "BleuSIM" (`ejgziozseejwfbixlsbi`), Google + Apple + 6-digit email code. wp-config:
+  `BLEUSIM_SUPABASE_URL`, `BLEUSIM_SUPABASE_ANON_KEY` (publishable key). Sign-in is required to pay; to allow guest
+  checkout again, add `define('BLEUSIM_GUEST_CHECKOUT', true);`.
+- Credits: 2% of what was paid, valid 12 months (`BLEUSIM_CASHBACK_PERCENT`, `BLEUSIM_CREDITS_MONTHS`). Table
+  `{prefix}bleusim_credits`; Stripe test-mode orders use a separate `test:` wallet.
+- Apple: Services ID `com.bleusim.web`, key `YL929AHU8Z` (team `CUAG92WZ8A`). The Supabase Apple secret expires every
+  6 months (current one: 7 June 2027): `node apps/shop/scripts/apple-client-secret.mjs <AuthKey_YL929AHU8Z.p8>`, then
+  paste it in Supabase → Authentication → Providers → Apple.
+- Apple private relay: bleusim.com, no-reply@ and contact@ are registered email sources (SPF). Shop emails are sent from
+  no-reply@bleusim.com.
+- Email codes: Supabase custom SMTP = no-reply@bleusim.com on Hostinger (smtp.hostinger.com:465).
