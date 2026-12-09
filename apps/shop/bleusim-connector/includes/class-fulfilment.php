@@ -92,7 +92,15 @@ class BleuSIM_Fulfilment
         $order_id = (int) $order_id;
         $attempt = (int) $attempt;
         $order = wc_get_order($order_id);
-        if (!$order || !$order->is_paid() || $order->get_meta('_bleusim_delivered') === 'yes') {
+        if (!$order || $order->get_meta('_bleusim_delivered') === 'yes') {
+            return;
+        }
+        if (!$order->is_paid()) {
+            // The job can start in the same second as the payment and read the order before its paid status is
+            // visible (object cache, parallel request): look again shortly instead of dropping the delivery.
+            if (in_array($order->get_status(), ['pending', 'on-hold'], true) && $attempt < 6) {
+                as_schedule_single_action(time() + 20, self::HOOK, [$order_id, $attempt + 1], 'bleusim');
+            }
             return;
         }
         $lock = 'bleusim_lock_' . $order_id;
