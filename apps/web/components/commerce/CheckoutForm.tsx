@@ -5,7 +5,8 @@ import { api, API_URL } from "@/lib/api";
 import { formatPrice } from "@/lib/catalog";
 import { SandboxBanner } from "./Shell";
 import { readTouch, track } from "@/lib/attribution";
-import { buyUrl } from "@/lib/shop";
+import { payPath } from "@/lib/shop";
+import { isLocale } from "@/lib/i18n";
 
 /** "How did you hear about us?" (T9). The values match the API's HEARD_FROM list. */
 const HEARD_FROM: [string, string][] = [["search", "Google or another search engine"], ["ai-assistant", "ChatGPT / AI assistant"], ["social", "Social media"], ["friend", "Friend or family"], ["article", "A travel article or blog"], ["other", "Other"]];
@@ -28,9 +29,9 @@ export function CheckoutForm() {
   const idemKey = useMemo(() => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2, 10)), []);
 
   useEffect(() => {
-    // Without the BleuSIM API, payment happens in the WooCommerce shop: forward old /checkout links there.
+    // Without the BleuSIM API, payment happens on the localized /pay/ page: forward old /checkout links there.
     if (!API_URL) {
-      if (/^[a-z0-9-]{3,80}$/i.test(planId)) { window.location.replace(buyUrl(planId, qty, (document.documentElement.lang || "en").slice(0, 2))); return; }
+      if (/^[a-z0-9-]{3,80}$/i.test(planId)) { const l = params.get("lang") ?? ""; window.location.replace(payPath(planId, qty, isLocale(l) ? l : "en")); return; }
       setErr("No plan selected."); return;
     }
     if (!/^[a-z0-9-]{3,80}$/.test(planId)) { setErr("No plan selected."); return; }

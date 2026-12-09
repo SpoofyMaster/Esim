@@ -98,5 +98,17 @@ if (defined('WP_CLI') && WP_CLI) {
         {
             WP_CLI::log(sprintf('$%.2f', BleuSIM_ESA_Client::balanceUsd()));
         }
+
+        /**
+         * Lets Apple Pay / Google Pay show on the bleusim.com payment page: wp bleusim pay-domain bleusim.com
+         *
+         * @subcommand pay-domain
+         */
+        public function pay_domain($args)
+        {
+            $domain = $args[0] ?? 'bleusim.com';
+            $r = BleuSIM_Stripe::register_domain($domain);
+            WP_CLI::success($domain . ': ' . wp_json_encode(['apple_pay' => $r['apple_pay']['status'] ?? null, 'google_pay' => $r['google_pay']['status'] ?? null]));
+        }
     }
 }

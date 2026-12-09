@@ -32,6 +32,11 @@ class BleuSIM_Fulfilment
         // awaiting payment) when an order is held for manual delivery.
         add_filter('woocommerce_email_enabled_customer_completed_order', [self::class, 'not_for_esim_orders'], 10, 2);
         add_filter('woocommerce_email_enabled_customer_on_hold_order', [self::class, 'not_for_esim_orders'], 10, 2);
+        // Orders paid on bleusim.com: the page confirms at once and the eSIM e-mail (in the buyer's language) follows
+        // within a minute, so WooCommerce's English "Processing order" mail is not sent.
+        add_filter('woocommerce_email_enabled_customer_processing_order', static function ($enabled, $order) {
+            return ($order instanceof WC_Order && $order->get_created_via() === 'bleusim-web') ? false : $enabled;
+        }, 10, 2);
     }
 
     public static function not_for_esim_orders($enabled, $order)

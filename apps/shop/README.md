@@ -33,3 +33,21 @@ eSIM Access webhook (optional, speeds up delivery): `https://shop.bleusim.com/wp
 3. Stripe: Badr clicks "Connect with Stripe" on the BleuSIM Stripe account. The module creates its own webhook.
    Run a test purchase and a test refund in test mode before going live.
 4. Import the plans: WooCommerce › BleuSIM › Import.
+
+## Payment on bleusim.com (plugin 1.1)
+
+Customers pay on **bleusim.com/pay/** (7 languages, BleuSIM design) and follow their eSIM on **bleusim.com/my-esim/**.
+WooCommerce stays the engine: the page calls the plugin's REST API on shop.bleusim.com.
+
+| Endpoint (`/wp-json/bleusim/v1/web/…`) | Does |
+|---|---|
+| `GET plan?sku=` | price from WooCommerce + Stripe publishable key |
+| `POST checkout` | creates the order (pending, payment method Stripe) and a Stripe PaymentIntent; rate-limited, idempotent |
+| `POST confirm` | asks Stripe; marks the order paid only if the PaymentIntent succeeded for this order, amount and currency |
+| `GET order?order=&key=` | status + delivered eSIMs (order key required) |
+
+- Stripe keys are read from the official WooCommerce Stripe gateway settings (after "Connect with Stripe"). Its test-mode switch applies.
+- Safety nets if the customer closes the tab after paying: checks at +2, +15, +60 min (Action Scheduler) and the gateway's own webhook.
+- Refunds: from the WooCommerce order as usual (the transaction id is the Stripe charge).
+- Apple Pay / Google Pay on bleusim.com: `wp bleusim pay-domain bleusim.com` once Stripe is connected.
+- Local tests: `define('BLEUSIM_STRIPE_MOCK', true);` (fake Stripe) with `BLEUSIM_ESA_MOCK`.

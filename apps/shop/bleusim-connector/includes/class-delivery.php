@@ -57,7 +57,8 @@ class BleuSIM_Delivery
         foreach ($order->get_items() as $item) {
             foreach ((array) $item->get_meta('_bleusim_esims') as $e) {
                 if (!empty($e['ac']) || !empty($e['iccid'])) {
-                    $out[] = ['name' => $item->get_name(), 'iccid' => (string) $e['iccid'], 'ac' => (string) $e['ac'], 'qr' => (string) ($e['qr'] ?? '')];
+                    $prod = $item->get_product();
+                    $out[] = ['name' => $item->get_name(), 'sku' => $prod ? $prod->get_sku() : '', 'iccid' => (string) $e['iccid'], 'ac' => (string) $e['ac'], 'qr' => (string) ($e['qr'] ?? '')];
                 }
             }
         }
@@ -100,6 +101,9 @@ class BleuSIM_Delivery
         $lang = bleusim_order_lang($order);
         $mailer = WC()->mailer();
         $body = '<p' . ($lang === 'ar' ? ' dir="rtl"' : '') . '>' . esc_html(bleusim_t($lang, 'intro')) . '</p>' . self::html($order, true);
+        if ($order->get_created_via() === 'bleusim-web') {
+            $body .= '<p><a href="' . esc_url(BleuSIM_Web_Checkout::web_order_url($order)) . '">' . esc_html(bleusim_t($lang, 'online')) . '</a></p>';
+        }
         $message = $mailer->wrap_message(bleusim_t($lang, 'heading'), $body);
         $sent = $mailer->send($order->get_billing_email(), bleusim_t($lang, 'subject', ['n' => $order->get_order_number()]), $message);
         if ($sent) {
