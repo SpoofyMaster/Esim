@@ -10,6 +10,7 @@ function detailsHref(s: NonNullable<Selection>) { if (s.kind === "country") { co
 import { planGroups, defaultPlan, usageLabel, type Plan } from "@bleusim/catalog";
 import { catalog, formatPrice } from "@/lib/catalog";
 import { explorer, useExplorer, type Selection } from "@/lib/store";
+import { buyUrl } from "@/lib/shop";
 
 type Load = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; plans: Plan[] };
 
@@ -129,16 +130,9 @@ export function DestinationPanel() {
 
       {plan && (
         <footer className="border-t border-white/10 px-6 py-4">
-          {process.env.NEXT_PUBLIC_API_URL ? (
-            <a href={`/checkout/?plan=${plan.id}`} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
-              {fmt(P.continue, { price: price(plan) })}
-            </a>
-          ) : (
-            <>
-              <button disabled aria-describedby="checkout-note" className="h-12 w-full rounded-xl bg-blue-500 font-medium text-white opacity-70 disabled:cursor-not-allowed">{fmt(P.continue, { price: price(plan) })}</button>
-              <p id="checkout-note" className="mt-2 text-center text-xs text-ice-400">{P.needsApi}</p>
-            </>
-          )}
+          <a href={buyUrl(plan.id, 1, locale)} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
+            {fmt(P.continue, { price: price(plan) })}
+          </a>
         </footer>
       )}
     </aside>

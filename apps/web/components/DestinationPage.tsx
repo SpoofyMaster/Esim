@@ -96,7 +96,7 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
           {image ? (
             <figure className="relative overflow-hidden rounded-3xl bg-[var(--bg-subtle)]">
               {video && <video aria-hidden className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" src={video.src} poster={video.poster} autoPlay muted loop playsInline preload="metadata" />}
-              <img src={src(image)} srcSet={srcSet(image)} sizes="(min-width: 1024px) 560px, 100vw" alt={image.alt} width={1200} height={670} fetchPriority="high" className={`aspect-[16/10] w-full object-cover lg:aspect-[4/5] ${video ? "motion-safe:invisible" : ""}`} />
+              <img src={src(image)} srcSet={srcSet(image)} sizes="(min-width: 1024px) 1250px, 100vw" alt={image.alt} width={1200} height={670} fetchPriority="high" className={`aspect-[16/10] w-full object-cover lg:aspect-[4/5] ${video ? "motion-safe:invisible" : ""}`} />
               <figcaption className="absolute bottom-2 end-3 rounded-full bg-black/50 px-2 py-0.5 text-[11px] text-white/80">{c.illustrative}</figcaption>
             </figure>
           ) : <div aria-hidden className="grid aspect-[16/10] place-items-center rounded-3xl bg-gradient-to-br from-ice-100 to-ice-50 text-7xl lg:aspect-[4/5]">{iso2 ? flagEmoji(iso2) : "◍"}</div>}
