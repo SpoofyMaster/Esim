@@ -1,6 +1,6 @@
 "use client";
 // bleusim.com/account/: sign in, then the customer's eSIM orders and BleuSIM credits (balance and history).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fmt, intlLocale } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { formatPrice } from "@/lib/catalog";
@@ -22,8 +22,11 @@ export function AccountView() {
   const [me, setMe] = useState<Me | null>(null);
   const [err, setErr] = useState(false);
 
+  const lastToken = useRef<string | null | undefined>(undefined);
   const refresh = async () => {
     const w = await currentUser();
+    if ((w?.token ?? null) === lastToken.current) return; // Supabase fires several auth events per sign-in
+    lastToken.current = w?.token ?? null;
     setWho(w);
     setErr(false);
     setMe(w ? await shopApi<Me>("/me", { token: w.token }).catch(() => { setErr(true); return null; }) : null);

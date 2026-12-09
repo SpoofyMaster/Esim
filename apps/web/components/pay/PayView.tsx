@@ -92,8 +92,11 @@ export function PayView() {
 
   // Account (Supabase) and BleuSIM credits.
   const accounts = shop?.accounts;
+  const lastToken = useRef<string | null | undefined>(undefined);
   const refreshWho = async () => {
     const w = await currentUser();
+    if ((w?.token ?? null) === lastToken.current) return; // Supabase fires several auth events per sign-in
+    lastToken.current = w?.token ?? null;
     setWho(w);
     setMe(w ? await shopApi<Me>("/me", { token: w.token }).catch(() => null) : null);
   };
