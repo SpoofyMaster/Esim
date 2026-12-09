@@ -10,8 +10,11 @@ import { formatPrice } from "@/lib/catalog";
 import { fmt, intlLocale, localePath, type Locale } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { readTouch, track } from "@/lib/attribution";
-import { loadStripe, myEsimPath, shopApi, ShopError, type CheckoutResult, type ShopOrder, type ShopPlan } from "@/lib/shop";
+import { loadStripe, myEsimPath, shopApi, ShopError, type CheckoutResult, type Me, type ShopOrder, type ShopPlan } from "@/lib/shop";
+import { currentUser, initAuth, onAuthChange, type Who } from "@/lib/auth";
 import { PAY_STRINGS } from "./strings";
+import { ACCOUNT_STRINGS } from "./account-strings";
+import { AccountBox } from "./AccountBox";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const STRIPE_LOCALES: Record<Locale, string> = { en: "en", fr: "fr", es: "es", de: "de", ar: "ar", pt: "pt", it: "it" };
@@ -50,6 +53,7 @@ const LockIcon = () => (
 export function PayView() {
   const { locale: lang, t: dict } = useI18n();
   const S = PAY_STRINGS[lang];
+  const A = ACCOUNT_STRINGS[lang];
   const il = intlLocale(lang);
   const [planId, setPlanId] = useState("");
   const [qty, setQty] = useState(1);
@@ -60,6 +64,9 @@ export function PayView() {
   const [compat, setCompat] = useState(false);
   const [busy, setBusy] = useState(false);
   const [formReady, setFormReady] = useState(false);
+  const [who, setWho] = useState<Who | null>(null);
+  const [me, setMe] = useState<Me | null>(null);
+  const [useCredits, setUseCredits] = useState(true);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const stripeRef = useRef<any>(null); const elementsRef = useRef<any>(null);
   const mountRef = useRef<HTMLDivElement>(null);
@@ -73,7 +80,7 @@ export function PayView() {
     setQty(Math.min(5, Math.max(1, Number.parseInt(p.get("qty") ?? "1", 10) || 1)));
     if (!/^bls-[a-z0-9-]{3,40}$/.test(id)) { setFatal(S.unknownPlan); return; }
     shopApi<ShopPlan>(`/plan?sku=${encodeURIComponent(id.toUpperCase())}`)
-      .then((sp) => { setShop(sp); if (!sp.stripe.ready) setFatal(S.notOpen); })
+      .then((sp) => { if (sp.accounts?.enabled) initAuth(sp.accounts); setShop(sp); if (!sp.stripe.ready) setFatal(S.notOpen); })
       .catch((e) => setFatal(e instanceof ShopError && e.status === 404 ? S.unknownPlan : S.genericError));
   }, [S]);
 
@@ -82,6 +89,26 @@ export function PayView() {
   const currency = shop?.currency ?? local?.price.currency ?? "USD";
   const total = Math.round(unit * qty * 100) / 100;
   const cents = Math.round(unit * 100) * qty;
+
+  // Account (Supabase) and BleuSIM credits.
+  const accounts = shop?.accounts;
+  const refreshWho = async () => {
+    const w = await currentUser();
+    setWho(w);
+    setMe(w ? await shopApi<Me>("/me", { token: w.token }).catch(() => null) : null);
+  };
+  useEffect(() => {
+    if (!accounts?.enabled) return;
+    refreshWho();
+    return onAuthChange(() => { refreshWho(); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accounts?.enabled]);
+  const balanceCents = Math.round((me?.credits.balance ?? 0) * 100);
+  let creditCents = useCredits ? Math.min(balanceCents, cents) : 0;
+  if (creditCents < cents && cents - creditCents < 50) creditCents = Math.max(0, cents - 50); // Stripe minimum $0.50
+  const payCents = cents - creditCents;
+  const earnCents = accounts?.enabled ? Math.floor((payCents * (accounts.credits.cashbackPercent ?? 0)) / 100) : 0;
+  const needSignIn = !!accounts?.required && !who;
 
   // Stripe Payment Element (deferred intent: the PaymentIntent is created only when the customer pays).
   useEffect(() => {
@@ -103,7 +130,7 @@ export function PayView() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shop]);
-  useEffect(() => { elementsRef.current?.update({ amount: cents }); }, [cents]);
+  useEffect(() => { if (payCents > 0) elementsRef.current?.update({ amount: payCents }); }, [payCents]);
 
   useEffect(() => {
     if (shop && local) track("begin_checkout", { currency, value: total, items: [{ item_id: shop.sku, item_name: shop.name, quantity: qty, price: unit }] });
@@ -120,23 +147,27 @@ export function PayView() {
     e.preventDefault();
     if (!shop || busy) return;
     setErr(null);
-    if (!EMAIL_RE.test(email.trim())) { setErr(S.emailHint); document.getElementById("email")?.focus(); return; }
+    if (needSignIn) { setErr(A.signTitle); document.getElementById("acct-h")?.scrollIntoView({ behavior: "smooth" }); return; }
+    const buyer = who?.email ?? email.trim();
+    if (!EMAIL_RE.test(buyer)) { setErr(S.emailHint); document.getElementById("email")?.focus(); return; }
+    const byCard = payCents > 0;
     setBusy(true);
     try {
       const stripe = stripeRef.current; const elements = elementsRef.current;
-      if (!mockPay) {
+      if (!mockPay && byCard) {
         if (!stripe || !elements) throw new Error(S.stripeLoadFailed);
         const { error: subErr } = await elements.submit();
         if (subErr) { setErr(subErr.message ?? S.genericError); setBusy(false); return; }
       }
-      const o = await shopApi<CheckoutResult>("/checkout", { method: "POST", json: { sku: shop.sku, qty, email: email.trim(), lang, idem, attribution: attribution() } });
+      const o = await shopApi<CheckoutResult>("/checkout", { method: "POST", token: who?.token, json: { sku: shop.sku, qty, email: buyer, lang, idem, useCredits: creditCents > 0, attribution: attribution() } });
+      if (o.paid) return done(o);
       if (mockPay) {
         await shopApi<ShopOrder>("/confirm", { method: "POST", json: { order: o.order, key: o.key, mockPay: true } });
         return done(o);
       }
       const { error } = await stripe.confirmPayment({
         elements, clientSecret: o.clientSecret, redirect: "if_required",
-        confirmParams: { return_url: `${window.location.origin}${myEsimPath(lang, o.order, o.key)}`, payment_method_data: { billing_details: { email: email.trim() } } },
+        confirmParams: { return_url: `${window.location.origin}${myEsimPath(lang, o.order, o.key)}`, payment_method_data: { billing_details: { email: buyer } } },
       });
       if (error) { setErr(error.message ?? S.genericError); setBusy(false); return; }
       await shopApi<ShopOrder>("/confirm", { method: "POST", json: { order: o.order, key: o.key } }).catch(() => null);
@@ -174,13 +205,22 @@ export function PayView() {
           <h1 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{S.payTitle}</h1>
           {shop?.stripe.test && <p role="note" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{S.testBanner}</p>}
 
-          <div className="mt-6">
+          {accounts?.enabled && <div className="mt-6"><AccountBox A={A} who={who} onChange={refreshWho} mock={accounts.mock && !accounts.supabaseUrl} /></div>}
+          {!who && !accounts?.required && <div className="mt-6">
             <label htmlFor="email" className="block text-sm font-medium">{S.email}</label>
             <input id="email" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               className="mt-1.5 h-12 w-full rounded-xl border border-[#DCE3EE] bg-white px-4 text-base outline-none focus:border-[#0047D6] focus:ring-2 focus:ring-[#0047D6]/20" />
             <p className="mt-1.5 text-xs text-[#5B6B86]">{S.emailHint}</p>
-          </div>
+          </div>}
 
+          {who && balanceCents > 0 && (
+            <label className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#BFE6D2] bg-[#EFFAF4] px-4 py-3">
+              <span><span className="block text-sm font-medium">{A.useCredits}</span><span className="text-xs text-[#2A6A4A]">{fmt(A.available, { amount: formatPrice(balanceCents / 100, currency, il) })}{me?.credits.test ? ` · ${A.testCredits}` : ""}</span></span>
+              <input type="checkbox" checked={useCredits} onChange={(e) => setUseCredits(e.target.checked)} className="size-5 accent-[#0E7A4A]" />
+            </label>
+          )}
+
+          <div hidden={payCents === 0 || needSignIn}>
           <h2 className="mt-7 text-sm font-medium">{S.payment}</h2>
           {shop?.stripe.mock ? (
             <p className="mt-2 rounded-xl border border-dashed border-[#DCE3EE] p-4 text-sm text-[#5B6B86]">Stripe (local test double)</p>
@@ -190,6 +230,7 @@ export function PayView() {
               {!formReady && <div aria-busy className="h-[120px] animate-pulse rounded-xl bg-[#F4F7FC]" />}
             </div>
           )}
+          </div>
 
           <label className="mt-6 flex items-start gap-3 text-sm">
             <input type="checkbox" required checked={compat} onChange={(e) => setCompat(e.target.checked)} className="mt-0.5 size-4 accent-[#0047D6]" />
@@ -198,11 +239,11 @@ export function PayView() {
 
           {err && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{err}</p>}
 
-          {shop?.stripe.mock ? (
-            <button type="button" disabled={busy || !compat} onClick={(e) => submit(e as unknown as React.FormEvent, true)} className="mt-6 h-13 w-full rounded-full bg-[#0047D6] py-3.5 font-semibold text-white disabled:opacity-50">{busy ? S.paying : S.mockPay}</button>
+          {shop?.stripe.mock && payCents > 0 ? (
+            <button type="button" disabled={busy || !compat || needSignIn} onClick={(e) => submit(e as unknown as React.FormEvent, true)} className="mt-6 h-13 w-full rounded-full bg-[#0047D6] py-3.5 font-semibold text-white disabled:opacity-50">{busy ? S.paying : S.mockPay}</button>
           ) : (
-            <button disabled={busy || !compat || !shop || !formReady} className="mt-6 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#0047D6] py-3.5 font-semibold text-white transition hover:bg-[#003BB3] disabled:opacity-50">
-              <LockIcon />{busy ? S.paying : fmt(S.pay, { price: formatPrice(total, currency, il) })}
+            <button disabled={busy || !compat || !shop || needSignIn || (payCents > 0 && !formReady)} className="mt-6 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#0047D6] py-3.5 font-semibold text-white transition hover:bg-[#003BB3] disabled:opacity-50">
+              <LockIcon />{busy ? S.paying : payCents === 0 ? A.payCredits : fmt(S.pay, { price: formatPrice(payCents / 100, currency, il) })}
             </button>
           )}
           <p className="mt-3 text-center text-xs text-[#5B6B86]">{legal}</p>
@@ -230,8 +271,18 @@ export function PayView() {
           </div>
           <div className="mt-4 flex items-baseline justify-between">
             <span className="text-sm font-medium">{S.total}</span>
-            <span className="font-display text-2xl font-semibold">{shop ? formatPrice(total, currency, il) : S.loading}</span>
+            <span className={`font-display font-semibold ${creditCents > 0 ? "text-base text-[#5B6B86] line-through" : "text-2xl"}`}>{shop ? formatPrice(total, currency, il) : S.loading}</span>
           </div>
+          {creditCents > 0 && (<>
+            <div className="mt-2 flex items-baseline justify-between text-sm text-[#0E7A4A]"><span>{A.creditsLine}</span><span>−{formatPrice(creditCents / 100, currency, il)}</span></div>
+            <div className="mt-2 flex items-baseline justify-between"><span className="text-sm font-medium">{A.toPay}</span><span className="font-display text-2xl font-semibold">{formatPrice(payCents / 100, currency, il)}</span></div>
+          </>)}
+          {earnCents > 0 && (
+            <div className="mt-4 rounded-xl bg-[#EEF3FF] px-3 py-2.5 text-sm">
+              <div className="flex justify-between font-medium text-[#0047D6]"><span>{A.earn}</span><span>+{formatPrice(earnCents / 100, currency, il)}</span></div>
+              <p className="mt-0.5 text-xs text-[#5B6B86]">{fmt(A.earnHint, { pct: accounts!.credits.cashbackPercent })}</p>
+            </div>
+          )}
         </aside>
       </div>
     </PayShell>

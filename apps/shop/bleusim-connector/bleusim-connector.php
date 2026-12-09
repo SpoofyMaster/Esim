@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BleuSIM Connector
  * Description: Delivers BleuSIM eSIMs for paid WooCommerce orders: reads each product's hidden supplier code, orders the eSIM from eSIM Access (MicroEsim as backup), keeps the ICCID in the order and sends the QR code under the BleuSIM brand. Also imports the price list and handles "Buy" links from bleusim.com and the app.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires Plugins: woocommerce
  * Author: BleuSIM
  * License: Proprietary
@@ -32,6 +32,7 @@ require_once __DIR__ . '/includes/class-importer.php';
 require_once __DIR__ . '/includes/class-admin.php';
 require_once __DIR__ . '/includes/class-stripe-client.php';
 require_once __DIR__ . '/includes/class-web-checkout.php';
+require_once __DIR__ . '/includes/class-accounts.php';
 
 add_action('plugins_loaded', static function () {
     if (!class_exists('WooCommerce')) {
@@ -42,6 +43,7 @@ add_action('plugins_loaded', static function () {
     BleuSIM_Buy_Link::init();
     BleuSIM_Admin::init();
     BleuSIM_Web_Checkout::init();
+    BleuSIM_Accounts::init();
     if (defined('WP_CLI') && WP_CLI) {
         WP_CLI::add_command('bleusim', 'BleuSIM_Importer_CLI');
     }

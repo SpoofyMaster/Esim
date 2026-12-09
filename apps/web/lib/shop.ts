@@ -19,10 +19,13 @@ export class ShopError extends Error {
   constructor(public code: string, message: string, public status: number) { super(message); }
 }
 
-export async function shopApi<T>(path: string, init?: { method?: "GET" | "POST"; json?: unknown }): Promise<T> {
+export async function shopApi<T>(path: string, init?: { method?: "GET" | "POST"; json?: unknown; token?: string }): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (init?.json) headers["Content-Type"] = "application/json";
+  if (init?.token) headers.Authorization = `Bearer ${init.token}`;
   const res = await fetch(`${API}${path}`, {
     method: init?.method ?? "GET",
-    headers: init?.json ? { "Content-Type": "application/json" } : undefined,
+    headers,
     body: init?.json ? JSON.stringify(init.json) : undefined,
     cache: "no-store",
   });
@@ -31,12 +34,23 @@ export async function shopApi<T>(path: string, init?: { method?: "GET" | "POST";
   return data as T;
 }
 
-export interface ShopPlan { sku: string; name: string; price: number; currency: string; stripe: { ready: boolean; publishableKey: string; test: boolean; mock: boolean } }
-export interface CheckoutResult { order: number; key: string; clientSecret: string; total: number }
+export interface AccountsInfo {
+  enabled: boolean; required: boolean; supabaseUrl: string; supabaseAnonKey: string; mock: boolean;
+  credits: { cashbackPercent: number; validityMonths: number; currency: string };
+}
+export interface ShopPlan { sku: string; name: string; price: number; currency: string; stripe: { ready: boolean; publishableKey: string; test: boolean; mock: boolean }; accounts?: AccountsInfo }
+export interface CheckoutResult { order: number; key: string; clientSecret: string; total: number; paid?: boolean }
+export interface CreditEntry { kind: string; amount: number; remaining: number; order: number | null; note: string | null; expiresAt: string | null; createdAt: string }
+export interface Me {
+  user: { email: string };
+  credits: { balance: number; currency: string; test: boolean; rules: AccountsInfo["credits"] };
+  history: CreditEntry[];
+  orders: (ShopOrder & { key: string; date: string | null })[];
+}
 export interface ShopEsim { name: string; sku?: string; iccid: string; activationCode: string; qr: string; iphone: string; android: string }
 export interface ShopOrder {
   order: number; number: string; state: "unpaid" | "preparing" | "ready" | "delayed" | "refunded" | "cancelled";
-  email: string; total: number; currency: string; lang: string; items: { name: string; sku?: string; qty: number }[]; esims: ShopEsim[];
+  email: string; total: number; currency: string; lang: string; creditsUsed?: number; creditsEarned?: number; items: { name: string; sku?: string; qty: number }[]; esims: ShopEsim[];
   payment?: "paid" | "processing" | "unpaid";
 }
 
