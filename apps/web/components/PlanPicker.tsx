@@ -2,6 +2,7 @@
 // The plan picker on every sales page: plan cards with a radio choice (the recommended plan first), one unlimited
 // card with a day stepper, the usage rule, quantity, the total and "Go to checkout". The same layout as the app's
 // plans screen. Every plan is in the server-rendered HTML; only the selection is client state.
+import { buyUrl } from "@/lib/shop";
 import { useMemo, useRef, useState } from "react";
 import { planGroups, defaultPlan, bundleName, usageLabel, dataExitLabel, type Plan, type PlanGroup } from "@bleusim/catalog";
 import type { Dict } from "@/lib/i18n/dict/en";
@@ -142,7 +143,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
         <span className="text-sm text-ice-600">{t.totalLabel}</span>
         <span className="font-display text-2xl font-semibold">{money(plan.price.amount * qty)}</span>
       </div>
-      <a href={`/checkout/?plan=${encodeURIComponent(plan.id)}&qty=${qty}`}
+      <a href={buyUrl(plan.id, qty, intl.slice(0, 2))}
         className="mt-3 flex h-12 w-full items-center justify-center rounded-full bg-blue-500 text-base font-semibold text-white transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
         {t.checkout}
       </a>
