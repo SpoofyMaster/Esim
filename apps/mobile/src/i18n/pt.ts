@@ -126,6 +126,12 @@ const pt: Dict = {
     "seeGlobal": "Ver planos globais"
   },
   "esims": {
+    "orderNo": "Encomenda {n}",
+    "stPreparing": "Em preparação",
+    "stReady": "Pronta a instalar",
+    "stDelayed": "Atrasada, estamos a tratar",
+    "stRefunded": "Reembolsada",
+    "preparingBody": "O seu eSIM aparece aqui dentro de um minuto. Puxe para baixo para atualizar.",
     "title": "Os meus eSIM",
     "signedOutTitle": "Inicie sessão para ver os seus eSIM",
     "signedOutBody": "Aqui ficam os seus planos, dados restantes, validade e instalação.",
@@ -188,6 +194,15 @@ const pt: Dict = {
     "deleteFailed": "Não foi possível eliminar a sua conta. Verifique a ligação e tente novamente."
   },
   "auth": {
+    "codeIntro": "Enviamos-lhe um código de 6 dígitos por e-mail. Sem palavra-passe.",
+    "sendCode": "Enviar-me um código",
+    "codeSent": "Enviámos um código de 6 dígitos para {email}. Veja também o spam.",
+    "code": "Código de 6 dígitos",
+    "verify": "Iniciar sessão",
+    "otherEmail": "Usar outro e-mail",
+    "badCode": "Este código está errado ou expirou.",
+    "noConnection": "Não foi possível ligar ao BleuSIM. Verifique a sua ligação.",
+    "tryAgain": "Não foi possível iniciar sessão. Tente novamente.",
     "title": "Continuar com e-mail",
     "email": "E-mail",
     "password": "Palavra-passe",
@@ -245,6 +260,11 @@ const pt: Dict = {
     "networkBody": "Ative o roaming de dados só para a linha BleuSIM e escolha-a para dados móveis durante a viagem. O APN é configurado automaticamente na maioria dos telemóveis."
   },
   "credits": {
+    "cashbackSignIn": "Inicie sessão para receber {percent}% em créditos em cada plano.",
+    "noCredits": "Ainda sem créditos. Compre um plano para começar a ganhar.",
+    "testWallet": "Créditos de teste (pagamentos de teste, não é dinheiro real)",
+    "useAtCheckout": "No pagamento, ative «Usar os meus créditos BleuSIM». Se cobrirem o preço todo, não paga nada.",
+    "returned": "Devolvido",
     "title": "Créditos",
     "balance": "Os seus créditos BleuSIM",
     "whatAre": "O que são os créditos?",

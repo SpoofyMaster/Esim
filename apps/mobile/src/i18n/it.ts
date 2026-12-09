@@ -126,6 +126,12 @@ const it: Dict = {
     "seeGlobal": "Vedi i piani globali"
   },
   "esims": {
+    "orderNo": "Ordine {n}",
+    "stPreparing": "In preparazione",
+    "stReady": "Pronta da installare",
+    "stDelayed": "In ritardo, ce ne occupiamo",
+    "stRefunded": "Rimborsata",
+    "preparingBody": "La tua eSIM apparirà qui tra un minuto. Trascina in basso per aggiornare.",
     "title": "Le mie eSIM",
     "signedOutTitle": "Accedi per vedere le tue eSIM",
     "signedOutBody": "Qui trovi piani, dati rimanenti, validità e installazione.",
@@ -188,6 +194,15 @@ const it: Dict = {
     "deleteFailed": "Non è stato possibile eliminare l’account. Controlla la connessione e riprova."
   },
   "auth": {
+    "codeIntro": "Ti invieremo un codice di 6 cifre via e-mail. Nessuna password.",
+    "sendCode": "Inviami un codice",
+    "codeSent": "Abbiamo inviato un codice di 6 cifre a {email}. Controlla anche lo spam.",
+    "code": "Codice di 6 cifre",
+    "verify": "Accedi",
+    "otherEmail": "Usa un’altra e-mail",
+    "badCode": "Questo codice è errato o scaduto.",
+    "noConnection": "Impossibile raggiungere BleuSIM. Controlla la connessione.",
+    "tryAgain": "Accesso non riuscito. Riprova.",
     "title": "Continua con email",
     "email": "Email",
     "password": "Password",
@@ -245,6 +260,11 @@ const it: Dict = {
     "networkBody": "Attiva il roaming dati solo per la linea BleuSIM e sceglila per i dati cellulari in viaggio. L’APN viene impostato automaticamente sulla maggior parte dei telefoni."
   },
   "credits": {
+    "cashbackSignIn": "Accedi per ricevere il {percent}% in crediti su ogni piano.",
+    "noCredits": "Nessun credito. Acquista un piano per iniziare a guadagnarne.",
+    "testWallet": "Crediti di prova (pagamenti di prova, non denaro reale)",
+    "useAtCheckout": "Al pagamento, attiva «Usa i miei crediti BleuSIM». Se coprono tutto il prezzo, non paghi nulla.",
+    "returned": "Restituito",
     "title": "Crediti",
     "balance": "I tuoi crediti BleuSIM",
     "whatAre": "Cosa sono i crediti?",

@@ -126,6 +126,12 @@ const de: Dict = {
     "seeGlobal": "Weltweite Tarife ansehen"
   },
   "esims": {
+    "orderNo": "Bestellung {n}",
+    "stPreparing": "Wird vorbereitet",
+    "stReady": "Bereit zur Installation",
+    "stDelayed": "Verzögert, wir kümmern uns",
+    "stRefunded": "Erstattet",
+    "preparingBody": "Deine eSIM erscheint hier in einer Minute. Zum Aktualisieren nach unten ziehen.",
     "title": "Meine eSIMs",
     "signedOutTitle": "Melde dich an, um deine eSIMs zu sehen",
     "signedOutBody": "Hier findest du Tarife, Restdaten, Gültigkeit und Installationsdetails.",
@@ -188,6 +194,15 @@ const de: Dict = {
     "deleteFailed": "Dein Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuch es erneut."
   },
   "auth": {
+    "codeIntro": "Wir senden dir einen 6-stelligen Code per E-Mail. Kein Passwort nötig.",
+    "sendCode": "Code senden",
+    "codeSent": "Wir haben einen 6-stelligen Code an {email} gesendet. Sieh auch im Spam-Ordner nach.",
+    "code": "6-stelliger Code",
+    "verify": "Anmelden",
+    "otherEmail": "Andere E-Mail verwenden",
+    "badCode": "Dieser Code ist falsch oder abgelaufen.",
+    "noConnection": "BleuSIM ist nicht erreichbar. Prüfe deine Internetverbindung.",
+    "tryAgain": "Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
     "title": "Mit E-Mail fortfahren",
     "email": "E-Mail",
     "password": "Passwort",
@@ -245,6 +260,11 @@ const de: Dict = {
     "networkBody": "Schalte Datenroaming nur für die BleuSIM-Leitung ein und wähle sie auf Reisen für mobile Daten. Der APN wird auf den meisten Handys automatisch eingestellt."
   },
   "credits": {
+    "cashbackSignIn": "Melde dich an und erhalte {percent} % jedes Tarifs als Guthaben zurück.",
+    "noCredits": "Noch kein Guthaben. Kaufe einen Tarif, um Guthaben zu sammeln.",
+    "testWallet": "Testguthaben (aus Testzahlungen, kein echtes Geld)",
+    "useAtCheckout": "Aktiviere an der Kasse „Mein BleuSIM-Guthaben nutzen“. Deckt es den ganzen Preis, zahlst du nichts.",
+    "returned": "Zurückerstattet",
     "title": "Guthaben",
     "balance": "Dein BleuSIM-Guthaben",
     "whatAre": "Was ist Guthaben?",

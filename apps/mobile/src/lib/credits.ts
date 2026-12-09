@@ -1,26 +1,27 @@
-// Credits wallet (referral, cashback, vouchers) from the BleuSIM API.
+// The signed-in person's account from the shop: BleuSIM credits (cashback), their history and eSIM orders.
 import { formatPrice } from "./catalog";
-import { api } from "./session";
+import { shop } from "./session";
 import type { Locale } from "@/i18n";
 
-export interface CreditRules { referralMinor: number; cashbackPercent: number; validityMonths: number; currency: string }
-export type CreditKind = "REFERRAL_REWARD" | "REFERRAL_WELCOME" | "CASHBACK" | "VOUCHER" | "SPEND" | "REFUND" | "ADJUSTMENT";
-export interface CreditEntry { id: string; kind: CreditKind; amount: { minor: number; currency: string }; createdAt: string; expiresAt: string | null; expired: boolean; orderNumber: string | null; code: string | null }
-export interface Credits {
-  balance: { minor: number; currency: string };
-  referralCode: string;
-  rules: CreditRules;
-  friendsInvited: number;
-  canAddReferral: boolean;
-  hasReferrer: boolean;
+export interface CreditRules { cashbackPercent: number; validityMonths: number }
+export type CreditKind = "CASHBACK" | "SPEND" | "SPEND_RETURNED" | "ADJUSTMENT";
+export interface CreditEntry { kind: CreditKind; amount: number; remaining: number; order: number | null; note: string | null; expiresAt: string | null; createdAt: string }
+export interface ShopEsim { name: string; sku?: string; iccid: string; activationCode: string; qr: string; iphone: string; android: string }
+export interface ShopOrder {
+  order: number; number: string; key: string; date: string | null;
+  state: "unpaid" | "preparing" | "ready" | "delayed" | "refunded" | "cancelled";
+  total: number; currency: string; items: { name: string; sku?: string; qty: number }[]; esims: ShopEsim[];
+}
+export interface Me {
+  user: { email: string };
+  credits: { balance: number; currency: string; test: boolean; rules: CreditRules };
   history: CreditEntry[];
+  orders: ShopOrder[];
 }
 
-/** Shown before the API answers or when it can't be reached (Badr's rules, 2026-11-29). */
-export const DEFAULT_RULES: CreditRules = { referralMinor: 300, cashbackPercent: 2, validityMonths: 12, currency: "USD" };
+/** Shown before the shop answers (Badr's rules, 2026-11-29). */
+export const DEFAULT_RULES: CreditRules = { cashbackPercent: 2, validityMonths: 12 };
 
-export const money = (minor: number, currency: string, l: Locale) => formatPrice(minor / 100, currency, l);
-export const getCredits = () => api<Credits>("/me/credits");
-export const getRules = () => api<{ rules: CreditRules }>("/credits/rules").then((d) => d.rules);
-export const redeemVoucher = (code: string) => api<{ added: { minor: number; currency: string } }>("/me/credits/redeem", { method: "POST", json: { code } });
-export const addFriendCode = (code: string) => api<{ ok: true }>("/me/referral", { method: "POST", json: { code } });
+/** Amounts from the shop are in currency units (e.g. 1.25 USD). */
+export const money = (amount: number, currency: string, l: Locale) => formatPrice(amount, currency, l);
+export const getMe = () => shop<Me>("/web/me");

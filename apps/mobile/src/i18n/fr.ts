@@ -126,6 +126,12 @@ const fr: Dict = {
     "seeGlobal": "Voir les forfaits mondiaux"
   },
   "esims": {
+    "orderNo": "Commande {n}",
+    "stPreparing": "En préparation",
+    "stReady": "Prête à installer",
+    "stDelayed": "En retard, on s’en occupe",
+    "stRefunded": "Remboursée",
+    "preparingBody": "Votre eSIM apparaîtra ici dans une minute. Tirez vers le bas pour actualiser.",
     "title": "Mes eSIM",
     "signedOutTitle": "Connectez-vous pour voir vos eSIM",
     "signedOutBody": "Vos forfaits, données restantes, validité et détails d’installation sont ici.",
@@ -188,6 +194,15 @@ const fr: Dict = {
     "deleteFailed": "Impossible de supprimer votre compte. Vérifiez votre connexion et réessayez."
   },
   "auth": {
+    "codeIntro": "Nous vous envoyons un code à 6 chiffres par e-mail. Pas de mot de passe.",
+    "sendCode": "Recevoir un code",
+    "codeSent": "Nous avons envoyé un code à 6 chiffres à {email}. Pensez à regarder vos spams.",
+    "code": "Code à 6 chiffres",
+    "verify": "Se connecter",
+    "otherEmail": "Utiliser une autre adresse",
+    "badCode": "Ce code est incorrect ou a expiré.",
+    "noConnection": "Impossible de joindre BleuSIM. Vérifiez votre connexion internet.",
+    "tryAgain": "La connexion n’a pas abouti. Réessayez.",
     "title": "Continuer avec un e-mail",
     "email": "E-mail",
     "password": "Mot de passe",
@@ -245,6 +260,11 @@ const fr: Dict = {
     "networkBody": "Activez l’itinérance des données pour la seule ligne BleuSIM et choisissez-la pour les données cellulaires pendant le voyage. L’APN est réglé automatiquement sur la plupart des téléphones."
   },
   "credits": {
+    "cashbackSignIn": "Connectez-vous pour récupérer {percent} % en crédits sur chaque forfait acheté.",
+    "noCredits": "Pas encore de crédits. Achetez un forfait pour commencer à en gagner.",
+    "testWallet": "Crédits de test (paiements de test, pas de vrai argent)",
+    "useAtCheckout": "Au paiement, activez « Utiliser mes crédits BleuSIM ». S’ils couvrent tout le prix, il n’y a rien à payer.",
+    "returned": "Recrédité",
     "title": "Crédits",
     "balance": "Vos crédits BleuSIM",
     "whatAre": "À quoi servent les crédits ?",

@@ -17,6 +17,7 @@ import { C, F, R, shadow } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
 import * as WebBrowser from "expo-web-browser";
 import { buyUrl } from "@/lib/config";
+import { supabase } from "@/lib/session";
 
 const MAX_QTY = 5;
 
@@ -196,7 +197,7 @@ export default function Plans() {
             <Txt v="small">{k.totalLabel}{qty > 1 ? ` · ${qty} eSIMs` : ""}</Txt>
             <Txt v="h2" style={{ fontSize: 22 }}>{price(plan.price.amount * qty, plan.price.currency)}</Txt>
           </View>
-          <Button title={k.checkout} onPress={() => WebBrowser.openBrowserAsync(buyUrl(plan.id, qty, locale))} />
+          <Button title={k.checkout} onPress={async () => { const { data } = await supabase.auth.getSession(); await WebBrowser.openBrowserAsync(buyUrl(plan.id, qty, locale, data.session?.access_token)); }} />
           <View style={{ flexDirection: "row", justifyContent: "center", gap: 14, marginTop: 8 }}>
             {[k.trustPay, k.trustDelivery].map((x) => <View key={x} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><Icon name="check" size={13} color={C.blue} /><Txt v="caption">{x}</Txt></View>)}
           </View>

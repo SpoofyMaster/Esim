@@ -248,6 +248,7 @@ class BleuSIM_Accounts
     public static function routes(): void
     {
         register_rest_route('bleusim/v1', '/web/me', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => [self::class, 'me']]);
+        register_rest_route('bleusim/v1', '/web/me', ['methods' => 'DELETE', 'permission_callback' => '__return_true', 'callback' => [self::class, 'forget']]);
     }
 
     /** The account page / app tabs: credits, their history and the customer's eSIM orders. */
@@ -277,6 +278,27 @@ class BleuSIM_Accounts
         ]);
         $res->header('Cache-Control', 'no-store');
         return $res;
+    }
+
+    /**
+     * Account deletion (from the app's Profile): the person's credits are deleted and their orders unlinked from the
+     * account. The orders themselves stay, as accounting requires; the app then deletes the Supabase sign-in.
+     */
+    public static function forget(WP_REST_Request $r)
+    {
+        $u = self::user($r);
+        if (!$u) {
+            return new WP_Error('signed_out', 'Please sign in again.', ['status' => 401]);
+        }
+        global $wpdb;
+        $t = self::table();
+        $wpdb->query($wpdb->prepare("DELETE FROM $t WHERE account IN (%s, %s)", $u['id'], 'test:' . $u['id']));
+        foreach (wc_get_orders(['limit' => -1, 'meta_key' => '_bleusim_user', 'meta_value' => $u['id']]) as $o) {
+            $o->delete_meta_data('_bleusim_user');
+            $o->add_order_note('BleuSIM account deleted by the customer: order unlinked from the account.');
+            $o->save();
+        }
+        return rest_ensure_response(['deleted' => true]);
     }
 
     /** Orders linked to the account, plus earlier guest orders with the same (verified) e-mail. @return WC_Order[] */

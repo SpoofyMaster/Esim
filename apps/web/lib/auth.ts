@@ -11,8 +11,32 @@ let client: SupabaseClient | null = null;
 let mockMode = false;
 let settings: { url: string; key: string } | null = null;
 const MOCK_KEY = "bleusim_mock_auth";
+const APP_KEY = "bleusim_app_token";
+
+/** The iPhone app opens the payment page with its access token in the #fragment (never sent to a server), so the
+ *  person arrives signed in. It is kept for this tab only and dropped when it expires; the shop verifies it with Supabase. */
+function adoptAppToken() {
+  if (typeof window === "undefined") return;
+  const m = window.location.hash.match(/app_token=([^&]+)/);
+  if (!m?.[1]) return;
+  sessionStorage.setItem(APP_KEY, decodeURIComponent(m[1]));
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+function appUser(): Who | null {
+  if (typeof window === "undefined") return null;
+  const token = sessionStorage.getItem(APP_KEY);
+  if (!token) return null;
+  try {
+    const part = token.split(".")[1] ?? "";
+    const p = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/"))) as { email?: string; exp?: number };
+    if (p.email && p.exp && p.exp * 1000 > Date.now() + 60_000) return { email: p.email, token };
+  } catch { /* not a token */ }
+  sessionStorage.removeItem(APP_KEY);
+  return null;
+}
 
 export function initAuth(a: AccountsInfo) {
+  adoptAppToken();
   mockMode = a.mock && !a.supabaseUrl;
   if (a.supabaseUrl && a.supabaseAnonKey) settings = { url: a.supabaseUrl, key: a.supabaseAnonKey };
   if (!client && a.supabaseUrl && a.supabaseAnonKey) {
@@ -35,10 +59,10 @@ export async function currentUser(): Promise<Who | null> {
     const email = localStorage.getItem(MOCK_KEY);
     return email ? { email, token: `mock:${email.replace(/[^a-z0-9]/gi, "").slice(0, 30) || "user"}:${email}` } : null;
   }
-  if (!client) return null;
+  if (!client) return appUser();
   const { data } = await client.auth.getSession();
   const s = data.session;
-  return s?.user?.email ? { email: s.user.email, token: s.access_token } : null;
+  return s?.user?.email ? { email: s.user.email, token: s.access_token } : appUser();
 }
 
 export function onAuthChange(cb: () => void): () => void {
@@ -69,6 +93,7 @@ export async function verifyCode(email: string, code: string) {
 }
 
 export async function signOut() {
+  if (typeof window !== "undefined") sessionStorage.removeItem(APP_KEY);
   if (mockMode) { localStorage.removeItem(MOCK_KEY); return; }
   await client?.auth.signOut();
 }

@@ -1,45 +1,118 @@
+// BleuSIM account in the app: the same Supabase sign-in as bleusim.com (Apple, Google or a 6-digit e-mail code).
+// The session lives in AsyncStorage and refreshes itself while the app is open. The shop (WooCommerce) checks the
+// access token with Supabase on every call, so the app's "My eSIMs" and credits come from the same account as the website.
+import "react-native-url-polyfill/auto";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { API_URL } from "./config";
+import { AppState } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as WebBrowser from "expo-web-browser";
+import * as AppleAuthentication from "expo-apple-authentication";
+import { createClient, type Session as SbSession } from "@supabase/supabase-js";
+import { SHOP_API, SUPABASE_KEY, SUPABASE_URL } from "./config";
 
-// Email sign-in against the BleuSIM API (cookie session, kept by the native HTTP stack).
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { storage: AsyncStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" },
+});
+AppState.addEventListener("change", (s) => { if (s === "active") supabase.auth.startAutoRefresh(); else supabase.auth.stopAutoRefresh(); });
+
 export interface User { id: string; email: string }
 export class OfflineError extends Error {}
+export class SignedOutError extends Error {}
 
-async function call<T>(path: string, init?: { method?: string; json?: unknown }): Promise<T> {
+const REDIRECT = "bleusim://auth-callback";
+
+/** Calls the shop's customer API with the signed-in person's token. */
+export async function shop<T>(path: string, init?: { method?: string }): Promise<T> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new SignedOutError("signed out");
   let r: Response;
   try {
-    r = await fetch(`${API_URL}/v1${path}`, {
-      method: init?.method ?? "GET",
-      credentials: "include",
-      headers: { accept: "application/json", ...(init?.json !== undefined ? { "content-type": "application/json" } : {}) },
-      body: init?.json !== undefined ? JSON.stringify(init.json) : undefined,
-    });
+    r = await fetch(`${SHOP_API}${path}`, { method: init?.method ?? "GET", headers: { accept: "application/json", authorization: `Bearer ${token}` } });
   } catch { throw new OfflineError("offline"); }
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error((data as { message?: string }).message ?? `HTTP ${r.status}`), { status: r.status });
-  return data as T;
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error((body as { message?: string }).message ?? `HTTP ${r.status}`), { status: r.status });
+  return body as T;
 }
 
-interface Ctx { user: User | null; ready: boolean; signIn: (email: string, password: string, register?: boolean, referralCode?: string) => Promise<void>; signOut: () => Promise<void>; deleteAccount: () => Promise<void>; signInSocial: (provider: "apple" | "google", idToken: string, name?: string) => Promise<void> }
-const Session = createContext<Ctx>({ user: null, ready: false, signIn: async () => {}, signOut: async () => {}, deleteAccount: async () => {}, signInSocial: async () => {} });
+interface Ctx {
+  user: User | null;
+  ready: boolean;
+  /** Access token for handing the session to the bleusim.com payment page (valid about an hour). */
+  token: string | null;
+  signInApple: () => Promise<boolean>;
+  signInGoogle: () => Promise<boolean>;
+  sendCode: (email: string) => Promise<void>;
+  verifyCode: (email: string, code: string) => Promise<void>;
+  signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
+}
+const noop = async () => {};
+const Session = createContext<Ctx>({ user: null, ready: false, token: null, signInApple: async () => false, signInGoogle: async () => false, sendCode: noop, verifyCode: noop, signOut: noop, deleteAccount: noop });
+
+const toUser = (s: SbSession | null): User | null => (s?.user ? { id: s.user.id, email: s.user.email ?? "" } : null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<SbSession | null>(null);
   const [ready, setReady] = useState(false);
-  useEffect(() => { call<{ user: User }>("/me").then((d) => setUser(d.user)).catch(() => {}).finally(() => setReady(true)); }, []);
-  const signIn = useCallback(async (email: string, password: string, register = false, referralCode?: string) => {
-    const d = await call<{ user: User }>(register ? "/auth/register" : "/auth/login", { method: "POST", json: { email, password, ...(register && referralCode ? { referralCode } : {}) } });
-    setUser(d.user);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSession(data.session)).finally(() => setReady(true));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
   }, []);
-  const signOut = useCallback(async () => { await call("/auth/logout", { method: "POST" }).catch(() => {}); setUser(null); }, []);
-  /** Permanently deletes the account on the server (throws if it can't), then forgets the session here. */
-  const deleteAccount = useCallback(async () => { await call("/me", { method: "DELETE", json: { confirm: true } }); setUser(null); }, []);
-  /** Apple / Google: the provider's ID token is verified by the API, which signs the person in (or creates the account). */
-  const signInSocial = useCallback(async (provider: "apple" | "google", idToken: string, name?: string) => {
-    const d = await call<{ user: User }>(`/auth/${provider}`, { method: "POST", json: { idToken, ...(name ? { name } : {}) } });
-    setUser(d.user);
+
+  /** Native "Sign in with Apple": Apple's identity token is exchanged for a BleuSIM session. False if cancelled. */
+  const signInApple = useCallback(async () => {
+    try {
+      const c = await AppleAuthentication.signInAsync({ requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL] });
+      if (!c.identityToken) throw new Error("no token");
+      const { error } = await supabase.auth.signInWithIdToken({ provider: "apple", token: c.identityToken });
+      if (error) throw error;
+      const name = [c.fullName?.givenName, c.fullName?.familyName].filter(Boolean).join(" ");
+      if (name) await supabase.auth.updateUser({ data: { full_name: name } }).catch(() => {});
+      return true;
+    } catch (e) {
+      if ((e as { code?: string }).code === "ERR_REQUEST_CANCELED") return false;
+      throw e;
+    }
   }, []);
-  return <Session.Provider value={{ user, ready, signIn, signOut, deleteAccount, signInSocial }}>{children}</Session.Provider>;
+
+  /** Google: Google's page opens in a secure browser sheet and comes back to the app. False if closed. */
+  const signInGoogle = useCallback(async () => {
+    const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: REDIRECT, skipBrowserRedirect: true, queryParams: { prompt: "select_account" } } });
+    if (error || !data.url) throw error ?? new Error("no url");
+    const res = await WebBrowser.openAuthSessionAsync(data.url, REDIRECT);
+    if (res.type !== "success") return false;
+    const u = new URL(res.url);
+    const code = u.searchParams.get("code");
+    if (!code) throw new Error(u.searchParams.get("error_description") ?? "no code");
+    const x = await supabase.auth.exchangeCodeForSession(code);
+    if (x.error) throw x.error;
+    return true;
+  }, []);
+
+  const sendCode = useCallback(async (email: string) => {
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    if (error) throw error;
+  }, []);
+  const verifyCode = useCallback(async (email: string, code: string) => {
+    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
+    if (error) throw error;
+  }, []);
+  const signOut = useCallback(async () => { await supabase.auth.signOut().catch(() => {}); setSession(null); }, []);
+  /** Deletes the account: the shop removes its credits, then Supabase deletes the sign-in itself. Orders stay for accounting. */
+  const deleteAccount = useCallback(async () => {
+    await shop("/web/me", { method: "DELETE" });
+    const { error } = await supabase.rpc("delete_my_account");
+    if (error) throw error;
+    await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+    setSession(null);
+  }, []);
+
+  return (
+    <Session.Provider value={{ user: toUser(session), ready, token: session?.access_token ?? null, signInApple, signInGoogle, sendCode, verifyCode, signOut, deleteAccount }}>
+      {children}
+    </Session.Provider>
+  );
 }
 export const useSession = () => useContext(Session);
-export const api = call;
