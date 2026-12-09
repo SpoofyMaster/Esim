@@ -158,6 +158,7 @@ class BleuSIM_Web_Checkout
             return self::err('payment_start_failed', 'Payment could not start. Please try again.', 502);
         }
         $order->update_meta_data('_stripe_intent_id', (string) $pi['id']);
+        $order->update_meta_data('_bleusim_test', (isset($pi['livemode']) ? !$pi['livemode'] : BleuSIM_Stripe::test_mode()) ? 'yes' : 'no');
         $order->save();
         $order->add_order_note('BleuSIM: order created on bleusim.com (' . $lang . '), Stripe PaymentIntent ' . $pi['id'] . '.');
         if ($idem_key !== '') {

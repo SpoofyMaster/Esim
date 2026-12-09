@@ -38,9 +38,12 @@ class BleuSIM_ESA_Client
         return self::mock() || (defined('BLEUSIM_ESA_ACCESS_CODE') && BLEUSIM_ESA_ACCESS_CODE && defined('BLEUSIM_ESA_SECRET_KEY') && BLEUSIM_ESA_SECRET_KEY);
     }
 
+    /** Set while handling an order paid in Stripe TEST mode: such orders never buy a real eSIM. */
+    public static bool $sandbox = false;
+
     public static function mock(): bool
     {
-        return defined('BLEUSIM_ESA_MOCK') && BLEUSIM_ESA_MOCK;
+        return self::$sandbox || (defined('BLEUSIM_ESA_MOCK') && BLEUSIM_ESA_MOCK);
     }
 
     /**

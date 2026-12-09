@@ -102,11 +102,32 @@ class BleuSIM_Fulfilment
             }
             update_option($lock, time(), false);
         }
+        // Orders paid with Stripe TEST keys get sandbox eSIMs (fake codes): never a real supplier purchase.
+        $sandbox = self::is_test_order($order);
+        BleuSIM_ESA_Client::$sandbox = $sandbox;
+        if ($sandbox && $order->get_meta('_bleusim_test_noted') !== 'yes') {
+            $order->update_meta_data('_bleusim_test_noted', 'yes');
+            $order->add_order_note('TEST order (Stripe test mode): sandbox eSIM with a fake code, nothing ordered from eSIM Access.');
+            $order->save();
+        }
         try {
             self::fulfil($order, $attempt);
         } finally {
+            BleuSIM_ESA_Client::$sandbox = false;
             delete_option($lock);
         }
+    }
+
+    /** Paid in Stripe test mode: marked at checkout on bleusim.com, or the gateway is in test mode for shop orders. */
+    public static function is_test_order(WC_Order $order): bool
+    {
+        if ($order->get_meta('_bleusim_test') !== '') {
+            return $order->get_meta('_bleusim_test') === 'yes';
+        }
+        $test = class_exists('BleuSIM_Stripe') && BleuSIM_Stripe::test_mode() && !BleuSIM_Stripe::mock();
+        $order->update_meta_data('_bleusim_test', $test ? 'yes' : 'no');
+        $order->save();
+        return $test;
     }
 
     private static function fulfil(WC_Order $order, int $attempt): void
@@ -207,7 +228,7 @@ class BleuSIM_Fulfilment
             $item->update_meta_data('_bleusim_supplier_cost_usd', round($unit * $per * $needed, 2));
         }
         $item->save();
-        $order->add_order_note(sprintf('eSIM ordered from eSIM Access: %s × %d (order %s).', $slug, $package['count'], $order_no));
+        $order->add_order_note(sprintf((BleuSIM_ESA_Client::mock() ? '[SANDBOX] ' : '') . 'eSIM ordered from eSIM Access: %s × %d (order %s).', $slug, $package['count'], $order_no));
         return $order_no;
     }
 
@@ -251,6 +272,9 @@ class BleuSIM_Fulfilment
         $order = wc_get_order($order_id);
         if (!$order) {
             return;
+        }
+        if (self::is_test_order($order)) {
+            return; // sandbox eSIMs: nothing to cancel at the supplier
         }
         foreach ($order->get_items() as $item) {
             if ($item->get_meta('_bleusim_supplier') !== 'esimaccess') {

@@ -77,7 +77,7 @@ class BleuSIM_Stripe
         if (!preg_match('/^pi_[A-Za-z0-9]+$/', $id)) {
             throw new BleuSIM_Stripe_Error('bad intent id');
         }
-        return self::call('GET', '/v1/payment_intents/' . $id, null);
+        return self::call('GET', '/v1/payment_intents/' . $id, null, null);
     }
 
     /** Lets Apple Pay / Google Pay appear on bleusim.com (Stripe "payment method domains"). */
