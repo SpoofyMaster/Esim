@@ -25,11 +25,11 @@ node scripts/serve-dist.mjs dist & NODE_PATH=$(npm root -g) node scripts/screens
 
 ## iOS release build (App Store Connect)
 
-Uploads: build 1.0.0 (1) and (2, adds the camera purpose string Apple asked for), 8 Dec 2026; (3, BleuSIM account: Apple/Google/email-code sign-in, My eSIMs and credits from the shop, account deletion), 9 Dec 2026; (4, new app icon), 10 Dec 2026; team CUAG92WZ8A, app "BLEUSIM" (com.bleusim.app, merchant.com.bleusim.app).
+Uploads: build 1.0.0 (1) and (2, adds the camera purpose string Apple asked for), 8 Dec 2026; (3, BleuSIM account: Apple/Google/email-code sign-in, My eSIMs and credits from the shop, account deletion), 9 Dec 2026; (4, new app icon), 10 Dec 2026; (5, removes the unused Stripe SDK and camera permission; privacy manifest lists name and user ID), 10 Dec 2026; team CUAG92WZ8A, app "BLEUSIM" (com.bleusim.app, merchant.com.bleusim.app).
 Local route (as for Iron3), from `apps/mobile`:
 
-1. `CI=1 npx expo prebuild -p ios --no-install`, then add `$StripeDisableSPM = true` as the first line of `ios/Podfile`
-   (stripe-react-native otherwise refuses static linkage), and `LANG=en_US.UTF-8 pod install` in `ios/`.
+1. `CI=1 npx expo prebuild -p ios --no-install`, then `LANG=en_US.UTF-8 pod install` in `ios/`. (Since build 5 the app has no
+   Stripe SDK: payment happens on bleusim.com/pay, so the old `$StripeDisableSPM` Podfile line is no longer needed.)
 2. Xcode 26.3 (Swift 6.3) rejects one line of expo-modules-jsi 58.0.24 in Release ("sending 'slot' risks causing data
    races"). Apply `scripts/expo-modules-jsi-swift63.patch` to that package (`patch -p1 -d <package dir>`) until Expo ships a fix.
 3. Bump `ios.buildNumber` in app.json, then
