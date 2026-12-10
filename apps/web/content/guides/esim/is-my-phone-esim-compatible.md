@@ -159,8 +159,8 @@ Only your carrier can unlock your phone: Apple says it cannot unlock an iPhone f
 
 If your phone shows an EID, is on its maker's list and is unlocked, it can take a travel eSIM. Then:
 
-- install it and turn it on with our [step-by-step eSIM activation guide](/travel-guides/esim/how-to-activate-esim/);
-- see [what data roaming is](/travel-guides/roaming/what-is-data-roaming/) if you are unsure whether your home plan already covers your destination.
+- install it and turn it on with our [step-by-step eSIM activation guide](/blog/esim/how-to-activate-esim/);
+- see [what data roaming is](/blog/roaming/what-is-data-roaming/) if you are unsure whether your home plan already covers your destination.
 
 The [Turkey eSIM plans page](/esim/turkey/) shows a plan and the compatibility reminder before you buy; the [Terms](/terms/) (section 4) set the same rule: the device must support eSIM and must not be locked to a carrier.
 

@@ -24,4 +24,4 @@ intent: informational
 market: both
 status: draft
 ---
-Part of the [Turkey travel guide](/travel-guides/turkey/). This fixture stands in for a country article [1], with figures sourced [2].
+Part of the [Turkey travel guide](/blog/turkey/). This fixture stands in for a country article [1], with figures sourced [2].

@@ -9,7 +9,7 @@ const md = (fm: object, body = "Body.") => `---\n${stringify(fm)}---\n${body}\n`
 describe("content model (T10)", () => {
   it("accepts a complete article", () => {
     const d = parseDoc(md(validFrontmatter()), "guides/roaming/x.md");
-    expect(d.url).toBe("/travel-guides/roaming/what-is-data-roaming/");
+    expect(d.url).toBe("/blog/roaming/what-is-data-roaming/");
   });
   for (const field of ["title", "metaDescription", "slug", "author", "reviewedBy", "factsVerifiedAt", "sources", "status", "answer", "keyFacts"]) {
     it(`names the missing field "${field}"`, () => {

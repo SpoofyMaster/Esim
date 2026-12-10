@@ -121,6 +121,6 @@ SEO and structure only: no fact, figure or source changed. `npx tsx scripts/seo.
 - **Internal links (doc 10: TR-P, TR-V, TR-03, TR-05, R3, U2, U3):**
   - The pillar link is in the first 150 words. Its anchor was "Turkey travel guide", the same as in the Istanbulkart article, and the pillar covers internet, not the whole trip. It now reads "complete guide to internet in Turkey", introduced as "For roaming, local SIMs and Wi-Fi as alternatives".
   - TR-V comes through the product box. TR-03, TR-05, U2 and U3 are linked.
-  - R3 (`/travel-guides/roaming/uk-phone-in-turkey/`) does not exist, so its link in "When BleuSIM is not the right choice" is removed, and the U1 link stays. **Put R3 back when it is written.** `relatedSlugs` still names `uk-phone-in-turkey`; the template skips it until the page exists.
+  - R3 (`/blog/roaming/uk-phone-in-turkey/`) does not exist, so its link in "When BleuSIM is not the right choice" is removed, and the U1 link stays. **Put R3 back when it is written.** `relatedSlugs` still names `uk-phone-in-turkey`; the template skips it until the page exists.
 - Still for Badr (from the fact check): confirm BleuSIM's Turkish networks and data exit country (NL/FR) in the price list.
 - Status stays `factcheck`.

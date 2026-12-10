@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 2, card TR-02; document 09, annex (title corrections) and T16 (balanced comparisons); content/keyword-map.csv; packages/catalog/src/price-list.json (destination TR). -->
 # Brief — Best eSIM for Turkey (2027): plans compared
-- Code (document 10) / address : TR-02 / /travel-guides/turkey/best-esim-for-turkey/ (no year in the address, document 09 annex)
+- Code (document 10) / address : TR-02 / /blog/turkey/best-esim-for-turkey/ (no year in the address, document 09 annex)
 - Title : "Best eSIM for Turkey (2027): plans compared" (43 characters). Not "tested": `fieldTest.done` is false (document 09 annex, T14). The year is allowed in the title only.
 - Category / country / market : destinations / turkey / uk
 - Primary keyword (volume, KD, base, date) : best esim for turkey — US 720 / KD 28 · UK 2 400 / KD 24 (copied from document 10, card TR-02; Semrush export date not stated in document 10, which only cites the "Plan SEO" of 4 December as its data source)
@@ -32,12 +32,12 @@
 - Field data needed (yes/no, which) : not required. Without a real field test (content/data/field-tests.yaml has no rows), no "tested", no speed claim, no "we used it in Istanbul". If Badr runs a test later, the title may change only after `fieldTest.done: true`.
 - BleuSIM's own contribution (what competitors don't have) : (1) operator and data exit country shown for BleuSIM (document 10, and document 09 T11 "Before you buy"), once Badr confirms them; the same columns for competitors when they publish them; (2) honesty about when BleuSIM is not the best choice (document 10): e.g. a competitor with a voice number, a longer unlimited plan with a validated price, or the reader's own carrier plan; (3) the dated comparison table (T16 "balanced comparisons").
 - Required outbound links (card TR-02: TR-P, TR-V, TR-03, TR-05, R3, U2, U3) :
-  - TR-P — /travel-guides/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14 error otherwise).
+  - TR-P — /blog/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14 error otherwise).
   - TR-V — /esim/turkey/ (exists) — via the product box (`product: { country: turkey, highlightPlan: 10gb }`) and the PlanPrice links.
-  - TR-03 — /travel-guides/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
-  - TR-05 — /travel-guides/turkey/istanbulkart/ (not published yet; brief written 08/12/2026)
-  - R3 — /travel-guides/roaming/uk-phone-in-turkey/ (not published yet; wave 2)
-  - U2 — /travel-guides/esim/is-my-phone-esim-compatible/ and U3 — /travel-guides/esim/how-to-activate-esim/ (not published yet; briefs written 08/12/2026; also added automatically by the product box once published)
+  - TR-03 — /blog/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
+  - TR-05 — /blog/turkey/istanbulkart/ (not published yet; brief written 08/12/2026)
+  - R3 — /blog/roaming/uk-phone-in-turkey/ (not published yet; wave 2)
+  - U2 — /blog/esim/is-my-phone-esim-compatible/ and U3 — /blog/esim/how-to-activate-esim/ (not published yet; briefs written 08/12/2026; also added automatically by the product box once published)
   - Competitors' official pages as external sources (rel="noopener", in `sources:`).
 - Existing pages that must link to this article (3 at least) :
   - /esim/turkey/ (exists): "Travel tips for Turkey" block lists TR-02 first once published (lib/content/site.ts, `TRAVEL_TIPS.turkey`).

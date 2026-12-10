@@ -17,6 +17,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     [t.navDestinations, `${home}#destinations`],
     [t.navHow, `${home}#how`],
     [t.navExplore, L("/explore")],
+    [t.footerGuides.replace(/ \(.*\)$/, ""), "/blog/"],
     [t.navHelp, `${home}#faq`],
   ];
   return (

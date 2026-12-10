@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 1, card U2; content/keyword-map.csv; apps/web/components (sales page and product box); lib/legal.ts. -->
 # Brief — Is my phone eSIM compatible? The complete list
-- Code (document 10) / address : U2 / /travel-guides/esim/is-my-phone-esim-compatible/
+- Code (document 10) / address : U2 / /blog/esim/is-my-phone-esim-compatible/
 - Category / country / market : esim / none (universal guide) / both (UK and US)
 - Primary keyword (volume, KD, base, date) : is my phone esim compatible — US 2 900 / KD 26 · UK 1 600 / KD 27 (copied from document 10, card U2; Semrush export date not stated in document 10, which only cites the "Plan SEO" of 4 December as its data source)
 - Secondary keywords (copied from document 10, card U2; export date not stated) :
@@ -28,16 +28,16 @@
 - Field data needed (yes/no, which) : no field test. Optional, from Badr only: screenshots of the EID screen on a real iPhone / Android used by the team, with the device and OS version noted. No "we tried" wording.
 - BleuSIM's own contribution (what competitors don't have) : a dated list maintained by BleuSIM ("List checked on <date>"), built only from manufacturers' own pages, with the source for each brand, and the link to the site's compatibility checker (document 10). PROBLEM: no standalone compatibility checker page exists today; the only check on the site is the "Does my phone support eSIM?" pop-up in the purchase box (components/PlanPicker.tsx, text `compatBody`). Until Badr decides (build a checker page, or treat this article as the reference), the writer links to a sales page purchase box only, not to a "checker".
 - Required outbound links (card U2: U3, U4, U5, U8) — none of these articles is published today; the renderer shows a link to an unpublished page as plain text until it is published :
-  - U3 — /travel-guides/esim/how-to-activate-esim/ (not published yet; brief written 08/12/2026, same wave 1)
-  - U4 — /travel-guides/esim/esim-vs-physical-sim/ (not published yet; wave 5)
-  - U5 — /travel-guides/esim/what-is-an-esim/ (not published yet; wave 5)
-  - U8 — /travel-guides/esim/how-to-delete-esim/ (not published yet; wave 6)
+  - U3 — /blog/esim/how-to-activate-esim/ (not published yet; brief written 08/12/2026, same wave 1)
+  - U4 — /blog/esim/esim-vs-physical-sim/ (not published yet; wave 5)
+  - U5 — /blog/esim/what-is-an-esim/ (not published yet; wave 5)
+  - U8 — /blog/esim/how-to-delete-esim/ (not published yet; wave 6)
   - Sales page reached by the product box, if the writer sets `product:` (optional for a universal guide; U1 uses `{ country: turkey, highlightPlan: 10gb }`): /esim/turkey/ (exists).
   - Terms, section "4. Device compatibility" (/terms/, exists) for the rule "must support eSIM and must not be locked to a carrier".
   - No pillar link is required (universal guide, no country).
 - Existing pages that must link to this article (3 at least) :
   - Every English sales page links to U2 automatically once it is published (components/DestinationPage.tsx, `helpGuides`, next to the purchase box): /esim/turkey/, /esim/morocco/, /esim/egypt/ (exist; same for every country page). Requirement of 3 existing linking pages: MET at publication.
-  - Every article's product box links to U2 automatically (components/guides/GuideParts.tsx, `ProductBox`, T13): U1 /travel-guides/roaming/what-is-data-roaming/ (status review, not published) also links to U2 in its body.
+  - Every article's product box links to U2 automatically (components/guides/GuideParts.tsx, `ProductBox`, T13): U1 /blog/roaming/what-is-data-roaming/ (status review, not published) also links to U2 in its body.
   - Document 10 also lists U2 in the "Liens vers" of U1, U3, U4, U5, U6, U8, TR-V, MA-V, EG-V, JP-V, CN-V, HK-V, MO-V, TR-02, MA-02, EG-02, JP-02, CN-02 (to write when those pages are produced).
 - Pitfalls :
   - Cannibalisation: checked in content/keyword-map.csv on 08/12/2026 — "is my phone esim compatible" and "esim compatible phones" appear on U2 only. Neighbours to keep apart: U5 "what is an esim" / "how does esim work" (U2 does not explain what an eSIM is, one sentence and a link), U4 "esim vs physical sim", U3 "how to activate esim" (U2 stops at "your phone is compatible", activation steps go to U3).

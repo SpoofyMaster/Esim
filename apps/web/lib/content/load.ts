@@ -12,7 +12,7 @@ export interface Doc {
   file: string; // relative to content/
   fm: Frontmatter;
   body: string; // Markdown
-  url: string; // /travel-guides/.../
+  url: string; // /blog/.../
 }
 
 export class ContentError extends Error {}
@@ -23,9 +23,9 @@ function walk(dir: string): string[] {
 }
 
 export function urlOf(fm: Pick<Frontmatter, "type" | "category" | "country" | "slug">) {
-  if (fm.type === "pillar") return `/travel-guides/${fm.country}/`;
-  if (fm.category === "destinations") return `/travel-guides/${fm.country}/${fm.slug}/`;
-  return `/travel-guides/${fm.category}/${fm.slug}/`;
+  if (fm.type === "pillar") return `/blog/${fm.country}/`;
+  if (fm.category === "destinations") return `/blog/${fm.country}/${fm.slug}/`;
+  return `/blog/${fm.category}/${fm.slug}/`;
 }
 
 /** Splits "---\nyaml\n---\nbody". */

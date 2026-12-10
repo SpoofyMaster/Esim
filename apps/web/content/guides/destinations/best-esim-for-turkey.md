@@ -57,11 +57,11 @@ priority: P1
 status: published
 ---
 
-There is no single best eSIM for Turkey: the right plan depends on how long you stay and how much data you use. This guide compares Turkey plans from Airalo, Holafly, Nomad, Saily and BleuSIM, with each price shown as it appeared on the provider's own site on 8 December 2026, and explains the usage rule behind every "unlimited" plan. For roaming, local SIMs and Wi-Fi as alternatives, see our [complete guide to internet in Turkey](/travel-guides/turkey/).
+There is no single best eSIM for Turkey: the right plan depends on how long you stay and how much data you use. This guide compares Turkey plans from Airalo, Holafly, Nomad, Saily and BleuSIM, with each price shown as it appeared on the provider's own site on 8 December 2026, and explains the usage rule behind every "unlimited" plan. For roaming, local SIMs and Wi-Fi as alternatives, see our [complete guide to internet in Turkey](/blog/turkey/).
 
 ## Does an eSIM work in Turkey?
 
-Yes, if your phone supports eSIM. Check [whether your phone is eSIM compatible](/travel-guides/esim/is-my-phone-esim-compatible/) before buying, then follow [how to activate an eSIM](/travel-guides/esim/how-to-activate-esim/).
+Yes, if your phone supports eSIM. Check [whether your phone is eSIM compatible](/blog/esim/is-my-phone-esim-compatible/) before buying, then follow [how to activate an eSIM](/blog/esim/how-to-activate-esim/).
 
 A travel eSIM gives you mobile data through a Turkish network. Providers name the network on their Turkey pages: Holafly lists Turkcell and TT Mobil [2], Airalo shows Turk Telekom (Avea) as the primary network [1], and Nomad lists Avea [3]. Saily does not name a network for its Turkey eSIM [7]. BleuSIM's Turkey page lists Turkcell, Vodafone and Türk Telekom as local networks, 3G / 4G / 5G where available, and the Netherlands or France as the data exit country [8].
 
@@ -122,7 +122,7 @@ These plans are sold by the day, and each one comes with a daily usage rule:
 ## When BleuSIM is not the right choice
 
 - **You need a longer unlimited plan.** BleuSIM's 15-day unlimited plan does not have a confirmed price yet. Holafly [2] and Airalo [1] list unlimited plans of 15 and 30 days, and Saily of 1 to 30 days [7]; their daily rules are listed above (Airalo: 1 Mbps after 3 GB a day [1]; Saily: up to 1 Mbps after 5 GB a day [7]; Holafly: fair use for no more than one day at a time [2]).
-- **Your UK plan already covers Turkey.** Some UK plans include Turkey and others charge for it. Sky Mobile's Roaming Passport Plus lists Turkey (including Northern Cyprus) and costs £2.00 for 24 hours, rising to £2.50 from 28 February 2027 [6]. It starts automatically when you call, text or use more than 10MB of data in a day, and data falls under Sky's Fair Usage Policy, which names a 25GB roaming allowance per billing cycle [6] [10]. Read [how data roaming works and what it costs](/travel-guides/roaming/what-is-data-roaming/) before you buy anything.
+- **Your UK plan already covers Turkey.** Some UK plans include Turkey and others charge for it. Sky Mobile's Roaming Passport Plus lists Turkey (including Northern Cyprus) and costs £2.00 for 24 hours, rising to £2.50 from 28 February 2027 [6]. It starts automatically when you call, text or use more than 10MB of data in a day, and data falls under Sky's Fair Usage Policy, which names a 25GB roaming allowance per billing cycle [6] [10]. Read [how data roaming works and what it costs](/blog/roaming/what-is-data-roaming/) before you buy anything.
 - **You need a Turkish phone number.** Holafly states its Turkey eSIM has no local number for calls or texts [2]. A travel eSIM is for data; your UK number stays on your home SIM.
 
 ## How much data do I need for 7 or 14 days?
@@ -135,4 +135,4 @@ MCKS is BTK's device registration site, linked from the BTK website [4]. BTK's c
 
 ## Before you go
 
-Install your eSIM at home over Wi-Fi, keep Data Roaming on for the eSIM line, and keep it off on your home line unless your plan includes Turkey. For getting around Istanbul, see our guide to the [Istanbulkart](/travel-guides/turkey/istanbulkart/), and for the rest of the trip, our [Turkey travel tips](/travel-guides/turkey/turkey-travel-tips/).
+Install your eSIM at home over Wi-Fi, keep Data Roaming on for the eSIM line, and keep it off on your home line unless your plan includes Turkey. For getting around Istanbul, see our guide to the [Istanbulkart](/blog/turkey/istanbulkart/), and for the rest of the trip, our [Turkey travel tips](/blog/turkey/turkey-travel-tips/).

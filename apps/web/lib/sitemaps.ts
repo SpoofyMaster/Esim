@@ -46,13 +46,13 @@ export function guideEntries(): Entry[] {
   const docs = publishedDocs();
   const newest = max(...docs.map((d) => d.fm.dateModified));
   const out: Entry[] = docs.map((d) => ({ url: absolute(d.url), lastmod: d.fm.dateModified }));
-  if (docs.length) out.unshift({ url: absolute("/travel-guides/"), lastmod: newest });
+  if (docs.length) out.unshift({ url: absolute("/blog/"), lastmod: newest });
   for (const s of ["esim", "roaming", "tips"]) {
     const inS = docs.filter((d) => d.fm.category === s);
-    if (inS.length) out.push({ url: absolute(`/travel-guides/${s}/`), lastmod: max(...inS.map((d) => d.fm.dateModified)) });
+    if (inS.length) out.push({ url: absolute(`/blog/${s}/`), lastmod: max(...inS.map((d) => d.fm.dateModified)) });
   }
   const roaming = dataFile("uk-roaming-costs");
-  if (roaming.published) out.push({ url: absolute("/travel-guides/roaming/uk-roaming-costs/"), lastmod: roaming.updated });
+  if (roaming.published) out.push({ url: absolute("/blog/roaming/uk-roaming-costs/"), lastmod: roaming.updated });
   return out;
 }
 export function pageEntries(): Entry[] {

@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 2, card TR-05; content/keyword-map.csv; packages/catalog/src/price-list.json (destination TR). -->
 # Brief — Istanbulkart: how to buy, top up and use it
-- Code (document 10) / address : TR-05 / /travel-guides/turkey/istanbulkart/
+- Code (document 10) / address : TR-05 / /blog/turkey/istanbulkart/
 - Category / country / market : destinations / turkey / uk
 - Primary keyword (volume, KD, base, date) : istanbulkart — US 1 000 / KD 29 (copied from document 10, card TR-05; base US only, although the market is UK: no UK figure in document 10; Semrush export date not stated, document 10 cites the "Plan SEO" of 4 December)
 - Secondary keywords : none in document 10 or content/keyword-map.csv.
@@ -26,11 +26,11 @@
 - Field data needed (yes/no, which) : no. Optional later: Badr's photos of the machines / app screens, dated. No "we bought ours at…" wording without it.
 - BleuSIM's own contribution (what competitors don't have) : the link between the card and connectivity: the top-up app and journey planners (Google Maps, the official app) need mobile data on arrival, so the "before you land" step (eSIM installed at home, roaming on for the eSIM line only) is part of the how-to; plus an official-source-only, dated fare table.
 - Required outbound links (card TR-05: TR-P, TR-V, TR-08, TR-10, TR-03) :
-  - TR-P — /travel-guides/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14).
+  - TR-P — /blog/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14).
   - TR-V — /esim/turkey/ (exists) — via the product box (`product: { country: turkey, highlightPlan: 10gb }`).
-  - TR-08 — /travel-guides/turkey/istanbul-travel-guide/ (not published yet; wave 5, no brief) — plain text until published.
-  - TR-10 — /travel-guides/turkey/uber-in-istanbul/ (not published yet; wave 5, no brief) — plain text until published.
-  - TR-03 — /travel-guides/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
+  - TR-08 — /blog/turkey/istanbul-travel-guide/ (not published yet; wave 5, no brief) — plain text until published.
+  - TR-10 — /blog/turkey/uber-in-istanbul/ (not published yet; wave 5, no brief) — plain text until published.
+  - TR-03 — /blog/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
 - Existing pages that must link to this article (3 at least) :
   - /esim/turkey/ (exists): "Travel tips for Turkey" block lists TR-05 once published (lib/content/site.ts, `TRAVEL_TIPS.turkey`).
   - Document 10: TR-02, TR-03, TR-08, TR-10 and TR-P link to TR-05 — none published.

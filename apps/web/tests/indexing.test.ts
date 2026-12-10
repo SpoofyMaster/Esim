@@ -5,7 +5,7 @@ import { LOCALES } from "@bleusim/geospatial";
 
 async function load(open: boolean) {
   vi.resetModules();
-  vi.stubEnv("SITE_INDEXABLE", open ? "true" : "");
+  vi.stubEnv("SITE_INDEXABLE", open ? "true" : "false");
   vi.stubEnv("SITE_URL", "https://bleusim.com");
   const seo = await import("../lib/seo");
   const maps = await import("../lib/sitemaps");

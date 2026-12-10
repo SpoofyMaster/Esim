@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COUNTRIES } from "@bleusim/geospatial";
 import { CommerceShell } from "@/components/commerce/Shell";
-import { AuthorBox, AuthorLine, Breadcrumbs, countryName, DocList, Faq, FieldTestBlock, fmtDate, KeyFacts, ProductBox, QuickAnswer, SECTIONS, Sources, Toc } from "@/components/guides/GuideParts";
+import { AuthorBox, AuthorLine, Breadcrumbs, countryName, Faq, FieldTestBlock, fmtDate, KeyFacts, ProductBox, QuickAnswer, SECTIONS, Sources, Toc } from "@/components/guides/GuideParts";
 import { authorById, visibleDocs, type Doc } from "@/lib/content/load";
 import { dataFile, guidePage, guidePages, type RoamingRow } from "@/lib/content/pages";
 import { renderMarkdown } from "@/lib/content/render";
@@ -12,6 +12,7 @@ import { pageExists, relatedDocs } from "@/lib/content/site";
 import { DESTINATION_IMAGES, src } from "@/lib/media";
 import { absolute, robotsFor, SITE_URL } from "@/lib/seo";
 import { slugOf } from "@/lib/slug";
+import { CardGrid, coverOf, EsimCta, readMinutes, Tag } from "@/components/blog/BlogParts";
 import { jsonLd, organizationLd } from "@/lib/brand";
 
 type P = { params: Promise<{ lang: string; path: string[] }> };
@@ -21,16 +22,16 @@ export function generateStaticParams() {
 }
 
 const HOME: [string, string] = ["Home", "/"];
-const GUIDES: [string, string] = ["Travel Guides", "/travel-guides/"];
+const GUIDES: [string, string] = ["Blog", "/blog/"];
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, path } = await params;
   const page = lang === "en" ? guidePage(path) : null;
   if (!page) return {};
-  const url = `/travel-guides/${path.join("/")}/`;
+  const url = `/blog/${path.join("/")}/`;
   if (page.kind === "section") {
     const s = SECTIONS[page.id];
-    return { title: `${s.name} · Travel Guides`, description: s.intro, alternates: { canonical: absolute(url) }, robots: robotsFor("en", url) };
+    return { title: `${s.name} · BleuSIM Blog`, description: s.intro, alternates: { canonical: absolute(url) }, robots: robotsFor("en", url) };
   }
   if (page.kind === "data") {
     const d = dataFile<RoamingRow>("uk-roaming-costs");
@@ -78,7 +79,7 @@ const imageOf = (country?: string) => {
 function trail(doc: Doc): [string, string][] {
   const { fm } = doc;
   if (fm.type === "pillar") return [HOME, GUIDES, [countryName(fm.country!), doc.url]];
-  const parent: [string, string] = fm.category === "destinations" ? [countryName(fm.country!), `/travel-guides/${fm.country}/`] : [SECTIONS[fm.category].name, `/travel-guides/${fm.category}/`];
+  const parent: [string, string] = fm.category === "destinations" ? [countryName(fm.country!), `/blog/${fm.country}/`] : [SECTIONS[fm.category].name, `/blog/${fm.category}/`];
   return [HOME, GUIDES, parent, [fm.title, doc.url]];
 }
 const Ld = ({ graph }: { graph: object[] }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />;
@@ -88,12 +89,13 @@ function ArticlePage({ doc }: { doc: Doc }) {
   const { fm } = doc;
   const r = renderMarkdown(doc.body, { exists: pageExists });
   const items = trail(doc);
+  const cover = coverOf(doc);
   const graph = [
     crumb(items),
     {
-      "@type": "Article", headline: fm.title, description: fm.metaDescription, inLanguage: "en", mainEntityOfPage: absolute(doc.url),
+      "@type": "BlogPosting", headline: fm.title, description: fm.metaDescription, inLanguage: "en", mainEntityOfPage: absolute(doc.url),
       author: personLd(fm.author), ...(fm.reviewedBy !== fm.author ? { reviewedBy: personLd(fm.reviewedBy) } : {}),
-      datePublished: fm.datePublished, dateModified: fm.dateModified, image: imageOf(fm.country ?? fm.product?.country),
+      datePublished: fm.datePublished, dateModified: fm.dateModified, image: cover ? SITE_URL + cover : imageOf(fm.country ?? fm.product?.country),
       publisher: organizationLd(),
     },
     ...faqLd(fm.faq),
@@ -103,8 +105,11 @@ function ArticlePage({ doc }: { doc: Doc }) {
       <Ld graph={graph} />
       <article>
         <Crumbs items={items} />
-        <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight">{fm.title}</h1>
-        <AuthorLine fm={fm} />
+        <div className="mt-6"><Tag d={doc} /></div>
+        <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-[44px]">{fm.title}</h1>
+        <p className="mt-4 text-lg leading-relaxed text-ice-600">{fm.metaDescription}</p>
+        <AuthorLine fm={fm} minutes={readMinutes(doc)} />
+        {cover && <img src={cover} alt="" width={1600} height={900} fetchPriority="high" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(11,20,48,.45)]" />}
         <QuickAnswer text={fm.answer} />
         <KeyFacts fm={fm} />
         {r.words > 1200 && r.headings.length > 2 && <Toc headings={r.headings} />}
@@ -114,8 +119,9 @@ function ArticlePage({ doc }: { doc: Doc }) {
         <Faq faq={fm.faq} />
         <Sources sources={fm.sources} />
         <AuthorBox fm={fm} />
-        <DocList docs={relatedDocs(doc)} heading="Related guides" />
       </article>
+      {relatedDocs(doc).length > 0 && <section aria-labelledby="rel-h" className="mt-16"><h2 id="rel-h" className="mb-6 font-display text-2xl font-semibold">Keep reading</h2><CardGrid docs={relatedDocs(doc)} size="sm" /></section>}
+      <EsimCta />
     </CommerceShell>
   );
 }
@@ -139,7 +145,7 @@ function PillarPage({ doc }: { doc: Doc }) {
       <KeyFacts fm={fm} />
       <div className="guide-prose mt-10" dangerouslySetInnerHTML={{ __html: r.html }} />
       {roaming && <p className="mt-6 text-sm">New to roaming charges? Read <a href={roaming.url} className="text-blue-600 underline">{roaming.fm.title}</a>.</p>}
-      {[...themes.entries()].map(([theme, list]) => <DocList key={theme} docs={list} heading={theme} />)}
+      {[...themes.entries()].map(([theme, list]) => <section key={theme} className="mt-12" aria-label={theme}><h2 className="mb-6 font-display text-2xl font-semibold">{theme}</h2><CardGrid docs={list} size="sm" /></section>)}
       <ProductBox country={fm.country!} highlightPlan={fm.product?.highlightPlan ?? "10gb"} />
       <Faq faq={fm.faq} />
       <Sources sources={fm.sources} />
@@ -149,24 +155,25 @@ function PillarPage({ doc }: { doc: Doc }) {
 
 function SectionPage({ id }: { id: keyof typeof SECTIONS }) {
   const s = SECTIONS[id];
-  const url = `/travel-guides/${id}/`;
+  const url = `/blog/${id}/`;
   const docs = visibleDocs().filter((d) => d.fm.category === id).sort((a, b) => b.fm.dateModified.localeCompare(a.fm.dateModified));
   const graph = [crumb([HOME, GUIDES, [s.name, url]]), { "@type": "CollectionPage", name: s.name, description: s.intro, url: absolute(url), inLanguage: "en" }];
   return (
-    <CommerceShell lang="en">
+    <CommerceShell lang="en" wide>
       <Ld graph={graph} />
       <Crumbs items={[HOME, GUIDES, [s.name, url]]} />
-      <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight">{s.name}</h1>
-      <p className="mt-3 text-lg text-ice-600">{s.intro}</p>
-      {docs.length ? <DocList docs={docs} /> : <p className="mt-10 rounded-2xl border border-ice-200 p-6 text-ice-600">The first guides in this section are being written and fact-checked.</p>}
+      <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{s.name}</h1>
+      <p className="mt-3 max-w-2xl text-lg text-ice-600">{s.intro}</p>
+      {docs.length ? <div className="mt-10"><CardGrid docs={docs} /></div> : <p className="mt-10 rounded-2xl border border-ice-200 p-6 text-ice-600">The first guides in this section are being written and fact-checked.</p>}
+      <EsimCta />
     </CommerceShell>
   );
 }
 
 function RoamingData() {
-  const url = "/travel-guides/roaming/uk-roaming-costs/";
+  const url = "/blog/roaming/uk-roaming-costs/";
   const d = dataFile<RoamingRow>("uk-roaming-costs");
-  const items: [string, string][] = [HOME, GUIDES, [SECTIONS.roaming.name, "/travel-guides/roaming/"], ["UK roaming costs", url]];
+  const items: [string, string][] = [HOME, GUIDES, [SECTIONS.roaming.name, "/blog/roaming/"], ["UK roaming costs", url]];
   const graph = [crumb(items), { "@type": "Dataset", name: "UK mobile roaming costs by country", description: "Daily roaming charges of UK carriers by destination, read from each carrier's price page.", url: absolute(url), creator: { "@id": `${SITE_URL}/#organization` }, ...(d.updated ? { dateModified: d.updated } : {}) }];
   return (
     <CommerceShell lang="en">

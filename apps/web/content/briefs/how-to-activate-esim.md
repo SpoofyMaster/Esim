@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 1, card U3; content/keyword-map.csv; lib/i18n/dict/en.ts (site help text); lib/legal.ts (Terms, refunds). -->
 # Brief — How to activate an eSIM on iPhone and Android, step by step
-- Code (document 10) / address : U3 / /travel-guides/esim/how-to-activate-esim/
+- Code (document 10) / address : U3 / /blog/esim/how-to-activate-esim/
 - Category / country / market : esim / none (universal guide) / both (UK and US)
 - Primary keyword (volume, KD, base, date) : how to activate esim — US 3 600 / KD 35 · UK 720 / KD 20 (copied from document 10, card U3; Semrush export date not stated in document 10, which only cites the "Plan SEO" of 4 December as its data source)
 - Secondary keywords (copied from document 10, card U3, where they are section keywords, not page keywords; base and KD not stated) :
@@ -32,11 +32,11 @@
 - Field data needed (yes/no, which) : yes. Document 10's BleuSIM contribution is "screenshots made by us": real screenshots of a BleuSIM eSIM being installed, from Badr, on one iPhone and one Android (Pixel or Samsung), with device model, OS version and date. Until they exist: no screenshot, no "we installed" wording; steps come from the manufacturers' pages only.
 - BleuSIM's own contribution (what competitors don't have) : (1) our own screenshots (above, from Badr); (2) the "per line" rule stated clearly (home SIM: roaming off; travel eSIM line: roaming on), which matches U1 and the site's own help text; (3) the refund rule, quoted from the final Terms, with a link (not a "guarantee": see pitfalls).
 - Required outbound links (card U3: U2, U7, U8, U4) — none of these articles is published today; the renderer shows a link to an unpublished page as plain text until it is published :
-  - U2 — /travel-guides/esim/is-my-phone-esim-compatible/ (not published yet; brief written 08/12/2026, same wave 1). Place it in "Before you start".
-  - U7 — /travel-guides/esim/esim-with-phone-number/ (not published yet; wave 6)
-  - U8 — /travel-guides/esim/how-to-delete-esim/ (not published yet; wave 6). Place it next to "don't delete the eSIM".
-  - U4 — /travel-guides/esim/esim-vs-physical-sim/ (not published yet; wave 5)
-  - Also useful, not required by the card: U1 /travel-guides/roaming/what-is-data-roaming/ (status review, not published) for the "turn data roaming off on your home line" step.
+  - U2 — /blog/esim/is-my-phone-esim-compatible/ (not published yet; brief written 08/12/2026, same wave 1). Place it in "Before you start".
+  - U7 — /blog/esim/esim-with-phone-number/ (not published yet; wave 6)
+  - U8 — /blog/esim/how-to-delete-esim/ (not published yet; wave 6). Place it next to "don't delete the eSIM".
+  - U4 — /blog/esim/esim-vs-physical-sim/ (not published yet; wave 5)
+  - Also useful, not required by the card: U1 /blog/roaming/what-is-data-roaming/ (status review, not published) for the "turn data roaming off on your home line" step.
   - Sales page reached by the product box, if the writer sets `product:` (optional; U1 uses `{ country: turkey, highlightPlan: 10gb }`): /esim/turkey/ (exists). /terms/ (exists) for the refund rule.
   - No pillar link is required (universal guide, no country).
 - Existing pages that must link to this article (3 at least) :

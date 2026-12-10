@@ -206,7 +206,7 @@ const ar: Dict = {
     navHelp: "المساعدة",
     menu: "القائمة",
     searchDestinations: "ابحث عن وجهة",
-    footerGuides: "أدلة السفر (بالإنجليزية)",
+    footerGuides: "المدونة (بالإنجليزية)",
     footerAbout: "عن BleuSIM",
     footerEditorial: "السياسة التحريرية (بالإنجليزية)",
     footerHowWeTest: "كيف نختبر (بالإنجليزية)",

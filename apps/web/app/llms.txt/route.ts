@@ -17,7 +17,7 @@ export function GET() {
     `- [About ${BRAND}](${absolute("/about/")})`,
     `- [Editorial policy](${absolute("/editorial-policy/")})`,
     `- [How we test](${absolute("/how-we-test/")})`,
-    ...(guides.length ? ["", "## Travel Guides", ...guides.map((d) => `- [${d.fm.title}](${absolute(d.url)}): ${d.fm.metaDescription}`)] : []),
+    ...(guides.length ? ["", "## Blog", ...guides.map((d) => `- [${d.fm.title}](${absolute(d.url)}): ${d.fm.metaDescription}`)] : []),
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -14,6 +14,9 @@ RewriteBase /
 RewriteCond %{HTTP_HOST} !^{{SITE_HOST_RE}}$ [NC]
 RewriteRule ^(.*)$ {{SITE_URL}}/$1 [R=301,L]
 
+# Travel Guides became the Blog (10 Dec 2026): /travel-guides/... → /blog/... in one 301, same path after it.
+RewriteRule ^travel-guides(/.*)?$ {{SITE_URL}}/blog$1 [R=301,L]
+
 # Renamed addresses go straight to their new form in one 301 (filled in by scripts/build-static.mjs).
 # {{SLUG_RENAMES}}
 

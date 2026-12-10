@@ -81,7 +81,7 @@ Re-checked every fact the writer changed or added, against the sources already r
 
 SEO and structure only: no fact, figure or source changed. `npx tsx scripts/seo.ts check`: 0 errors, 0 warnings. `links`: 5 inbound, 8 outbound; no orphan, no repeated anchor.
 
-- **Target URL:** `/travel-guides/turkey/` (TR-P, pillar). `/esim/turkey/` is the sales page TR-V, which owns "esim turkey", "turkey esim" and "turkey sim card".
+- **Target URL:** `/blog/turkey/` (TR-P, pillar). `/esim/turkey/` is the sales page TR-V, which owns "esim turkey", "turkey esim" and "turkey sim card".
 - **Title** (54 characters): primary keyword "internet in turkey" first; no clickbait. Kept.
 - **Meta description** (147 characters): keyword in the first words. Kept (see the fact note below).
 - **Keyword map:** "internet in turkey" is unique on the site. The TR-P row now has the article's title and its secondary keywords (mobile data in turkey; wifi in turkey), which no other page targets. The keyword still has no Semrush data (to confirm by Badr).
@@ -90,7 +90,7 @@ SEO and structure only: no fact, figure or source changed. `npx tsx scripts/seo.
   - Sales page anchor varied: "Turkey eSIM page" → "BleuSIM's Turkey eSIM plans" (the same anchor appeared 4 times across the site).
   - Second link to TR-02 re-anchored: "our comparison of eSIM plans for Turkey" (was the same anchor as the first).
   - Added links to U2 ("Check first that your phone supports eSIM") and U3 ("turn data roaming on for the eSIM line"), both in this batch or existing.
-  - R3 (`/travel-guides/roaming/uk-phone-in-turkey/`) does not exist yet: the link is removed. The EE and Sky bullet now points to the Turkey cost table in U1, which has EE's Turkey pass; for Sky it sends readers to Sky's own page. **Put the R3 link back when R3 is written** (mandatory link in doc 10).
+  - R3 (`/blog/roaming/uk-phone-in-turkey/`) does not exist yet: the link is removed. The EE and Sky bullet now points to the Turkey cost table in U1, which has EE's Turkey pass; for Sky it sends readers to Sky's own page. **Put the R3 link back when R3 is written** (mandatory link in doc 10).
 - **Fact to look at (not changed):** the meta description and the intro say "the 120-day IMEI rule" / "the 120-day rule". After the re-check, the body says BTK's two pages differ (120 vs 365 days). Suggested by SEO, for the writer or checker to decide: "IMEI registration rules" in the meta and "the IMEI registration rule" in the intro.
 - Status stays `factcheck`.
 

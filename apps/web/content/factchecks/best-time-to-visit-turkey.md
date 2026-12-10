@@ -65,7 +65,7 @@ None is blocking (no ❌). Suggested fixes:
 - `content:check` / `links` / `stale` could not be run from this session (`npx` / `pnpm` not on the PATH, exit 127). Run them before the next step.
 - Diyanet page [11]: the HTML `<title>` still reads "2023 YILI RESMİ TATİL GÜNLERİ", but the table on the page is headed "2027 YILI RESMİ TATİL GÜNLERİ" and the dates fit 2027 (e.g. 1 January = Cuma). No change needed in the article.
 - Press reports that a longer (9-day) Kurban Bayramı bridge in 2027 has not been decided. If the government announces one, update the holiday section (Resmî Gazete).
-- Not fact-check issues, but still blocking publication (from the brief): `badr` not confirmed in `content/authors.yaml`; fewer than 3 existing pages link to TR-04; TR-P (`/travel-guides/turkey/`) and TR-03 are not published yet.
+- Not fact-check issues, but still blocking publication (from the brief): `badr` not confirmed in `content/authors.yaml`; fewer than 3 existing pages link to TR-04; TR-P (`/blog/turkey/`) and TR-03 are not published yet.
 
 # SEO pass: 2026-12-08 (editeur-seo, step 4)
 

@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 07/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 1, card U1; content/keyword-map.csv. -->
 # Brief — What is data roaming? How it works and how to avoid surprise bills
-- Code (document 10) / address : U1 / /travel-guides/roaming/what-is-data-roaming/
+- Code (document 10) / address : U1 / /blog/roaming/what-is-data-roaming/
 - Category / country / market : roaming / none (universal guide) / both (UK and US)
 - Primary keyword (volume, KD, base, date) : what is data roaming — US 14 800 / KD 25 · UK 4 400 / KD 18 (copied from document 10, card U1; Semrush export date not stated in document 10, which only cites the "Plan SEO" of 4 December as its data source)
 - Secondary keywords (copied from document 10, card U1; base not stated in the card except for "data roaming"; export date not stated in document 10) :
@@ -38,12 +38,12 @@
   - Suggested destination: Turkey (pilot group, outside the EU for UK carriers, validated BleuSIM prices, consistent with R3). Optionally a second, EU row to show that UK carriers' EU charges and US carriers' passes differ.
   - Plus the "4 options" table (carrier pass, local SIM, travel eSIM, Wi-Fi) with cost / simplicity columns (card U1); costs in it follow the same sourcing rule.
 - Required outbound links (card U1: U2, U3, R0, R1, R2, U6) — none of these articles is published today; the renderer shows a link to an unpublished page as plain text until it is published :
-  - U2 — /travel-guides/esim/is-my-phone-esim-compatible/ (not published yet)
-  - U3 — /travel-guides/esim/how-to-activate-esim/ (not published yet)
-  - R0 — /travel-guides/roaming/uk-roaming-costs/ (not published yet; data file content/data/uk-roaming-costs.yaml has no rows)
-  - R1 — /travel-guides/roaming/ee-roaming-charges/ (not published yet)
-  - R2 — /travel-guides/roaming/vodafone-roaming-charges/ (not published yet)
-  - U6 — /travel-guides/tips/best-esim-for-international-travel/ (not published yet; wave 6, waits for regional plans)
+  - U2 — /blog/esim/is-my-phone-esim-compatible/ (not published yet)
+  - U3 — /blog/esim/how-to-activate-esim/ (not published yet)
+  - R0 — /blog/roaming/uk-roaming-costs/ (not published yet; data file content/data/uk-roaming-costs.yaml has no rows)
+  - R1 — /blog/roaming/ee-roaming-charges/ (not published yet)
+  - R2 — /blog/roaming/vodafone-roaming-charges/ (not published yet)
+  - U6 — /blog/tips/best-esim-for-international-travel/ (not published yet; wave 6, waits for regional plans)
   - Sales page reached by the product box and the PlanPrice link: /esim/turkey/ (exists). Other existing sales pages that may be named: /esim/morocco/, /esim/egypt/ (exist, validated prices).
   - No pillar link is required (universal guide, no country).
 - Existing pages that must link to this article (3 at least) : document 10 lists U1 in the "Liens vers" of U6, R0, R1, R2, R3, R4 and of the 5 country pillars TR-P, MA-P, EG-P, JP-P, CN-P (T13: automatic link "What is data roaming?" from every pillar). None of these pages exists today, so the requirement of 3 existing linking pages is NOT met at publication time. Proposal for Badr to decide (not in document 10): add a link to U1 from the existing sales pages /esim/turkey/, /esim/morocco/ and /esim/egypt/ (e.g. in the "Before you buy" block), or publish U1 together with R1/R3/TR-P in wave 2.

@@ -18,7 +18,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
       links: FOOTER_ISO.map((iso) => COUNTRIES.find((c) => c.iso2 === iso)).filter((c) => !!c).map((c) => [c.names[lang], L(`/esim/${slugOf(c)}`)] as [string, string]),
     },
     // Travel Guides and the trust pages are English only (SEO mission T4, T12): every language links to them.
-    { title: t.footerCompany, links: [[t.footerAbout, "/about/"], [t.footerGuides, "/travel-guides/"], [t.footerEditorial, "/editorial-policy/"], [t.footerHowWeTest, "/how-we-test/"], [t.navExplore, L("/explore")], [d.common.myEsims, "/account/"]] },
+    { title: t.footerCompany, links: [[t.footerAbout, "/about/"], [t.footerGuides, "/blog/"], [t.footerEditorial, "/editorial-policy/"], [t.footerHowWeTest, "/how-we-test/"], [t.navExplore, L("/explore")], [d.common.myEsims, "/account/"]] },
     { title: t.footerEsim, links: [[t.footerAll, L("/destinations")], [t.footerWhat, `${home}#what`], [t.footerRegional, L("/esim/region/europe")], [t.footerGlobal, L("/esim/global")]] },
     { title: t.footerHelp, links: [[d.support.title, L("/support")], [t.footerFaq, `${home}#faq`], [t.privacy, L("/privacy")], [t.terms, L("/terms")], [t.cookies, L("/cookies")]] },
   ];

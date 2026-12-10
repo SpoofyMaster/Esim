@@ -65,7 +65,7 @@ priority: P1
 status: published
 ---
 
-Getting online in Turkey comes down to four options: roaming on your UK plan, a local tourist SIM, a travel eSIM, or Wi-Fi. This guide compares them with the price of each, the date it was read and a link to the official page, then covers the networks, 5G, the IMEI registration rules for phones brought from abroad, and where to find free Wi-Fi. If roaming itself is new to you, start with [what data roaming is and how it is billed](/travel-guides/roaming/what-is-data-roaming/).
+Getting online in Turkey comes down to four options: roaming on your UK plan, a local tourist SIM, a travel eSIM, or Wi-Fi. This guide compares them with the price of each, the date it was read and a link to the official page, then covers the networks, 5G, the IMEI registration rules for phones brought from abroad, and where to find free Wi-Fi. If roaming itself is new to you, start with [what data roaming is and how it is billed](/blog/roaming/what-is-data-roaming/).
 
 ## What are the ways to get internet in Turkey?
 
@@ -76,7 +76,7 @@ Getting online in Turkey comes down to four options: roaming on your UK plan, a 
 | Travel eSIM | BleuSIM 10 GB for 30 days: <PlanPrice country="turkey" plan="10gb" /> | Installed before you leave, on a phone that supports eSIM; your UK SIM stays in place |
 | Wi-Fi only | Free at Istanbul Airport [12] | No mobile data away from Wi-Fi |
 
-Turkish lira prices change often; every figure above was read on 8 December 2026. To buy a plan, see [BleuSIM's Turkey eSIM plans](/esim/turkey/); to compare eSIM providers, see [the best eSIM for Turkey](/travel-guides/turkey/best-esim-for-turkey/).
+Turkish lira prices change often; every figure above was read on 8 December 2026. To buy a plan, see [BleuSIM's Turkey eSIM plans](/esim/turkey/); to compare eSIM providers, see [the best eSIM for Turkey](/blog/turkey/best-esim-for-turkey/).
 
 ## Which mobile networks are there in Turkey, and is there 5G?
 
@@ -108,7 +108,7 @@ Your phone will roam on a Turkish network if roaming is on, but Turkey is outsid
 - **O2:** Turkey is included in the O2 Travel Bolt On, at £7 a day, charged only on days you use your phone abroad; there is no fixed data allowance and speed is limited to 2Mbps [6].
 - **Three:** Turkey is in Go Roam Around the World Extra [13]. The daily charge is £8 if you joined or upgraded on or after 18 December 2025, and £7 if you joined between 1 October 2021 and 17 December 2025 [7].
 - **Vodafone UK:** Turkey is one of the 84 Global Roam destinations included on Xtra Global Roam plans [8]. On other plans, check Vodafone's roaming charge checker for your daily rate [8].
-- **EE and Sky:** EE's Turkey roaming pass is in the 10-day cost table of [our data roaming explainer](/travel-guides/roaming/what-is-data-roaming/); for Sky, check Sky's own roaming page.
+- **EE and Sky:** EE's Turkey roaming pass is in the 10-day cost table of [our data roaming explainer](/blog/roaming/what-is-data-roaming/); for Sky, check Sky's own roaming page.
 
 If your plan already includes Turkey, as Vodafone's Xtra Global Roam plans do [8], you do not need anything else.
 
@@ -118,7 +118,7 @@ For US visitors: Verizon lists Turkey as a TravelPass country at $12 a day [9], 
 
 Not for a normal holiday. BTK, Turkey's telecoms regulator, says on its consumer page [5], and its device registration site MCKS [14] agrees, that a phone brought from abroad can be used for 120 days from the date of entry without registration. The two pages differ on the deadline: BTK says an unregistered phone is cut off after 120 days [5], MCKS after 365 days [14]. If you are staying for months rather than weeks, check MCKS before you go.
 
-Visitors who stay longer register the phone and pay a fee: 54,258 TL in 2026, according to Turkey's Ministry of Trade [15]. The amount is revised each year. Foreign nationals without a Turkish foreigner ID number apply at an operator's subscriber registration centre [5]. BTK's pages do not cover foreign roaming lines [5] [14]. More detail is in [our comparison of eSIM plans for Turkey](/travel-guides/turkey/best-esim-for-turkey/).
+Visitors who stay longer register the phone and pay a fee: 54,258 TL in 2026, according to Turkey's Ministry of Trade [15]. The amount is revised each year. Foreign nationals without a Turkish foreigner ID number apply at an operator's subscriber registration centre [5]. BTK's pages do not cover foreign roaming lines [5] [14]. More detail is in [our comparison of eSIM plans for Turkey](/blog/turkey/best-esim-for-turkey/).
 
 ## Is there free Wi-Fi in Turkey?
 
@@ -133,13 +133,13 @@ There is no single answer; it depends on what your UK plan already includes and 
 - **Your plan includes Turkey** (for example a Vodafone Xtra Global Roam plan [8]): use it, there is nothing to buy.
 - **A short trip and light use:** a daily roaming charge can be simple, but multiply it by the days you will use your phone; at £7 a day, O2's bolt-on is £70 for 10 days [6].
 - **A longer stay or heavy use, and you want a Turkish number:** a local tourist SIM [2] [4].
-- **You want data set up before you land and your UK SIM left in place:** a travel eSIM. BleuSIM's Turkey plans run 30 days: 3 GB <PlanPrice country="turkey" plan="3gb" />, 10 GB <PlanPrice country="turkey" plan="10gb" />, 20 GB <PlanPrice country="turkey" plan="20gb" />. The unlimited 7-day plan gives 2 GB a day at full speed, then 500 kbps for the rest of the day: <PlanPrice country="turkey" plan="unlimited-7d" />. [Check first that your phone supports eSIM](/travel-guides/esim/is-my-phone-esim-compatible/), and [turn data roaming on for the eSIM line](/travel-guides/esim/how-to-activate-esim/).
+- **You want data set up before you land and your UK SIM left in place:** a travel eSIM. BleuSIM's Turkey plans run 30 days: 3 GB <PlanPrice country="turkey" plan="3gb" />, 10 GB <PlanPrice country="turkey" plan="10gb" />, 20 GB <PlanPrice country="turkey" plan="20gb" />. The unlimited 7-day plan gives 2 GB a day at full speed, then 500 kbps for the rest of the day: <PlanPrice country="turkey" plan="unlimited-7d" />. [Check first that your phone supports eSIM](/blog/esim/is-my-phone-esim-compatible/), and [turn data roaming on for the eSIM line](/blog/esim/how-to-activate-esim/).
 
 ## Planning the rest of your trip
 
-- [Turkey travel tips for first-timers](/travel-guides/turkey/turkey-travel-tips/)
-- [Best time to visit Turkey](/travel-guides/turkey/best-time-to-visit-turkey/)
-- [Istanbulkart: fares, top-ups and how to use it](/travel-guides/turkey/istanbulkart/)
-- [Best eSIM for Turkey](/travel-guides/turkey/best-esim-for-turkey/)
+- [Turkey travel tips for first-timers](/blog/turkey/turkey-travel-tips/)
+- [Best time to visit Turkey](/blog/turkey/best-time-to-visit-turkey/)
+- [Istanbulkart: fares, top-ups and how to use it](/blog/turkey/istanbulkart/)
+- [Best eSIM for Turkey](/blog/turkey/best-esim-for-turkey/)
 
 Prices for roaming and local SIMs change often. Every figure in this guide carries the date it was read and a link to the official page.

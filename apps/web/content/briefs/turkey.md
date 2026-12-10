@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 2, card TR-P; document 09, T11 (pillar template) and T13; content/keyword-map.csv; packages/catalog/src/price-list.json (destination TR). -->
 # Brief — Staying connected in Turkey: the complete guide
-- Code (document 10) / address : TR-P (country pillar) / /travel-guides/turkey/
+- Code (document 10) / address : TR-P (country pillar) / /blog/turkey/
 - Category / country / market : destinations / turkey / uk (UK first; US roaming costs also shown in the facts table, document 09 T11 pillar template)
 - Primary keyword (volume, KD, base, date) : PROPOSED, to be confirmed by Badr: **internet in turkey** — volume UNKNOWN, KD UNKNOWN (document 10 card TR-P: "à relever dans Semrush (pistes : internet in turkey, turkey sim card for tourists) [INCONNU]"; no Semrush export provided; not estimated). Base to pull: UK (market), and US for reference.
   - Why this one: it is the first lead named by document 10, it matches the pillar's question ("how do I get internet in Turkey", all options), and it is not used by any page in content/keyword-map.csv.
@@ -32,9 +32,9 @@
 - BleuSIM's own contribution (what competitors don't have) : (1) the facts table of the country (operators, 4G/5G, local SIM price, UK and US roaming cost), each row with its source and date (document 09 T11 pillar template); (2) the local carrier and data exit country of the BleuSIM eSIM (from the price list, confirmed by Badr); (3) the full list of Turkey guides grouped by theme (generated automatically from published articles).
 - Required outbound links (card TR-P: all TR articles, TR-V, R3, U1) :
   - TR-V — /esim/turkey/ (exists): product box (`product: { country: turkey, highlightPlan: 10gb }`) and in the "options" section.
-  - U1 — /travel-guides/roaming/what-is-data-roaming/ (status review, not published; T13: automatic link from every pillar).
-  - R3 — /travel-guides/roaming/uk-phone-in-turkey/ (not published yet; wave 2) in the roaming row.
-  - All TR articles: the list is generated automatically from published articles (T13). In the body, link at least: TR-02 /travel-guides/turkey/best-esim-for-turkey/, TR-03 /travel-guides/turkey/turkey-travel-tips/, TR-04 /travel-guides/turkey/best-time-to-visit-turkey/, TR-05 /travel-guides/turkey/istanbulkart/ (briefs written 08/12/2026, not published); TR-06 to TR-12 (not briefed, wave 5–6) appear in the list once published.
+  - U1 — /blog/roaming/what-is-data-roaming/ (status review, not published; T13: automatic link from every pillar).
+  - R3 — /blog/roaming/uk-phone-in-turkey/ (not published yet; wave 2) in the roaming row.
+  - All TR articles: the list is generated automatically from published articles (T13). In the body, link at least: TR-02 /blog/turkey/best-esim-for-turkey/, TR-03 /blog/turkey/turkey-travel-tips/, TR-04 /blog/turkey/best-time-to-visit-turkey/, TR-05 /blog/turkey/istanbulkart/ (briefs written 08/12/2026, not published); TR-06 to TR-12 (not briefed, wave 5–6) appear in the list once published.
   - Not linked: TR-07 visa and TR-09 safety until published (renderer shows plain text anyway).
 - Existing pages that must link to this article (3 at least) :
   - /esim/turkey/ (exists): links to the pillar automatically once it is published (components/DestinationPage.tsx, `pillarOf`).

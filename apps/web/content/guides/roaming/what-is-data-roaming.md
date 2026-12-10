@@ -102,7 +102,7 @@ Since Brexit, surcharge-free roaming in the EU and EEA is no longer assured for 
 
 **If your plan already includes Europe, you do not need to pay anything extra.** O2 includes the EU up to its 25GB limit [2], EE customers on handset and SIM plans launched before 7 July 2021 use their allowance at no extra cost [1], and Vodafone plans bought before 11 August 2021 include Zone B up to 25GB [5]. Check your plan first: a travel eSIM makes no sense for a destination your plan already covers.
 
-For a country-by-country view, see [UK roaming costs by destination](/travel-guides/roaming/uk-roaming-costs/), and the full grids in [EE roaming charges](/travel-guides/roaming/ee-roaming-charges/) and [Vodafone roaming charges](/travel-guides/roaming/vodafone-roaming-charges/).
+For a country-by-country view, see [UK roaming costs by destination](/blog/roaming/uk-roaming-costs/), and the full grids in [EE roaming charges](/blog/roaming/ee-roaming-charges/) and [Vodafone roaming charges](/blog/roaming/vodafone-roaming-charges/).
 
 ## What do US carriers charge abroad?
 
@@ -138,7 +138,7 @@ There are four options. None is right for everyone: it depends on what your plan
 | Travel eSIM | One price for a set amount of data and days | Installed before you leave, on a phone that supports eSIM; your home SIM stays in place |
 | Wi-Fi only | Free or charged by the Wi-Fi provider [1] | No mobile data outside Wi-Fi; set Data Roaming off on every line |
 
-Before buying an eSIM, check [whether your phone is eSIM compatible](/travel-guides/esim/is-my-phone-esim-compatible/), then follow [how to activate an eSIM](/travel-guides/esim/how-to-activate-esim/). To compare providers, see [the best eSIM for international travel](/travel-guides/tips/best-esim-for-international-travel/).
+Before buying an eSIM, check [whether your phone is eSIM compatible](/blog/esim/is-my-phone-esim-compatible/), then follow [how to activate an eSIM](/blog/esim/how-to-activate-esim/). To compare providers, see [the best eSIM for international travel](/blog/tips/best-esim-for-international-travel/).
 
 ## How do I turn off data roaming on iPhone?
 

@@ -37,7 +37,7 @@ export function pageExists(href: string) {
   const path = href.split(/[?#]/)[0]!.replace(/\/?$/, "/");
   if (/^\/esim\/([a-z0-9-]+)\/$/.test(path)) return salesSlugs.has(path.split("/")[2]!) || path === "/esim/global/";
   if (path.startsWith("/esim/region/")) return true;
-  if (path.startsWith("/travel-guides/")) return path === "/travel-guides/" || ["esim", "roaming", "tips"].some((c) => path === `/travel-guides/${c}/`) || visibleDocs().some((d) => d.url === path);
+  if (path.startsWith("/blog/")) return path === "/blog/" || ["esim", "roaming", "tips"].some((c) => path === `/blog/${c}/`) || visibleDocs().some((d) => d.url === path);
   return ["/", "/destinations/", "/explore/", "/about/", "/editorial-policy/", "/how-we-test/", "/how-we-test/results/", "/privacy/", "/terms/", "/cookies/"].includes(path) || path.startsWith("/about/authors/");
 }
 
@@ -88,7 +88,7 @@ export function inboundLinks(pool = visibleDocs()): Map<string, number> {
   }
   for (const s of salesSlugs) for (const t of travelTips(s)) bump(t.url, `/esim/${s}/`);
   // Section pages and the magazine home list every article.
-  for (const d of pool) bump(d.url, "/travel-guides/");
+  for (const d of pool) bump(d.url, "/blog/");
   return count;
 }
 

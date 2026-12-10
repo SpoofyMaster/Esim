@@ -206,7 +206,7 @@ const de: Dict = {
     navHelp: "Hilfe",
     menu: "Menü",
     searchDestinations: "Reiseziel finden",
-    footerGuides: "Reiseratgeber (auf Englisch)",
+    footerGuides: "Blog (auf Englisch)",
     footerAbout: "Über BleuSIM",
     footerEditorial: "Redaktionelle Richtlinien (auf Englisch)",
     footerHowWeTest: "So testen wir (auf Englisch)",

@@ -6,8 +6,8 @@ import { planPriceLabel, resolvePlan } from "@/lib/content/render";
 import type { Frontmatter } from "@/lib/content/schema";
 
 export const SECTIONS = {
-  esim: { name: "eSIM guides", intro: "How eSIMs work, which phones support them and how to install one before a trip, step by step." },
-  roaming: { name: "Roaming & carriers", intro: "What UK and US carriers charge abroad, dated and sourced from their own price pages, and when an eSIM costs less." },
+  esim: { name: "eSIM basics", intro: "How eSIMs work, which phones support them and how to install one before a trip, step by step." },
+  roaming: { name: "Roaming & data", intro: "What UK and US carriers charge abroad, dated and sourced from their own price pages, and when an eSIM costs less." },
   tips: { name: "Travel tips", intro: "Practical advice that applies to every trip: choosing a plan, staying reachable and travelling with your phone." },
 } as const;
 export type SectionId = keyof typeof SECTIONS;
@@ -38,13 +38,14 @@ export function Breadcrumbs({ items }: { items: [string, string | null][] }) {
   );
 }
 
-export function AuthorLine({ fm }: { fm: Frontmatter }) {
+export function AuthorLine({ fm, minutes }: { fm: Frontmatter; minutes?: number }) {
   const a = authorById(fm.author);
   return (
     <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ice-600">
       <span>By {a?.confirmed ? <a href={`/about/authors/${a.id}/`} className="font-medium text-ice-900 hover:underline" rel="author">{a.name}</a> : <span className="font-medium text-ice-900">{a?.name ?? fm.author}</span>}</span>
       <span aria-hidden>·</span><span>Updated <time dateTime={fm.dateModified}>{fmtDate(fm.dateModified)}</time></span>
       <span aria-hidden>·</span><span>Facts checked <time dateTime={fm.factsVerifiedAt}>{fmtDate(fm.factsVerifiedAt)}</time></span>
+      {minutes ? <><span aria-hidden>·</span><span>{minutes} min read</span></> : null}
       <span className="basis-full text-xs text-ice-500">BleuSIM publishes this guide and sells travel eSIMs, including any BleuSIM plans shown here.</span>
     </p>
   );

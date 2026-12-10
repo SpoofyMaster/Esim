@@ -63,7 +63,7 @@ Activating a travel eSIM takes two moments: you install it at home, then you swi
 
 ## Before you start
 
-- **Check that your phone supports eSIM** and is not locked to your carrier: see [is my phone eSIM compatible?](/travel-guides/esim/is-my-phone-esim-compatible/). Apple lists iPhone XS, iPhone XS Max, iPhone XR or later [1].
+- **Check that your phone supports eSIM** and is not locked to your carrier: see [is my phone eSIM compatible?](/blog/esim/is-my-phone-esim-compatible/). Apple lists iPhone XS, iPhone XS Max, iPhone XR or later [1].
 - **Connect to Wi-Fi.** Apple asks you to connect your iPhone to a Wi-Fi network or hotspot [1]; Samsung asks for a Wi-Fi or mobile data connection [10].
 - **Have your QR code ready.** BleuSIM sends the QR code by email right after payment.
 - **Do not delete the eSIM while you still need the plan.** If you have already deleted it, email BleuSIM support at contact@bleusim.com.
@@ -118,7 +118,7 @@ Labels are as shown on Samsung's support pages, checked 8 December 2026. Samsung
 
 ## What do I do when I land?
 
-Two settings matter, and both are per line: the eSIM line is used for mobile data and has data roaming on; your home line has data roaming off, unless your home plan covers the destination. For what roaming on your home line can cost, see [what is data roaming?](/travel-guides/roaming/what-is-data-roaming/)
+Two settings matter, and both are per line: the eSIM line is used for mobile data and has data roaming on; your home line has data roaming off, unless your home plan covers the destination. For what roaming on your home line can cost, see [what is data roaming?](/blog/roaming/what-is-data-roaming/)
 
 On iOS 26 and later, Apple describes a travel eSIM flow on arrival: if you see a **Turn On Travel eSIM** notification, tap it, then choose **Travel eSIM Only** or **Travel eSIM and Current eSIM**; with both lines on, the travel eSIM is used for data [15]. Apple warns you might still incur roaming fees from your home eSIM [15], so check Data Roaming on your home line as in step 4 below.
 

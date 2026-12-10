@@ -50,7 +50,7 @@ priority: P1
 status: published
 ---
 
-The İstanbulkart is the reloadable card that pays for public transport in Istanbul: İETT buses, metro and other rail lines, the Tünel, the nostalgic tram and city ferries. This guide is part of our [Turkey travel guide](/travel-guides/turkey/). It covers what a ride costs, the tourist passes, contactless bank cards and how to top the card up. Every fare comes from the Istanbul Metropolitan Municipality (İBB) tariff valid from 20 July 2026 [2]. Fares change often, so each figure carries its date.
+The İstanbulkart is the reloadable card that pays for public transport in Istanbul: İETT buses, metro and other rail lines, the Tünel, the nostalgic tram and city ferries. This guide is part of our [Turkey travel guide](/blog/turkey/). It covers what a ride costs, the tourist passes, contactless bank cards and how to top the card up. Every fare comes from the Istanbul Metropolitan Municipality (İBB) tariff valid from 20 July 2026 [2]. Fares change often, so each figure carries its date.
 
 ## What is the İstanbulkart?
 
@@ -136,14 +136,14 @@ The tariff sets a 30-minute "repeat" rule: a discounted, pass or free card canno
 - **Halkalı–Istanbul Airport–Gayrettepe metro line:** TRY 37.40 for 1 to 3 stations and up to TRY 73.19 for 15 to 16 stations, full fare from 20 July 2026 [2].
 - **Sabiha Gökçen Airport:** E10 to Kadıköy costs TRY 92.40, E3 to 4. Levent TRY 138.60, SG-1 to Kadıköy TRY 300.30 and SG-2 to Taksim TRY 485.10 (from 20 July 2026) [2][3].
 
-For the wider picture of getting around the city, see our Istanbul travel guide and the guide to Uber in Istanbul (both coming soon), and our [first-timer tips for Turkey](/travel-guides/turkey/turkey-travel-tips/).
+For the wider picture of getting around the city, see our Istanbul travel guide and the guide to Uber in Istanbul (both coming soon), and our [first-timer tips for Turkey](/blog/turkey/turkey-travel-tips/).
 
 ## Before you land: mobile data for the app and maps
 
 Topping up in the app, checking routes and buying a QR ticket all need mobile data from the moment you arrive. If you plan to rely on the app, set up data before you fly:
 
-- [Install a travel eSIM at home, on Wi-Fi](/travel-guides/esim/how-to-activate-esim/), so it is ready when you land.
-- On arrival, turn data roaming **on for the eSIM line only**, and leave it off on your home SIM if your plan does not include Turkey. Our guide to [what data roaming is](/travel-guides/roaming/what-is-data-roaming/) explains the per-line setting.
+- [Install a travel eSIM at home, on Wi-Fi](/blog/esim/how-to-activate-esim/), so it is ready when you land.
+- On arrival, turn data roaming **on for the eSIM line only**, and leave it off on your home SIM if your plan does not include Turkey. Our guide to [what data roaming is](/blog/roaming/what-is-data-roaming/) explains the per-line setting.
 
 The plan shown below covers Turkey; its price comes from our price list.
 

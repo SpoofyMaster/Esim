@@ -1,6 +1,6 @@
 <!-- Brief written by editeur-seo on 08/12/2026 (production chain step 1, SEO mission T17). Source: document 10, section 2, card TR-04; content/keyword-map.csv; packages/catalog/src/price-list.json (destination TR). -->
 # Brief — Best time to visit Turkey (and Cappadocia)
-- Code (document 10) / address : TR-04 / /travel-guides/turkey/best-time-to-visit-turkey/
+- Code (document 10) / address : TR-04 / /blog/turkey/best-time-to-visit-turkey/
 - Category / country / market : destinations / turkey / uk
 - Primary keyword (volume, KD, base, date) : best time to visit turkey — US 2 900 / KD 26 (copied from document 10, card TR-04; base US only, although the market is UK: no UK figure in document 10; Semrush export date not stated, document 10 cites the "Plan SEO" of 4 December)
 - Secondary keywords (copied from document 10, card TR-04; base not stated) :
@@ -25,10 +25,10 @@
 - Field data needed (yes/no, which) : no. No "we visited in May" wording.
 - BleuSIM's own contribution (what competitors don't have) : (1) month-by-month table built from official climate data with the source and date; (2) the BleuSIM box matching plan to trip length (short break → 30-day GB plan; heavy use for a week → unlimited 7 days with its rule: 2 GB a day at full speed, then 500 kbps, from the price list).
 - Required outbound links (card TR-04: TR-P, TR-V, TR-11, TR-03) :
-  - TR-P — /travel-guides/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14).
+  - TR-P — /blog/turkey/ (not published yet; brief written 08/12/2026) — in the first 150 words (T13/T14).
   - TR-V — /esim/turkey/ (exists) — via the product box (`product: { country: turkey, highlightPlan: 10gb }`, or `unlimited-7d` if the box recommends it).
-  - TR-11 — /travel-guides/turkey/turkey-itinerary-7-days/ (not published yet; wave 5, no brief) — plain text until published.
-  - TR-03 — /travel-guides/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
+  - TR-11 — /blog/turkey/turkey-itinerary-7-days/ (not published yet; wave 5, no brief) — plain text until published.
+  - TR-03 — /blog/turkey/turkey-travel-tips/ (not published yet; brief written 08/12/2026)
 - Existing pages that must link to this article (3 at least) :
   - Document 10: only TR-03 and TR-11 link to TR-04, plus the pillar's automatic list (TR-P). None exists.
   - TR-04 is NOT in the sales page "Travel tips for Turkey" block (TR-02, TR-03, TR-05: lib/content/site.ts) and gets no automatic link from /esim/turkey/.

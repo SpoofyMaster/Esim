@@ -22,7 +22,7 @@ export const FieldTest = z.union([
 ]);
 
 export const Frontmatter = z.object({
-  /** "article" (the default), "pillar" (/travel-guides/<country>/) or "data" (a page of original, dated data). */
+  /** "article" (the default), "pillar" (/blog/<country>/) or "data" (a page of original, dated data). */
   type: z.enum(["article", "pillar", "data"]).default("article"),
   /** Code in the editorial map (documentation/seo/10), e.g. "U1", "TR-02". */
   code: z.string().regex(/^[A-Z0-9]{1,3}(-[A-Z0-9]{1,2})?$/).optional(),

@@ -1,6 +1,6 @@
 <!-- Brief template (SEO mission T17). Filled by editeur-seo in content/briefs/<slug>.md. Files starting with "_" are not briefs. -->
 # Brief — <title>
-- Code (document 10) / address : U1 / /travel-guides/roaming/what-is-data-roaming/
+- Code (document 10) / address : U1 / /blog/roaming/what-is-data-roaming/
 - Category / country / market : destinations / turkey / uk
 - Primary keyword (volume, KD, base, date) : best esim for turkey (2 400, 24, UK, 04/12/2026)
 - Secondary keywords :

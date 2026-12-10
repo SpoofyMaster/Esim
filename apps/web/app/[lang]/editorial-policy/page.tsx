@@ -9,7 +9,7 @@ import { absolute, robotsFor } from "@/lib/seo";
 type P = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = enOnly;
-const DESC = "How BleuSIM Travel Guides are chosen, written, fact-checked against official sources, reviewed by a person and kept up to date.";
+const DESC = "How BleuSIM Blog articles are chosen, written, fact-checked against official sources, reviewed by a person and kept up to date.";
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   if ((await params).lang !== "en") return {};
   return { title: "Editorial policy", description: DESC, alternates: { canonical: absolute("/editorial-policy/") }, robots: robotsFor("en", "/editorial-policy/") };
@@ -18,7 +18,7 @@ export default async function Page({ params }: P) {
   if ((await params).lang !== "en") notFound();
   return (
     <InfoPage title="Editorial policy" crumbs={[["Home", "/"], ["About", "/about/"], ["Editorial policy", null]]} graph={[{ "@type": "WebPage", name: "Editorial policy", description: DESC, url: absolute("/editorial-policy/"), publisher: { "@id": absolute("/").replace(/\/$/, "") + "/#organization" } }]}>
-      <p>{DESC} BleuSIM Travel Guides are published by BleuSIM, operated by {OPERATOR}.</p>
+      <p>{DESC} BleuSIM Blog articles are published by BleuSIM, operated by {OPERATOR}.</p>
       <h2>How we choose topics</h2>
       <p>We write about the questions travellers actually search for before and during a trip: how to get online in a country, what their own carrier charges abroad, how to install an eSIM, and the practical details around them (transport, money, visas, timing). Each guide answers one question, and no two guides target the same search.</p>
       <h2>How we check facts</h2>

@@ -25,8 +25,8 @@ export default async function Page({ params }: P) {
       <p>BleuSIM is operated by {OPERATOR}.</p>
       <h2>Contact and support</h2>
       {SUPPORT_EMAIL ? <p>Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p> : <p>Support contact details will be published here before launch.</p>}
-      <h2>Travel Guides</h2>
-      <p>Our <a href="/travel-guides/">Travel Guides</a> explain how to stay connected abroad. Read how we write and check them in our <a href="/editorial-policy/">editorial policy</a>, and how we measure networks on site in <a href="/how-we-test/">how we test</a>.</p>
+      <h2>Blog</h2>
+      <p>Our <a href="/blog/">blog</a> explain how to stay connected abroad. Read how we write and check them in our <a href="/editorial-policy/">editorial policy</a>, and how we measure networks on site in <a href="/how-we-test/">how we test</a>.</p>
       {people.length > 0 && <><h2>Our authors</h2><ul>{people.map((a) => <li key={a.id}><a href={`/about/authors/${a.id}/`}>{a.name}</a>, {a.role}</li>)}</ul></>}
     </InfoPage>
   );

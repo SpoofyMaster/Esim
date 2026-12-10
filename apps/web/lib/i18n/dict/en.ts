@@ -205,7 +205,7 @@ const en = {
     navHelp: "Help",
     menu: "Menu",
     searchDestinations: "Find a destination",
-    footerGuides: "Travel Guides",
+    footerGuides: "Blog",
     footerAbout: "About BleuSIM",
     footerEditorial: "Editorial policy",
     footerHowWeTest: "How we test",
