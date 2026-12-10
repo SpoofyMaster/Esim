@@ -5,6 +5,7 @@ import { isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { ContactForm } from "@/components/site/ContactForm";
 
 const EMAIL = "contact@bleusim.com";
 
@@ -37,20 +38,31 @@ export default async function Page({ params }: P) {
           </div>
         </section>
 
-        <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-3 md:px-8">
-          <section id="contact" aria-labelledby="contact-h" className="scroll-mt-28 rounded-3xl bg-[linear-gradient(135deg,#0057FF_0%,#2F7BFF_55%,#39C6FF_100%)] p-7 text-white">
-            <h2 id="contact-h" className="font-display text-2xl font-semibold tracking-tight">{t.contactTitle}</h2>
-            <p className="mt-3 leading-relaxed text-white/85">{t.contactBody}</p>
-            <a href={`mailto:${EMAIL}`} className="mt-5 inline-flex rounded-full bg-white px-5 py-3 font-semibold text-blue-700 transition hover:bg-ice-50" dir="ltr">{EMAIL}</a>
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <section id="contact-form" aria-labelledby="form-h" className="scroll-mt-28 rounded-3xl border border-ice-200 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(3,12,36,0.35)] md:p-9">
+            <h2 id="form-h" className="font-display text-[32px] font-semibold tracking-[-0.02em] text-ice-900 md:text-[40px]">{t.formTitle}</h2>
+            <p className="mt-2 mb-7 text-ice-600">{t.formIntro}</p>
+            <ContactForm t={t} lang={lang} />
           </section>
-          <section id="install" aria-labelledby="install-h" className="scroll-mt-28 rounded-3xl border border-ice-200 bg-white p-7">
-            <h2 id="install-h" className="font-display text-2xl font-semibold tracking-tight text-ice-900">{t.installTitle}</h2>
-            <p className="mt-3 leading-relaxed text-ice-600">{t.installBody}</p>
-          </section>
-          <section id="account" aria-labelledby="account-h" className="scroll-mt-28 rounded-3xl border border-ice-200 bg-white p-7">
-            <h2 id="account-h" className="font-display text-2xl font-semibold tracking-tight text-ice-900">{t.accountTitle}</h2>
-            <p className="mt-3 leading-relaxed text-ice-600">{t.accountBody}</p>
-          </section>
+          <div className="flex flex-col gap-5">
+            <section id="contact" aria-labelledby="contact-h" className="relative scroll-mt-28 overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#0057FF_0%,#2F7BFF_55%,#39C6FF_100%)] p-7 text-white">
+              <svg aria-hidden viewBox="0 0 400 200" className="pointer-events-none absolute inset-0 h-full w-full opacity-25" preserveAspectRatio="none"><ellipse cx="320" cy="230" rx="300" ry="120" fill="none" stroke="white" strokeWidth="1.5" /><circle cx="352" cy="48" r="6" fill="#FF3D9A" /></svg>
+              <h2 id="contact-h" className="relative font-display text-2xl font-semibold tracking-tight">{t.contactTitle}</h2>
+              <p className="relative mt-3 leading-relaxed text-white/85">{t.contactBody}</p>
+              <a href={`mailto:${EMAIL}`} className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-blue-700 transition hover:bg-ice-50" dir="ltr">
+                <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" /><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+                {EMAIL}
+              </a>
+            </section>
+            <section id="install" aria-labelledby="install-h" className="scroll-mt-28 rounded-3xl border border-ice-200 bg-white p-7">
+              <h2 id="install-h" className="font-display text-xl font-semibold tracking-tight text-ice-900">{t.installTitle}</h2>
+              <p className="mt-3 leading-relaxed text-ice-600">{t.installBody}</p>
+            </section>
+            <section id="account" aria-labelledby="account-h" className="scroll-mt-28 rounded-3xl border border-ice-200 bg-white p-7">
+              <h2 id="account-h" className="font-display text-xl font-semibold tracking-tight text-ice-900">{t.accountTitle}</h2>
+              <p className="mt-3 leading-relaxed text-ice-600">{t.accountBody}</p>
+            </section>
+          </div>
         </div>
 
         <section id="faq" aria-labelledby="faq-h" className="scroll-mt-28">
