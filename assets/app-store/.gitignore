@@ -1,2 +1,5 @@
 video/
 compose/.render.html
+compose/.frames/
+compose/.header-video.html
+final/v2/.still-*
