@@ -80,3 +80,5 @@ CN-09,article,Alipay and WeChat Pay for foreigners: set them up before you go,/b
 CN-10,article,China travel tips for first-timers,/blog/china/china-travel-tips/,china travel tips,,P2,5,us,CN-P; CN-V; CN-04; CN-05; CN-09,
 CN-11,article,Beijing travel guide · Shanghai travel guide,/blog/china/beijing/,beijing,,P3,6,us,CN-P; CN-V; CN-08,
 CN-12,article,Beijing travel guide · Shanghai travel guide,/blog/china/shanghai/,shanghai,,P3,6,us,CN-P; CN-V; CN-08,
+T1,article,How much data do I need for a trip?,/blog/tips/how-much-data-do-i-need/,how much data do i need for travel,how much data do i need; how much data do i need for a week; travel data usage,P2,,both,T2; U1; U2; U3,
+T2,article,Can I use a hotspot with a travel eSIM?,/blog/tips/use-hotspot-abroad/,travel esim hotspot,can i use hotspot with esim; personal hotspot abroad; tethering with esim,P2,,both,T1; U1; U2; U3,BleuSIM hotspot rules per plan not confirmed: article tells readers to check plan details or /support/
