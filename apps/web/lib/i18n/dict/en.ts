@@ -302,6 +302,17 @@ const en = {
     ctaBody: "Find your destination and get connected before you board.",
     ctaButton: "Find your eSIM",
   },
+  support: {
+    title: "Help & support",
+    description: "Get help with your BleuSIM eSIM: answers to common questions, installing your eSIM, your account and how to contact our team.",
+    intro: "Answers to the most common questions, and how to reach our team when you need more help.",
+    contactTitle: "Contact us",
+    contactBody: "Email our team. If your question is about an order, include your order number.",
+    installTitle: "Installing your eSIM",
+    installBody: "Open My eSIMs in the BleuSIM app or on bleusim.com, choose your plan and open its install details. On iPhone you can install in one tap, or scan the QR code from another screen.",
+    accountTitle: "Your account",
+    accountBody: "To delete your account in the app, open Profile and tap Delete account. You can also email us to ask for it.",
+  },
   legal: {
     lastUpdated: "Last updated: {date}",
     englishOnly: "This document is currently available in English only.",

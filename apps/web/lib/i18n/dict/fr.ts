@@ -303,6 +303,17 @@ const fr: Dict = {
     ctaBody: "Trouvez votre destination et connectez-vous avant d’embarquer.",
     ctaButton: "Trouver mon eSIM",
   },
+  support: {
+    title: "Aide et assistance",
+    description: "Obtenez de l’aide pour votre eSIM BleuSIM : réponses aux questions fréquentes, installation, compte et comment contacter notre équipe.",
+    intro: "Les réponses aux questions les plus fréquentes, et comment joindre notre équipe si vous avez besoin de plus d’aide.",
+    contactTitle: "Nous contacter",
+    contactBody: "Écrivez à notre équipe. Si votre question concerne une commande, indiquez votre numéro de commande.",
+    installTitle: "Installer votre eSIM",
+    installBody: "Ouvrez Mes eSIM dans l’app BleuSIM ou sur bleusim.com, choisissez votre forfait et ouvrez ses détails d’installation. Sur iPhone, vous pouvez l’installer en un geste, ou scanner le QR code depuis un autre écran.",
+    accountTitle: "Votre compte",
+    accountBody: "Pour supprimer votre compte dans l’app, ouvrez Profil et touchez Supprimer le compte. Vous pouvez aussi nous le demander par e-mail.",
+  },
   legal: {
     lastUpdated: "Dernière mise à jour : {date}",
     englishOnly: "Ce document est pour l’instant disponible en anglais uniquement.",

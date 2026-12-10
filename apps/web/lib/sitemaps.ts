@@ -62,7 +62,7 @@ export function pageEntries(): Entry[] {
     ...p("/", "components/home", DICTS, PRICES),
     ...p("/destinations/", "app/[lang]/destinations", PRICES),
     ...p("/explore/", "app/[lang]/explore", "components/Explorer.tsx"),
-    ...p("/privacy/", "lib/legal.ts"), ...p("/terms/", "lib/legal.ts"), ...p("/cookies/", "lib/legal.ts"),
+    ...p("/support/", "app/[lang]/support", DICTS), ...p("/privacy/", "lib/legal.ts"), ...p("/terms/", "lib/legal.ts"), ...p("/cookies/", "lib/legal.ts"),
     // English-only trust pages (T12).
     { url: absolute("/about/"), lastmod: lastChanged("app/[lang]/about/page.tsx", "lib/brand.ts") },
     { url: absolute("/editorial-policy/"), lastmod: lastChanged("app/[lang]/editorial-policy") },

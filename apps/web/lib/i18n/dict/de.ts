@@ -303,6 +303,17 @@ const de: Dict = {
     ctaBody: "Finde dein Reiseziel und sei verbunden, bevor du einsteigst.",
     ctaButton: "Meine eSIM finden",
   },
+  support: {
+    title: "Hilfe und Support",
+    description: "Hilfe zu deiner BleuSIM eSIM: Antworten auf häufige Fragen, Installation, dein Konto und wie du unser Team erreichst.",
+    intro: "Antworten auf die häufigsten Fragen und wie du unser Team erreichst, wenn du mehr Hilfe brauchst.",
+    contactTitle: "Kontakt",
+    contactBody: "Schreib unserem Team. Wenn es um eine Bestellung geht, gib bitte deine Bestellnummer an.",
+    installTitle: "Deine eSIM installieren",
+    installBody: "Öffne Meine eSIMs in der BleuSIM App oder auf bleusim.com, wähle deinen Tarif und öffne die Installationsdetails. Auf dem iPhone installierst du sie mit einem Tippen oder scannst den QR-Code von einem anderen Bildschirm.",
+    accountTitle: "Dein Konto",
+    accountBody: "Um dein Konto in der App zu löschen, öffne Profil und tippe auf Konto löschen. Du kannst uns auch per E-Mail darum bitten.",
+  },
   legal: {
     lastUpdated: "Zuletzt aktualisiert: {date}",
     englishOnly: "Dieses Dokument ist derzeit nur auf Englisch verfügbar.",
