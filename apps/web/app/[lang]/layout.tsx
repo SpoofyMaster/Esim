@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: t.meta.description,
     ...pageSeo(lang, "/"),
     openGraph: { siteName: "BleuSIM", type: "website", locale: lang },
-    icons: { icon: "/brand/favicon.svg" },
+    icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/icon-32.png", type: "image/png", sizes: "32x32" }, { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
   };
 }
 export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "BleuSIM", template: "%s · BleuSIM" },
   robots: { index: false, follow: false },
-  icons: { icon: "/brand/favicon.svg" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/icon-32.png", type: "image/png", sizes: "32x32" }, { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
 };
 export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
 
