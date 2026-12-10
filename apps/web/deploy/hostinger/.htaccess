@@ -55,7 +55,7 @@ RewriteRule ^ - [L]
 RewriteCond %{DOCUMENT_ROOT}/en/$1/index.html -f
 RewriteRule ^(.+?)/?$ /en/$1/index.html [L]
 
-# Caching: hashed build files and the Earth textures never change; pages always revalidate.
+# Caching: hashed build files and the Earth textures never change; pages, robots.txt, llms.txt and sitemaps always revalidate.
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -63,7 +63,7 @@ RewriteRule ^(.+?)/?$ /en/$1/index.html [L]
   <FilesMatch "\.(webp|jpg|png|svg|mp4|ktx2|bin|json)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|txt|xml)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
