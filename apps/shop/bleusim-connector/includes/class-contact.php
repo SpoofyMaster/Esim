@@ -7,7 +7,7 @@
  *        website = honeypot (must stay empty)
  *
  * The message goes by email to BLEUSIM_SUPPORT_EMAIL (else BLEUSIM_ALERT_EMAIL, else contact@bleusim.com) with
- * Reply-To set to the customer, so support answers from their normal inbox. Nothing is stored in the database;
+ * the customer's address in the subject and text (plus a ready-made reply link), so support answers from their inbox. Nothing is stored in the database;
  * an uploaded file is attached to the email and deleted straight after. Limited to 5 messages per hour per IP.
  */
 defined('ABSPATH') || exit;
@@ -98,7 +98,11 @@ class BleuSIM_Contact
 
         $to = defined('BLEUSIM_SUPPORT_EMAIL') ? BLEUSIM_SUPPORT_EMAIL : (defined('BLEUSIM_ALERT_EMAIL') ? BLEUSIM_ALERT_EMAIL : 'contact@bleusim.com');
         $topic = self::SUBJECT_LABELS[$subject];
-        $mail_subject = sprintf('[BleuSIM support] %s: %s', $topic, $name);
+        // The customer's address goes in the subject and text, not in a Reply-To header: the mail host silently
+        // drops messages from contact@bleusim.com whose Reply-To is an outside address such as Gmail (tested 10 Dec 2026).
+        // A mailto link with the subject filled in gives support a one-click reply instead.
+        $mail_subject = sprintf('[BleuSIM support] %s: %s (%s)', $topic, $name, $email);
+        $reply = 'mailto:' . $email . '?subject=' . rawurlencode('Re: ' . $topic . ' - BleuSIM');
         $body = implode("\n", [
             'New message from the contact form on bleusim.com/support.',
             '',
@@ -110,11 +114,13 @@ class BleuSIM_Contact
             '',
             $message,
             '',
-            '— Reply to this email to answer the customer.',
+            '— To answer, write to ' . $email . ' or open: ' . $reply,
         ]);
-        $headers = ['Reply-To: ' . $name . ' <' . $email . '>'];
-
+        $headers = ['From: BleuSIM Support <' . $to . '>'];
+        $sender = static function ($m) use ($to) { $m->Sender = $to; };
+        add_action('phpmailer_init', $sender);
         $sent = wp_mail($to, $mail_subject, $body, $headers, $attachments);
+        remove_action('phpmailer_init', $sender);
 
         foreach ($attachments as $path) {
             @unlink($path);
