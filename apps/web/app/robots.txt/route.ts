@@ -1,5 +1,5 @@
-// robots.txt. Closed ("Disallow: /") until the site opens on Badr's written go-ahead (SEO mission T18):
-// then SITE_INDEXABLE=true at build time serves deploy/seo/robots.open.txt (T6) instead.
+// robots.txt: deploy/seo/robots.open.txt (T6) since the site opened on 10 Dec 2026 (T18).
+// SITE_INDEXABLE=false at build time serves the closed version ("Disallow: /") instead.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SITE_OPEN, SITE_URL } from "@/lib/seo";
