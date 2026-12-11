@@ -17,9 +17,9 @@ export const categoryOf = (d: Doc): { name: string; href: string } =>
 const shortDate = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
 /** Branded stand-in when an article has no cover yet: navy, BleuSIM blue glow, orbit ring and pink dot. */
-function CoverArt({ d, className = "" }: { d: Doc; className?: string }) {
+function CoverArt({ d, className = "", eager = false }: { d: Doc; className?: string; eager?: boolean }) {
   const src = coverOf(d);
-  if (src) return <img src={src} alt="" loading="lazy" decoding="async" className={`size-full object-cover transition duration-500 group-hover:scale-[1.03] ${className}`} />;
+  if (src) return <img src={src} alt="" loading={eager ? "eager" : "lazy"} decoding="async" width={1600} height={900} className={`size-full object-cover transition duration-500 group-hover:scale-[1.03] ${className}`} />;
   return (
     <div aria-hidden className={`relative size-full overflow-hidden bg-space-900 ${className}`}>
       <div className="absolute -start-1/4 -top-1/3 size-[120%] rounded-full bg-[radial-gradient(circle,rgba(43,108,255,.55),transparent_60%)]" />
@@ -67,7 +67,7 @@ export function Featured({ d }: { d: Doc }) {
         <p className="mt-4 line-clamp-3 text-[17px] leading-relaxed text-ice-600">{d.fm.metaDescription}</p>
         <Meta d={d} />
       </div>
-      <div className="order-1 aspect-[16/10] overflow-hidden rounded-3xl bg-ice-100 shadow-[0_30px_60px_-30px_rgba(11,20,48,.45)] lg:order-2"><CoverArt d={d} /></div>
+      <div className="order-1 aspect-[16/10] overflow-hidden rounded-3xl bg-ice-100 shadow-[0_30px_60px_-30px_rgba(11,20,48,.45)] lg:order-2"><CoverArt d={d} eager /></div>
     </article>
   );
 }
