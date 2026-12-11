@@ -4,9 +4,9 @@ import { join } from "node:path";
 import { wordCount, type Doc } from "@/lib/content/load";
 import { countryName, fmtDate, SECTIONS } from "@/components/guides/GuideParts";
 
-/** Cover image of an article: public/blog/<slug>.webp when it exists. */
+/** Cover image of an article: public/media/blog/<slug>.webp when it exists. */
 export function coverOf(d: Doc): string | null {
-  const f = `/blog/${d.fm.slug}.webp`;
+  const f = `/media/blog/${d.fm.slug}.webp`;
   return existsSync(join(process.cwd(), "public", f)) ? f : null;
 }
 export const readMinutes = (d: Doc) => Math.max(2, Math.round(wordCount(d.body) / 220));
