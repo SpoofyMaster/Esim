@@ -8,7 +8,9 @@ import { AuthorBox, AuthorLine, Breadcrumbs, countryName, Faq, FieldTestBlock, f
 import { authorById, visibleDocs, type Doc } from "@/lib/content/load";
 import { dataFile, guidePage, guidePages, type RoamingRow } from "@/lib/content/pages";
 import { renderMarkdown } from "@/lib/content/render";
-import { pageExists, relatedDocs } from "@/lib/content/site";
+import { countryGuides, moreCountryGuides, pageExists, relatedDocs } from "@/lib/content/site";
+import { THEME_NAMES } from "@/lib/content/schema";
+import { planPriceLabel } from "@/lib/content/render";
 import { DESTINATION_IMAGES, src } from "@/lib/media";
 import { absolute, robotsFor, SITE_URL } from "@/lib/seo";
 import { slugOf } from "@/lib/slug";
@@ -22,6 +24,8 @@ export function generateStaticParams() {
 }
 
 const HOME: [string, string] = ["Home", "/"];
+/** "Türkiye travel guides: internet, eSIM and trip planning" (brief 14, B3). */
+const countryH1 = (c: string) => `${countryName(c)} travel guides: internet, eSIM and trip planning`;
 const GUIDES: [string, string] = ["Blog", "/blog/"];
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -43,11 +47,12 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     };
   }
   const { fm } = page.doc;
+  const cover = coverOf(page.doc);
   return {
-    title: fm.title, description: fm.metaDescription,
+    title: fm.type === "pillar" ? countryH1(fm.country!) : fm.title, description: fm.metaDescription,
     alternates: { canonical: absolute(page.doc.url) },
     robots: fm.status === "published" ? robotsFor("en", page.doc.url) : { index: false, follow: false },
-    openGraph: { type: "article", title: fm.title, description: fm.metaDescription, url: absolute(page.doc.url), publishedTime: fm.datePublished, modifiedTime: fm.dateModified },
+    openGraph: { type: "article", title: fm.title, description: fm.metaDescription, url: absolute(page.doc.url), publishedTime: fm.datePublished, modifiedTime: fm.dateModified, ...(cover ? { images: [{ url: absolute(cover.og), width: 1200, height: 630, alt: cover.alt }] } : {}) },
   };
 }
 
@@ -95,7 +100,7 @@ function ArticlePage({ doc }: { doc: Doc }) {
     {
       "@type": "BlogPosting", headline: fm.title, description: fm.metaDescription, inLanguage: "en", mainEntityOfPage: absolute(doc.url),
       author: personLd(fm.author), ...(fm.reviewedBy !== fm.author ? { reviewedBy: personLd(fm.reviewedBy) } : {}),
-      datePublished: fm.datePublished, dateModified: fm.dateModified, image: cover ? SITE_URL + cover : imageOf(fm.country ?? fm.product?.country),
+      datePublished: fm.datePublished, dateModified: fm.dateModified, image: cover ? SITE_URL + cover.src : imageOf(fm.country ?? fm.product?.country),
       publisher: organizationLd(),
     },
     ...faqLd(fm.faq),
@@ -105,11 +110,22 @@ function ArticlePage({ doc }: { doc: Doc }) {
       <Ld graph={graph} />
       <article>
         <Crumbs items={items} />
-        <div className="mt-6"><Tag d={doc} /></div>
+        {fm.country && fm.theme ? (
+          <p className="mt-6 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <a href={`/blog/${fm.country}/`} className="rounded-full bg-blue-500/10 px-2.5 py-1 text-blue-600 hover:bg-blue-500/15">{countryName(fm.country)}</a>
+            <span aria-hidden className="text-ice-400">›</span>
+            <a href={`/blog/${fm.country}/#${fm.theme}`} className="rounded-full bg-ice-100 px-2.5 py-1 text-ice-700 hover:bg-ice-200">{THEME_NAMES[fm.theme]}</a>
+          </p>
+        ) : <div className="mt-6"><Tag d={doc} /></div>}
         <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-[44px]">{fm.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-ice-600">{fm.metaDescription}</p>
         <AuthorLine fm={fm} minutes={readMinutes(doc)} />
-        {cover && <img src={cover} alt="" width={1600} height={900} fetchPriority="high" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(11,20,48,.45)]" />}
+        {cover && (
+          <figure className="mt-8">
+            <img src={cover.src} alt={cover.alt} width={1600} height={900} fetchPriority="high" className="aspect-[16/9] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(11,20,48,.45)]" />
+            {fm.images[0]?.caption && <figcaption className="mt-2 text-xs text-ice-500">{fm.images[0].caption}</figcaption>}
+          </figure>
+        )}
         <QuickAnswer text={fm.answer} />
         <KeyFacts fm={fm} />
         {r.words > 1200 && r.headings.length > 2 && <Toc headings={r.headings} />}
@@ -120,7 +136,13 @@ function ArticlePage({ doc }: { doc: Doc }) {
         <Sources sources={fm.sources} />
         <AuthorBox fm={fm} />
       </article>
-      {relatedDocs(doc).length > 0 && <section aria-labelledby="rel-h" className="mt-16"><h2 id="rel-h" className="mb-6 font-display text-2xl font-semibold">Keep reading</h2><CardGrid docs={relatedDocs(doc)} size="sm" /></section>}
+      {fm.country ? (
+        <section aria-labelledby="rel-h" className="mt-16">
+          <h2 id="rel-h" className="mb-6 font-display text-2xl font-semibold">More {countryName(fm.country)} guides</h2>
+          {moreCountryGuides(doc).length > 0 && <CardGrid docs={moreCountryGuides(doc)} size="sm" />}
+          <p className="mt-6"><a href={`/blog/${fm.country}/`} className="font-semibold text-blue-600 hover:underline">All {countryName(fm.country)} guides →</a></p>
+        </section>
+      ) : relatedDocs(doc).length > 0 && <section aria-labelledby="rel-h" className="mt-16"><h2 id="rel-h" className="mb-6 font-display text-2xl font-semibold">Keep reading</h2><CardGrid docs={relatedDocs(doc)} size="sm" /></section>}
       <EsimCta />
     </CommerceShell>
   );
@@ -130,25 +152,73 @@ function PillarPage({ doc }: { doc: Doc }) {
   const { fm } = doc;
   const r = renderMarkdown(doc.body, { exists: pageExists });
   const items = trail(doc);
-  const articles = visibleDocs().filter((d) => d.fm.country === fm.country && d.fm.type === "article");
-  const themes = new Map<string, Doc[]>();
-  for (const a of articles) themes.set(a.fm.theme ?? "Guides", [...(themes.get(a.fm.theme ?? "Guides") ?? []), a]);
+  const groups = countryGuides(fm.country!);
+  const all = groups.flatMap((g) => g.docs);
   const roaming = visibleDocs().find((d) => d.fm.slug === "what-is-data-roaming");
-  const graph = [crumb(items), { "@type": "CollectionPage", name: fm.title, description: fm.metaDescription, url: absolute(doc.url), inLanguage: "en", dateModified: fm.dateModified, hasPart: articles.map((a) => ({ "@type": "Article", headline: a.fm.title, url: absolute(a.url) })) }, ...faqLd(fm.faq)];
+  const price = planPriceLabel(fm.country!, fm.product?.highlightPlan ?? "10gb");
+  const cover = coverOf(doc);
+  const name = countryName(fm.country!);
+  const graph = [
+    crumb(items),
+    { "@type": "CollectionPage", name: countryH1(fm.country!), description: fm.metaDescription, url: absolute(doc.url), inLanguage: "en", dateModified: fm.dateModified, ...(cover ? { image: SITE_URL + cover.src } : {}),
+      mainEntity: { "@type": "ItemList", name: `${name} guides`, itemListElement: all.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(a.url), name: a.fm.title })) } },
+    ...faqLd(fm.faq),
+  ];
   return (
-    <CommerceShell lang="en">
+    <CommerceShell lang="en" wide>
       <Ld graph={graph} />
       <Crumbs items={items} />
-      <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight">{fm.title}</h1>
-      <AuthorLine fm={fm} />
-      <QuickAnswer text={fm.answer} />
-      <KeyFacts fm={fm} />
-      <div className="guide-prose mt-10" dangerouslySetInnerHTML={{ __html: r.html }} />
-      {roaming && <p className="mt-6 text-sm">New to roaming charges? Read <a href={roaming.url} className="text-blue-600 underline">{roaming.fm.title}</a>.</p>}
-      {[...themes.entries()].map(([theme, list]) => <section key={theme} className="mt-12" aria-label={theme}><h2 className="mb-6 font-display text-2xl font-semibold">{theme}</h2><CardGrid docs={list} size="sm" /></section>)}
-      <ProductBox country={fm.country!} highlightPlan={fm.product?.highlightPlan ?? "10gb"} />
-      <Faq faq={fm.faq} />
-      <Sources sources={fm.sources} />
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div>
+          <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-[44px]">{countryH1(fm.country!)}</h1>
+          <AuthorLine fm={fm} />
+          <QuickAnswer text={fm.answer} />
+        </div>
+        {cover && <figure><img src={cover.src} alt={cover.alt} width={1600} height={900} fetchPriority="high" className="aspect-[16/10] w-full rounded-3xl object-cover" />{fm.images[0]?.caption && <figcaption className="mt-2 text-xs text-ice-500">{fm.images[0].caption}</figcaption>}</figure>}
+      </div>
+
+      <ul aria-label={`${name} at a glance`} className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {fm.highlights.map((h) => (
+          <li key={h.label} className="rounded-2xl border border-ice-200 p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ice-500">{h.label}</p>
+            <p className="mt-1.5 font-medium text-ice-900">{h.value} <sup><a href={`#source-${h.source}`} aria-label={`Source ${h.source}`} className="text-blue-600">[{h.source}]</a></sup></p>
+          </li>
+        ))}
+        <li className="rounded-2xl bg-space-900 p-4 text-white">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-cyan-300">BleuSIM {fm.product?.highlightPlan === "10gb" || !fm.product ? "10 GB" : "eSIM"}</p>
+          <a href={price.href} className="mt-1.5 inline-block font-semibold text-white underline-offset-4 hover:underline">{price.validated ? `${price.text} · See plans` : "See plans"} →</a>
+        </li>
+      </ul>
+
+      <section aria-labelledby="guides-h" className="mt-14">
+        <h2 id="guides-h" className="font-display text-3xl font-semibold tracking-tight">Guides for {name}</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {groups.map((g) => (
+            <section key={g.theme} id={g.theme} aria-labelledby={`${g.theme}-h`} className="scroll-mt-24 rounded-3xl border border-ice-200 p-6">
+              <h3 id={`${g.theme}-h`} className="font-display text-xl font-semibold">{g.name}</h3>
+              <ul className="mt-4 space-y-4">
+                {g.docs.map((a) => (
+                  <li key={a.url}>
+                    <a href={a.url} className="font-medium text-ice-900 hover:text-blue-600 hover:underline">{a.fm.title}</a>
+                    <p className="mt-0.5 line-clamp-2 text-sm text-ice-600">{a.fm.metaDescription}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <article className="mx-auto mt-16 max-w-3xl border-t border-ice-200 pt-12">
+        <h2 className="font-display text-3xl font-semibold tracking-tight">{fm.title}</h2>
+        <KeyFacts fm={fm} />
+        <div className="guide-prose mt-10" dangerouslySetInnerHTML={{ __html: r.html.replace(/<(\/?)h3/g, "<$1h4").replace(/<(\/?)h2/g, "<$1h3") }} />
+        {roaming && <p className="mt-6 text-sm">New to roaming charges? Read <a href={roaming.url} className="text-blue-600 underline">{roaming.fm.title}</a>.</p>}
+        <ProductBox country={fm.country!} highlightPlan={fm.product?.highlightPlan ?? "10gb"} />
+        <Faq faq={fm.faq} />
+        <Sources sources={fm.sources} />
+      </article>
+      <EsimCta />
     </CommerceShell>
   );
 }

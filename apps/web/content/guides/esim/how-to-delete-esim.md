@@ -46,6 +46,8 @@ faq:
     a: "Apple says to erase the eSIM if you sell, trade in or give away your device, and that when you erase content and settings you can choose to erase the eSIM or keep it [1]."
 relatedSlugs: [how-to-activate-esim, esim-with-phone-number, is-my-phone-esim-compatible, what-is-data-roaming]
 priority: P3
+images:
+  - { file: "/media/blog/phone-settings-delete-esim.webp", alt: "Illustration: a hand holding a phone with settings open, next to delete and reinstall icons", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

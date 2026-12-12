@@ -59,6 +59,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [how-to-activate-esim, esim-vs-physical-sim, what-is-an-esim]
 priority: P1
+images:
+  - { file: "/media/blog/three-phones-esim-settings.webp", alt: "Illustration: three smartphones showing a settings list with the SIM option highlighted", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -165,3 +167,5 @@ If your phone shows an EID, is on its maker's list and is unlocked, it can take 
 The [Turkey eSIM plans page](/esim/turkey/) shows a plan and the compatibility reminder before you buy; the [Terms](/terms/) (section 4) set the same rule: the device must support eSIM and must not be locked to a carrier.
 
 Manufacturers add models at every launch. This list carries the date it was checked and a link to each maker's page; if your phone is newer than the date above, check the maker's page.
+
+New to all this? Start with [what an eSIM is and how it works](/blog/esim/what-is-an-esim/), or see [the differences between an eSIM and a SIM card](/blog/esim/esim-vs-physical-sim/). If you change phones later, our guide on [removing an eSIM from your phone](/blog/esim/how-to-delete-esim/) explains what happens to the profile.

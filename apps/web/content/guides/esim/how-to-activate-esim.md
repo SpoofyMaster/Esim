@@ -56,6 +56,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [is-my-phone-esim-compatible, how-to-delete-esim, what-is-data-roaming]
 priority: P1
+images:
+  - { file: "/media/blog/traveller-scanning-esim-qr-code-at-airport.webp", alt: "Illustration: a traveller at an airport window scans an eSIM QR code on his phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -156,3 +158,5 @@ Each check comes from Apple, Google or Samsung's support pages:
 5. **iPhone: check for a network provider settings update** in **Settings > General > About**, in the eSIM section; tap the version number next to Network Provider [5].
 
 If none of this works, contact your eSIM provider. Apple suggests noting the error message you see and having your IMEI or EID ready (**Settings > General > About**) [5].
+
+Related questions: if you are still deciding, see [how an eSIM compares with a physical SIM](/blog/esim/esim-vs-physical-sim/); if you want to keep your usual number while abroad, read [eSIM with a phone number: do you need one?](/blog/esim/esim-with-phone-number/); and once your trip is over, here is [how to delete an eSIM you no longer need](/blog/esim/how-to-delete-esim/).

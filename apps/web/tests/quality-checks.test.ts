@@ -29,12 +29,19 @@ describe("quality checks (T14)", () => {
     ["unlimited-rule", {}, `${BODY}\n\nThis plan gives unlimited data.`],
     ["cannibalisation", { primaryKeyword: "turkey esim" }],
     ["pillar-link", { category: "destinations", country: "turkey", slug: "istanbul-esim" }],
+    ["theme", { country: "turkey" }],
+    ["images", { images: [] }],
+    ["images", { images: [{ file: "/media/does-not-exist.webp", alt: "A missing image for the test", credit: "BleuSIM", license: "BleuSIM own work" }] }],
   ];
   for (const [rule, over, body] of cases) {
     it(`flags ${rule}`, () => expect(rules([doc(over, body)])).toContain(rule));
   }
   it("accepts a sourced operator price and a qualified unlimited", () => {
     expect(rules([doc({}, `${BODY}\n\nThe carrier charges £2.50 a day [1].\n\nUnlimited plans run at full speed, then speed is reduced after 2 GB per day [2].`)])).toEqual([]);
+  });
+  it("flags one fact with two values in the same country (brief 14, B8)", () => {
+    const fact = (value: string) => ({ country: "turkey", theme: "connected", keyFacts: [{ label: "Phone brought from abroad", value, source: 1 }] });
+    expect(rules([doc(fact("120 days")), doc({ ...fact("365 days"), slug: "roaming-explained", primaryKeyword: "other keyword" })])).toContain("fact-consistency");
   });
   it("flags the same keyword on two articles", () => {
     expect(rules([doc(), doc({ slug: "roaming-explained" })])).toContain("cannibalisation");

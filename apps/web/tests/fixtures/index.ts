@@ -25,5 +25,6 @@ export const validFrontmatter = () => ({
     { q: "Can I turn roaming off?", a: "Yes, in the phone's mobile data settings." },
     { q: "Does Wi-Fi count as roaming?", a: "No, Wi-Fi does not use the mobile network." },
   ],
+  images: [{ file: "/media/airport-window-traveller-4x5-640.webp", alt: "A traveller at an airport window (test fixture)", credit: "BleuSIM", license: "BleuSIM own work" }],
   status: "draft",
 });

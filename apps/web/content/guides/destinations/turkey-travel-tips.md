@@ -54,7 +54,10 @@ faq:
     a: "For an up-to-date answer, read the FCDO travel advice for Turkey, which is reviewed regularly; it was updated on 18 November 2026 [3]. It advises against all travel to within 10km of the border with Syria [3], and warns that street robbery and pickpocketing are common in Istanbul's major tourist areas [1]."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [istanbulkart, best-time-to-visit-turkey, best-esim-for-turkey]
+theme: ground
 priority: P1
+images:
+  - { file: "/media/blog/travellers-in-istanbul-bazaar-illustration.webp", alt: "Illustration: two travellers in a lantern-lit Istanbul bazaar with tip and checklist icons", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

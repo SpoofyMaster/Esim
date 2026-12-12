@@ -3,11 +3,11 @@
 //   pnpm links           inbound and outbound internal links, orphans (< 3 inbound), repeated anchors (T13)
 //   pnpm stale           articles to refresh: dateModified > 90 days, factsVerifiedAt > 120 days (T15)
 //   pnpm check:brand     the brand sentence is written the same way everywhere (T16)
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { allDocs } from "../lib/content/load";
 import { checkDocs, staleDocs } from "../lib/content/checks";
-import { checkContext, inboundLinks, linksIn } from "../lib/content/site";
+import { checkContext, coverageCsv, inboundLinks, keywordMap, linksIn, pageExists } from "../lib/content/site";
 import { BRAND_DESCRIPTION } from "../lib/brand";
 import en from "../lib/i18n/dict/en";
 
@@ -51,6 +51,37 @@ function links() {
   const repeated = [...perTarget].filter(([, as]) => as.length >= 3 && new Set(as).size === 1);
   console.log(`\nPages always linked with the same anchor (vary it): ${repeated.length ? "" : "none"}`);
   for (const [t, as] of repeated) console.log(`  ${t}: "${as[0]}" ×${as.length}`);
+
+  // Broken internal links and links to a non-final address (no trailing slash) (brief 14, B7).
+  const broken: string[] = []; const waiting: string[] = [];
+  for (const d of docs) for (const m of d.body.matchAll(/\]\((\/[^)\s]*)\)/g)) {
+    const href = m[1]!; const path = href.replace(/[?#].*$/, "");
+    if (!pageExists(path)) waiting.push(`${d.url} → ${href}`);
+    else if (!/\/$/.test(path) && !/\.[a-z0-9]+$/i.test(path)) broken.push(`${d.url} → ${href} (redirects: add the final slash)`);
+  }
+  console.log(`\nBroken or redirecting internal links: ${broken.length ? "" : "none"}`);
+  for (const b of broken) console.log(`  ${b}`);
+  console.log(`\nLinks to pages not published yet (shown as plain text until they are): ${waiting.length ? "" : "none"}`);
+  for (const w of waiting) console.log(`  ${w}`);
+
+  // Mandatory links from the editorial map's "links_to" column, for published articles whose targets are published.
+  const map = keywordMap();
+  const urlByCode = new Map(map.map((r) => [r.code, r.url]));
+  const live = new Set(docs.filter((d) => d.fm.status === "published").map((d) => d.url));
+  const missing: string[] = [];
+  for (const d of docs.filter((x) => x.fm.status === "published" && x.fm.code)) {
+    const row = map.find((r) => r.code === d.fm.code);
+    if (!row) continue;
+    const have = new Set(linksIn(d));
+    for (const code of row.links_to.split(/;\s*/).map((c) => c.trim()).filter((c) => /^[A-Z0-9]{1,3}(-[A-Z0-9]{1,2})?$/.test(c))) {
+      const u = urlByCode.get(code);
+      if (!u) continue;
+      const target = u.startsWith("/") ? u.replace(/\/?$/, "/") : null;
+      if (target && (live.has(target) || target.startsWith("/esim/")) && !have.has(target)) missing.push(`${d.url} (${d.fm.code}) → ${code} ${target}`);
+    }
+  }
+  console.log(`\nMandatory links missing (editorial map, links_to): ${missing.length ? "" : "none"}`);
+  for (const m of missing) console.log(`  ${m}`);
 }
 
 function stale() {
@@ -75,6 +106,12 @@ function brand() {
   else console.log(`OK: the brand sentence is identical everywhere:\n  "${BRAND_DESCRIPTION}"`);
 }
 
-const run: Record<string, () => void> = { check: contentCheck, links, stale, brand };
-if (!cmd || !run[cmd]) { console.log("usage: tsx scripts/seo.ts check|links|stale|brand"); process.exit(2); }
+function coverage() {
+  const f = join(process.cwd(), "content", "coverage.csv");
+  writeFileSync(f, coverageCsv());
+  console.log(`Wrote ${rel(f)}`);
+}
+
+const run: Record<string, () => void> = { check: contentCheck, links, stale, brand, coverage };
+if (!cmd || !run[cmd]) { console.log("usage: tsx scripts/seo.ts check|links|stale|brand|coverage"); process.exit(2); }
 run[cmd]!();

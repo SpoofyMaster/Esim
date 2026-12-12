@@ -1,24 +1,28 @@
-// The BleuSIM Blog home (replaces Travel Guides, 10 Dec 2026): featured story, popular and recent articles, then one
-// row per category. The articles are the same fact-checked content (SEO mission T10–T14).
+// BleuSIM travel guides home (brief 14, B2): choose a country first (Destination guides), then a topic, then the
+// latest guides. Only countries whose country page is published appear; articles outside the editorial map stay
+// online but are not promoted here.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CommerceShell } from "@/components/commerce/Shell";
 import { countryName, SECTIONS } from "@/components/guides/GuideParts";
-import { CardGrid, EsimCta, Featured, Row } from "@/components/blog/BlogParts";
+import { CardGrid, coverOf, EsimCta } from "@/components/blog/BlogParts";
 import { visibleDocs } from "@/lib/content/load";
 import { assertPublishable } from "@/lib/content/pages";
+import { countryGuideCount, inEditorialMap, publishedCountries } from "@/lib/content/site";
 import { absolute, robotsFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/brand";
 
 type P = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ lang: "en" }];
-const INTRO = "Practical guides for staying connected abroad: how eSIMs work, what roaming really costs, and country guides, each fact checked against official sources.";
+const TITLE = "BleuSIM travel guides";
+const INTRO = "Country guides and practical how-tos for staying connected abroad: internet and eSIM, planning your trip, and what to know on the ground, each fact checked against official sources.";
+const plural = (n: number) => `${n} guide${n === 1 ? "" : "s"}`;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang } = await params;
   if (lang !== "en") return {};
-  return { title: "BleuSIM Blog: eSIM and travel connectivity guides", description: INTRO, alternates: { canonical: absolute("/blog/") }, robots: robotsFor("en", "/blog/") };
+  return { title: `${TITLE}: eSIM, internet and trip planning by country`, description: INTRO, alternates: { canonical: absolute("/blog/") }, robots: robotsFor("en", "/blog/") };
 }
 
 export default async function Page({ params }: P) {
@@ -26,41 +30,72 @@ export default async function Page({ params }: P) {
   if (lang !== "en") notFound();
   assertPublishable();
   const docs = visibleDocs();
-  const byDate = [...docs].sort((a, b) => b.fm.dateModified.localeCompare(a.fm.dateModified) || a.fm.priority.localeCompare(b.fm.priority));
-  const articles = byDate.filter((d) => d.fm.type === "article");
-  const featured = articles.find((d) => d.fm.priority === "P1" && d.fm.category !== "destinations") ?? byDate[0];
-  const rest = byDate.filter((d) => d !== featured);
-  const popular = rest.filter((d) => d.fm.priority === "P1").slice(0, 3);
-  const recent = rest.filter((d) => !popular.includes(d)).slice(0, 6);
-  const countries = [...new Set(docs.filter((d) => d.fm.country).map((d) => d.fm.country!))];
-  const chips: [string, string][] = [
-    ...(Object.keys(SECTIONS) as (keyof typeof SECTIONS)[]).filter((id) => docs.some((d) => d.fm.category === id)).map((id): [string, string] => [SECTIONS[id].name, `/blog/${id}/`]),
-    ...countries.map((c): [string, string] => [countryName(c), `/blog/${c}/`]),
-  ];
+  const countries = publishedCountries();
+  const shown = countries.length > 12 ? countries.slice(0, 8) : countries;
+  const pillar = (c: string) => docs.find((d) => d.fm.type === "pillar" && d.fm.country === c)!;
+  const topics = (Object.keys(SECTIONS) as (keyof typeof SECTIONS)[]).map((id) => ({ id, ...SECTIONS[id], count: docs.filter((d) => d.fm.category === id && d.fm.type === "article").length }));
+  const latest = docs.filter((d) => d.fm.type === "article" && inEditorialMap(d)).sort((a, b) => b.fm.datePublished.localeCompare(a.fm.datePublished) || b.fm.dateModified.localeCompare(a.fm.dateModified)).slice(0, 6);
+  const list = (name: string, items: { url: string; name: string }[]) => ({ "@type": "ItemList", name, itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(x.url), name: x.name })) });
   const graph = [
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: absolute("/") }, { "@type": "ListItem", position: 2, name: "Blog", item: absolute("/blog/") }] },
-    { "@type": "Blog", name: "BleuSIM Blog", description: INTRO, url: absolute("/blog/"), inLanguage: "en", blogPost: articles.map((d) => ({ "@type": "BlogPosting", headline: d.fm.title, url: absolute(d.url), dateModified: d.fm.dateModified })) },
+    { "@type": "CollectionPage", name: TITLE, description: INTRO, url: absolute("/blog/"), inLanguage: "en",
+      hasPart: [
+        list("Destination guides", countries.map((c) => ({ url: `/blog/${c}/`, name: `${countryName(c)} travel guides` }))),
+        list("Topics", topics.map((t) => ({ url: `/blog/${t.id}/`, name: t.name }))),
+        list("Latest guides", latest.map((d) => ({ url: d.url, name: d.fm.title }))),
+      ] },
   ];
   return (
     <CommerceShell lang="en" wide>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
-      <header className="border-b border-ice-200 pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">The BleuSIM Blog</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Travel smarter, land connected</h1>
-        <p className="mt-3 max-w-2xl text-lg text-ice-600">{INTRO}</p>
-        <nav aria-label="Categories" className="mt-6 flex flex-wrap gap-2">
-          {chips.map(([label, href]) => <a key={href} href={href} className="inline-flex rounded-full border border-ice-200 px-4 py-2 text-sm font-medium text-ice-700 transition hover:border-blue-500 hover:text-blue-600">{label}</a>)}
-        </nav>
+      <header className="max-w-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">The BleuSIM blog</p>
+        <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{TITLE}</h1>
+        <p className="mt-3 text-lg text-ice-600">{INTRO}</p>
       </header>
-      {featured ? (
-        <>
-          <div className="mt-12"><Featured d={featured} /></div>
-          {popular.length > 0 && <section className="mt-20" aria-labelledby="pop-h"><h2 id="pop-h" className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">Popular articles</h2><CardGrid docs={popular} /></section>}
-          {recent.length > 0 && <section className="mt-20" aria-labelledby="rec-h"><h2 id="rec-h" className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">Recent articles</h2><CardGrid docs={recent} /></section>}
-          {(Object.keys(SECTIONS) as (keyof typeof SECTIONS)[]).map((id) => <Row key={id} title={SECTIONS[id].name} href={`/blog/${id}/`} docs={byDate.filter((d) => d.fm.category === id).slice(0, 3)} />)}
-          {countries.map((c) => <Row key={c} title={`${countryName(c)} travel guides`} href={`/blog/${c}/`} docs={byDate.filter((d) => d.fm.country === c && d.fm.type === "article").slice(0, 3)} />)}
-        </>
-      ) : <p className="mt-10 rounded-2xl border border-ice-200 p-6 text-ice-600">The first articles are being written and fact-checked.</p>}
+
+      {countries.length > 0 && (
+        <section aria-labelledby="dest-h" className="mt-12">
+          <h2 id="dest-h" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Destination guides</h2>
+          <p className="mt-1 text-ice-600">Choose where you are going, then what you need to know.</p>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {shown.map((c) => {
+              const p = pillar(c);
+              const cover = coverOf(p);
+              return (
+                <li key={c} className="group relative">
+                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-space-900">
+                    {cover && <img src={cover.src} alt={cover.alt} width={1600} height={900} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />}
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-semibold"><a href={`/blog/${c}/`} className="after:absolute after:inset-0 hover:text-blue-600">{countryName(c)}</a></h3>
+                  <p className="text-sm text-ice-600">{plural(countryGuideCount(c))}</p>
+                </li>
+              );
+            })}
+          </ul>
+          {countries.length > 12 && <p className="mt-6"><a href="/blog/destinations/" className="font-semibold text-blue-600 hover:underline">All destination guides →</a></p>}
+        </section>
+      )}
+
+      <section aria-labelledby="topics-h" className="mt-16">
+        <h2 id="topics-h" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Topics</h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {topics.map((t) => (
+            <li key={t.id} className="relative rounded-3xl border border-ice-200 p-6 transition hover:border-blue-500">
+              <h3 className="font-display text-xl font-semibold"><a href={`/blog/${t.id}/`} className="after:absolute after:inset-0">{t.name}</a></h3>
+              <p className="mt-2 text-sm text-ice-600">{t.intro}</p>
+              <p className="mt-4 text-sm font-semibold text-blue-600">{plural(t.count)} →</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {latest.length > 0 && (
+        <section aria-labelledby="latest-h" className="mt-16">
+          <h2 id="latest-h" className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">Latest guides</h2>
+          <CardGrid docs={latest} />
+        </section>
+      )}
       <EsimCta />
     </CommerceShell>
   );

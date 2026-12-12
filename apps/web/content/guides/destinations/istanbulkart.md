@@ -46,7 +46,10 @@ faq:
     a: "Belbim's terms say that anonymous cards are not blacklisted, and their balance is not moved or refunded, so the balance is lost with the card [4]. Only a personalised card can be blocked [4]."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, best-esim-for-turkey, best-time-to-visit-turkey]
+theme: ground
 priority: P1
+images:
+  - { file: "/media/blog/istanbul-tram-contactless-card-illustration.webp", alt: "Illustration: a traveller tapping a contactless card on an Istanbul tram reader", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -145,7 +148,7 @@ Topping up in the app, checking routes and buying a QR ticket all need mobile da
 - [Install a travel eSIM at home, on Wi-Fi](/blog/esim/how-to-activate-esim/), so it is ready when you land.
 - On arrival, turn data roaming **on for the eSIM line only**, and leave it off on your home SIM if your plan does not include Turkey. Our guide to [what data roaming is](/blog/roaming/what-is-data-roaming/) explains the per-line setting.
 
-The plan shown below covers Turkey; its price comes from our price list.
+The plan shown below covers Turkey; its price comes from our price list, and the other sizes are on the [BleuSIM eSIM for Turkey page](/esim/turkey/).
 
 ## What happens to a lost or unused card?
 

@@ -149,7 +149,7 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
           <ul className="mt-5 grid gap-3 sm:grid-cols-3">
             {tips.map((d) => <li key={d.url}><a href={d.url} className="block h-full rounded-2xl border border-[var(--border)] p-4 hover:border-blue-500"><span className="font-medium">{d.fm.title}</span></a></li>)}
           </ul>
-          {pillar && <p className="mt-4 text-sm"><a href={pillar.url} className="text-[var(--accent)] underline">{pillar.fm.title}</a></p>}
+          {pillar && <p className="mt-4 text-sm"><a href={pillar.url} className="font-semibold text-[var(--accent)] underline">All {name} travel guides</a> · internet, eSIM and trip planning</p>}
         </section>
       )}
 

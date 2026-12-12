@@ -53,7 +53,10 @@ faq:
     a: "Possibly not. Some UK plans include Turkey and others charge extra for it. Sky Mobile's Roaming Passport Plus, for example, covers Turkey for £2.00 for 24 hours (£2.50 from 28 February 2027) [6]. Check your own plan first; our data roaming guide compares UK carrier rates for a trip to Turkey."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, istanbulkart, uk-phone-in-turkey]
+theme: connected
 priority: P1
+images:
+  - { file: "/media/blog/traveller-choosing-esim-plan-istanbul.webp", alt: "Illustration: a traveller above the Bosphorus choosing between three eSIM plan cards", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -135,4 +138,4 @@ MCKS is BTK's device registration site, linked from the BTK website [4]. BTK's c
 
 ## Before you go
 
-Install your eSIM at home over Wi-Fi, keep Data Roaming on for the eSIM line, and keep it off on your home line unless your plan includes Turkey. For getting around Istanbul, see our guide to the [Istanbulkart](/blog/turkey/istanbulkart/), and for the rest of the trip, our [Turkey travel tips](/blog/turkey/turkey-travel-tips/).
+Install your eSIM at home over Wi-Fi, keep Data Roaming on for the eSIM line, and keep it off on your home line unless your plan includes Turkey. For getting around Istanbul, see our guide to the [Istanbulkart](/blog/turkey/istanbulkart/), and for the rest of the trip, our [Turkey travel tips](/blog/turkey/turkey-travel-tips/). To buy, pick a size on [BleuSIM's Turkey plans page](/esim/turkey/).

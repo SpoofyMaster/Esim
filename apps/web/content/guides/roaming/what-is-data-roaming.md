@@ -65,6 +65,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [uk-roaming-costs, ee-roaming-charges, vodafone-roaming-charges]
 priority: P1
+images:
+  - { file: "/media/blog/couple-travelling-data-roaming-toggle.webp", alt: "Illustration: a couple with suitcases in an old town street, next to a data roaming switch", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

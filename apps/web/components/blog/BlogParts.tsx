@@ -4,10 +4,11 @@ import { join } from "node:path";
 import { wordCount, type Doc } from "@/lib/content/load";
 import { countryName, fmtDate, SECTIONS } from "@/components/guides/GuideParts";
 
-/** Cover image of an article: public/media/blog/<slug>.webp when it exists. */
-export function coverOf(d: Doc): string | null {
-  const f = `/media/blog/${d.fm.slug}.webp`;
-  return existsSync(join(process.cwd(), "public", f)) ? f : null;
+/** Header image of an article: the first entry of `images` (brief 14, B6). */
+export function coverOf(d: Doc): { src: string; alt: string; og: string } | null {
+  const im = d.fm.images[0];
+  if (!im || !existsSync(join(process.cwd(), "public", im.file))) return null;
+  return { src: im.file, alt: im.alt, og: im.file.replace(/^\/media\/blog\/(.+)\.(webp|avif)$/, "/media/blog/og/$1.jpg") };
 }
 export const readMinutes = (d: Doc) => Math.max(2, Math.round(wordCount(d.body) / 220));
 export const categoryOf = (d: Doc): { name: string; href: string } =>
@@ -18,8 +19,8 @@ const shortDate = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "nume
 
 /** Branded stand-in when an article has no cover yet: navy, BleuSIM blue glow, orbit ring and pink dot. */
 function CoverArt({ d, className = "", eager = false }: { d: Doc; className?: string; eager?: boolean }) {
-  const src = coverOf(d);
-  if (src) return <img src={src} alt="" loading={eager ? "eager" : "lazy"} decoding="async" width={1600} height={900} className={`size-full object-cover transition duration-500 group-hover:scale-[1.03] ${className}`} />;
+  const c = coverOf(d);
+  if (c) return <img src={c.src} alt={c.alt} loading={eager ? "eager" : "lazy"} decoding="async" width={1600} height={900} className={`size-full object-cover transition duration-500 group-hover:scale-[1.03] ${className}`} />;
   return (
     <div aria-hidden className={`relative size-full overflow-hidden bg-space-900 ${className}`}>
       <div className="absolute -start-1/4 -top-1/3 size-[120%] rounded-full bg-[radial-gradient(circle,rgba(43,108,255,.55),transparent_60%)]" />

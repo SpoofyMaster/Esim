@@ -21,6 +21,8 @@ faq:
   - { q: "What does it check?", a: "That the content model accepts one article per category." }
 intent: informational
 market: both
+images:
+  - { file: "/media/airport-window-traveller-4x5-640.webp", alt: "A traveller at an airport window (test fixture)", credit: "BleuSIM", license: "BleuSIM own work" }
 status: draft
 ---
 This fixture stands in for a travel tip [1]. Official advice would be linked [2].

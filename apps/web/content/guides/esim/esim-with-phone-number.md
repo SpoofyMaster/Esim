@@ -48,6 +48,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [how-to-activate-esim, how-to-delete-esim, what-is-data-roaming, is-my-phone-esim-compatible]
 priority: P3
+images:
+  - { file: "/media/blog/traveller-calling-with-dual-sim.webp", alt: "Illustration: a traveller on a seaside terrace making a call, with call, chat and dual SIM icons", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -147,3 +149,5 @@ On a Pixel 8 or Pixel 8 Pro and earlier, Google says that if you are on a call, 
 6. After the trip, turn the travel line off. Read [how to delete an eSIM](/blog/esim/how-to-delete-esim/) before you remove it.
 
 Looking for a data plan? See [BleuSIM destinations](/destinations/). If you have a question about a BleuSIM eSIM, our [support page](/support/) has the contact details.
+
+Not sure whether you need an eSIM at all? See [eSIM vs physical SIM: what is the difference?](/blog/esim/esim-vs-physical-sim/)

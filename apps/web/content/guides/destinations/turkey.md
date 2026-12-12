@@ -60,8 +60,14 @@ faq:
   - q: "Is there free Wi-Fi at Istanbul Airport?"
     a: "Yes. Passengers can connect to iGA WiFi with a code sent by SMS, or with an access code from a terminal kiosk that scans a passport or ID; Turkish Airlines passengers can also use TK WiFi [12]."
 product: { country: turkey, highlightPlan: 10gb }
+highlights:
+  - { label: "Mobile networks", value: "3 operators: Turkcell, Vodafone Türkiye, Türk Telekom; 5G since 1 April 2026", source: 1 }
+  - { label: "UK roaming", value: "From £7 a day (O2 Travel Bolt On), checked 8 December 2026", source: 6 }
+  - { label: "Phone from abroad", value: "Usable 120 days from entry without IMEI registration", source: 5 }
 relatedSlugs: [best-esim-for-turkey, turkey-travel-tips, istanbulkart, best-time-to-visit-turkey]
 priority: P1
+images:
+  - { file: "/media/blog/istanbul-skyline-bosphorus-illustration.webp", alt: "Illustration of Istanbul's mosques and the Bosphorus at golden hour, with a mobile signal icon", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

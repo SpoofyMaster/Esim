@@ -52,6 +52,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [esim-vs-physical-sim, is-my-phone-esim-compatible, how-to-activate-esim, what-is-data-roaming]
 priority: P2
+images:
+  - { file: "/media/blog/sim-chip-turning-into-esim.webp", alt: "Illustration: a SIM chip dissolving into light that flows into a smartphone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

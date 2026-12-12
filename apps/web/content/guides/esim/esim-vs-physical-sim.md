@@ -49,6 +49,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [what-is-an-esim, is-my-phone-esim-compatible, how-to-activate-esim, what-is-data-roaming]
 priority: P2
+images:
+  - { file: "/media/blog/physical-sim-card-vs-esim.webp", alt: "Illustration: a plastic SIM card and ejector pin next to a glowing digital eSIM above a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -139,3 +141,5 @@ BleuSIM sells travel eSIM data plans, installed with a QR code or from My eSIMs 
 - The eSIM installs without a card [3], several fit on one phone [4], and it stays in the phone if it is lost [3].
 - The physical SIM moves between phones by hand [1] and works in phones without eSIM.
 - For travel, an eSIM lets you add a data line without removing your home SIM [7].
+
+Worried about your phone number? Most travel eSIMs are data only; our guide to [keeping your number with a travel eSIM](/blog/esim/esim-with-phone-number/) explains how both lines work together.

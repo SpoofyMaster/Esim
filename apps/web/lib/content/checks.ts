@@ -1,5 +1,7 @@
 // Quality checks on every article (SEO mission T14). An ERROR blocks publication (the build fails when a
 // published article has one); a WARNING is listed in the report (npm run content:check).
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { wordCount, urlOf, type Doc } from "./load";
 
 export type Level = "error" | "warning";
@@ -80,6 +82,18 @@ export function checkDocs(docs: Doc[], ctx: CheckContext): Finding[] {
     if (owner && owner !== d.url) add(d, "error", "cannibalisation", `primaryKeyword "${fm.primaryKeyword}" already belongs to ${owner}`);
     else keywordOwner.set(fm.primaryKeyword, d.url);
 
+    // Images: at least one, each with alt, credit and licence; the file exists and weighs under 300 KB (B6).
+    if (!fm.images.length) add(d, "error", "images", "no image (images: file, alt, credit, license)");
+    for (const im of fm.images) {
+      const f = join(process.cwd(), "public", im.file);
+      if (!existsSync(f)) add(d, "error", "images", `image file not found: ${im.file}`);
+      else if (statSync(f).size > 300 * 1024) add(d, "error", "images", `${im.file} weighs ${Math.round(statSync(f).size / 1024)} KB (300 KB at most)`);
+    }
+    for (const h of fm.highlights) if (!ids.has(h.source)) add(d, "error", "sources", `highlight "${h.label}" cites source ${h.source}, which is not listed`);
+
+    // Country articles are filed in a theme of the country page (brief 14, B1).
+    if (fm.country && fm.type === "article" && !fm.theme) add(d, "error", "theme", `country article without theme (connected, plan, ground or places)`);
+
     // Country articles link to their pillar in the first 150 words.
     if (fm.category === "destinations" && fm.type === "article") {
       const pillar = urlOf({ type: "pillar", category: "destinations", country: fm.country, slug: fm.country! });
@@ -93,6 +107,17 @@ export function checkDocs(docs: Doc[], ctx: CheckContext): Finding[] {
     if (fm.metaDescription.length < 140 || fm.metaDescription.length > 155) add(d, "warning", "meta-length", `meta description is ${fm.metaDescription.length} characters (140 to 155)`);
     const inbound = ctx.inbound?.get(d.url);
     if (inbound !== undefined && inbound < 3) add(d, "warning", "inbound-links", `${inbound} internal link(s) point here (3 at least)`);
+  }
+  // One fact, one value across a country (brief 14, B8): the same keyFacts label must carry the same value.
+  const seen = new Map<string, { value: string; file: string }>();
+  for (const d of docs) {
+    if (!d.fm.country) continue;
+    for (const k of d.fm.keyFacts) {
+      const key = `${d.fm.country}|${k.label.toLowerCase()}`;
+      const prev = seen.get(key);
+      if (!prev) seen.set(key, { value: k.value, file: d.file });
+      else if (prev.value !== k.value) add(d, "error", "fact-consistency", `key fact "${k.label}" is "${k.value}" here but "${prev.value}" in ${prev.file}`);
+    }
   }
   return out;
 }

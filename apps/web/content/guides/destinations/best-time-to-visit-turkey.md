@@ -54,7 +54,10 @@ faq:
     a: "According to Diyanet, Ramadan 2027 starts on 8 February and Ramazan Bayramı runs from 9 to 11 March [10]. Kurban Bayramı runs from 16 to 19 May 2027 [10]. Both bayrams are official holidays, with a half day off on the eve [11]."
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [turkey-travel-tips, best-esim-for-turkey, istanbulkart]
+theme: plan
 priority: P1
+images:
+  - { file: "/media/blog/cappadocia-balloons-illustration.webp", alt: "Illustration of hot-air balloons over Cappadocia's valleys at sunrise, with calendar and sun icons", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
@@ -148,7 +151,7 @@ Winter is also ski season. GoTürkiye lists Uludağ, Kartepe (the closest ski re
 
 ## Which data plan fits your season and trip length?
 
-The plan depends on how many days you stay and how you use your phone, not on the month. For a method to estimate how much data you need, see [the best eSIM for Turkey](/blog/turkey/best-esim-for-turkey/); we do not repeat it here.
+The plan depends on how many days you stay and how you use your phone, not on the month. For a method to estimate how much data you need, see [the best eSIM for Turkey](/blog/turkey/best-esim-for-turkey/); we do not repeat it here. Every plan, with the local networks it uses, is listed on our [Turkey eSIM page](/esim/turkey/).
 
 | Trip | BleuSIM plan to look at | Price |
 |---|---|---|

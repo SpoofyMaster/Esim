@@ -54,6 +54,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [use-hotspot-abroad, what-is-data-roaming, is-my-phone-esim-compatible, how-to-activate-esim]
 priority: P2
+images:
+  - { file: "/media/blog/traveller-checking-data-use-at-station.webp", alt: "Illustration: a traveller on a suitcase at a train station with map, video and music icons", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

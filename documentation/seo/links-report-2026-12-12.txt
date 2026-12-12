@@ -1,0 +1,30 @@
+Article                                                                in out
+/blog/turkey/best-esim-for-turkey/                                     10   7
+/blog/turkey/best-time-to-visit-turkey/                                 7   5
+/blog/turkey/istanbulkart/                                             11   5
+/blog/turkey/turkey-travel-tips/                                       11   6
+/blog/turkey/                                                           5   8
+/blog/esim/esim-vs-physical-sim/                                        7   6
+/blog/esim/esim-with-phone-number/                                      5   7
+/blog/esim/how-to-activate-esim/                                       19   5
+/blog/esim/how-to-delete-esim/                                          6   6
+/blog/esim/is-my-phone-esim-compatible/                                17   7
+/blog/esim/what-is-an-esim/                                             5   5
+/blog/roaming/what-is-data-roaming/                                    15   7
+/blog/tips/how-much-data-do-i-need/                                     3   6
+/blog/tips/use-hotspot-abroad/                                          3   6
+
+Orphans (fewer than 3 inbound links): none
+
+Same anchor, different pages: none
+
+Pages always linked with the same anchor (vary it): none
+
+Broken or redirecting internal links: none
+
+Links to pages not published yet (shown as plain text until they are): 
+  /blog/roaming/what-is-data-roaming/ → /blog/roaming/ee-roaming-charges/
+  /blog/roaming/what-is-data-roaming/ → /blog/roaming/vodafone-roaming-charges/
+  /blog/roaming/what-is-data-roaming/ → /blog/tips/best-esim-for-international-travel/
+
+Mandatory links missing (editorial map, links_to): none

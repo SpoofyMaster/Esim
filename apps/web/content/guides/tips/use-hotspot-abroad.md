@@ -52,6 +52,8 @@ faq:
 product: { country: turkey, highlightPlan: 10gb }
 relatedSlugs: [how-much-data-do-i-need, how-to-activate-esim, is-my-phone-esim-compatible, what-is-data-roaming]
 priority: P2
+images:
+  - { file: "/media/blog/phone-hotspot-sharing-laptop-tablet.webp", alt: "Illustration: a phone on a café table sharing its connection with a laptop and a tablet", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
