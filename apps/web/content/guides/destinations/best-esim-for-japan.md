@@ -51,7 +51,7 @@ relatedSlugs: [japan-esim-vs-pocket-wifi, japan-esim-with-phone-number, japan-it
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/best-esim-for-japan-cover.webp", alt: "Illustrated cover reading Best eSIM for Japan: plans compared, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-esim-for-japan-cover.webp", alt: "Illustration: a traveller in an airport arrivals hall scans an eSIM QR code on his phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

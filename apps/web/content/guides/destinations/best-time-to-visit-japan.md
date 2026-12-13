@@ -56,7 +56,7 @@ relatedSlugs: [japan-itinerary, japan-visa]
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/best-time-to-visit-japan-cover.webp", alt: "Illustrated cover reading Best time to visit Japan, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-time-to-visit-japan-cover.webp", alt: "Illustration: a couple under red autumn maples by a temple garden pond, one holding a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

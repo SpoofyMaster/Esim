@@ -52,7 +52,7 @@ relatedSlugs: [best-esim-for-morocco, best-time-to-visit-morocco, morocco-travel
 theme: places
 priority: P1
 images:
-  - { file: "/media/blog/agafay-sahara-desert-tours-cover.webp", alt: "BleuSIM illustration with the title Agafay and Sahara desert tours on a dark blue background", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/agafay-sahara-desert-tours-cover.webp", alt: "Illustration: a traveller on a camel ride across desert dunes at golden hour, tents in the distance", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

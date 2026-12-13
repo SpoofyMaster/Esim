@@ -54,7 +54,7 @@ relatedSlugs: [what-works-in-china, best-esim-for-china, does-whatsapp-work-in-c
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/china-visa-free-transit-cover.webp", alt: "Illustrated cover reading China visa-free transit: the 240-hour rule, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/china-visa-free-transit-cover.webp", alt: "Illustration: a traveller with a carry-on walking through an airport transit corridor, checking her phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

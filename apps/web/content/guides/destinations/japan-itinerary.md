@@ -53,7 +53,7 @@ relatedSlugs: [best-time-to-visit-japan, japan-visa, best-esim-for-japan]
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/japan-itinerary-cover.webp", alt: "Illustrated cover reading Japan itinerary: 7 and 10 days, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/japan-itinerary-cover.webp", alt: "Illustration: a traveller on a bullet-train platform checking a route on his phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

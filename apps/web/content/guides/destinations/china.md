@@ -67,7 +67,7 @@ highlights:
 relatedSlugs: [best-esim-for-china, what-works-in-china, does-whatsapp-work-in-china, china-visa-free-transit]
 priority: P1
 images:
-  - { file: "/media/blog/internet-in-china-guide-cover.webp", alt: "Illustrated cover reading Internet in China: roaming, SIM, eSIM and Wi-Fi, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/internet-in-china-guide-cover.webp", alt: "Illustration: a traveller on a riverside promenade at dusk smiles at her phone, a city skyline behind", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

@@ -52,7 +52,7 @@ relatedSlugs: [best-time-to-visit-morocco, best-esim-for-morocco, agafay-desert-
 theme: ground
 priority: P1
 images:
-  - { file: "/media/blog/morocco-travel-tips-cover.webp", alt: "BleuSIM illustration with the title Morocco travel tips for first-timers on a dark blue background", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/morocco-travel-tips-cover.webp", alt: "Illustration: two friends in a colourful spice souk, one checking a map on a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

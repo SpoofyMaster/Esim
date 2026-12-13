@@ -57,7 +57,7 @@ relatedSlugs: [best-esim-for-turkey, what-is-data-roaming, turkey-travel-tips]
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/uk-phone-roaming-turkey-cover.webp", alt: "BleuSIM cover graphic reading Using your UK phone in Turkey, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/uk-phone-roaming-turkey-cover.webp", alt: "Illustration: a traveller steps onto a sunny airport tarmac by the sea and switches on his phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

@@ -67,7 +67,7 @@ highlights:
 relatedSlugs: [best-esim-for-morocco, morocco-travel-tips, best-time-to-visit-morocco, agafay-desert-sahara-tours, taghazout]
 priority: P1
 images:
-  - { file: "/media/blog/internet-in-morocco-guide-cover.webp", alt: "BleuSIM illustration with the title Internet in Morocco on a dark blue background with a stylised planet", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/internet-in-morocco-guide-cover.webp", alt: "Illustration: a smiling traveller in a tiled riad courtyard holds up a phone with full signal", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

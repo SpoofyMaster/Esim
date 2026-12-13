@@ -49,7 +49,7 @@ relatedSlugs: [best-esim-for-japan, japan-esim-with-phone-number]
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/japan-esim-vs-pocket-wifi-cover.webp", alt: "Illustrated cover reading eSIM vs pocket Wi-Fi vs SIM card, for travel in Japan", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/japan-esim-vs-pocket-wifi-cover.webp", alt: "Illustration: a phone, a pocket Wi-Fi router and a SIM card on a café table, a lantern street behind", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

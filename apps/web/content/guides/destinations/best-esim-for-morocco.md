@@ -52,7 +52,7 @@ relatedSlugs: [morocco-travel-tips, agafay-desert-sahara-tours, taghazout]
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/best-esim-for-morocco-cover.webp", alt: "BleuSIM illustration with the title Best eSIM for Morocco on a dark blue background", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-esim-for-morocco-cover.webp", alt: "Illustration: a hand holds a phone showing three eSIM plan cards in a lantern-lit medina alley", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

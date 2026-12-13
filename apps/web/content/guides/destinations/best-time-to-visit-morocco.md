@@ -54,7 +54,7 @@ relatedSlugs: [agafay-desert-sahara-tours, morocco-travel-tips, taghazout]
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/best-time-to-visit-morocco-cover.webp", alt: "BleuSIM illustration with the title Best time to visit Morocco on a dark blue background", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-time-to-visit-morocco-cover.webp", alt: "Illustration: a traveller on a rooftop terrace at sunset with snow-capped mountains and palms behind", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

@@ -52,7 +52,7 @@ relatedSlugs: [hurghada, grand-egyptian-museum, egypt-visa, best-esim-for-egypt]
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/best-time-to-visit-egypt-cover.webp", alt: "BleuSIM cover graphic reading Best time to visit Egypt, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-time-to-visit-egypt-cover.webp", alt: "Illustration: a family on a turquoise Red Sea beach in winter sun, a parent holding a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

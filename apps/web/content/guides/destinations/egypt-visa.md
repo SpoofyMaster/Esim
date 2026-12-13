@@ -50,7 +50,7 @@ relatedSlugs: [best-time-to-visit-egypt, hurghada, grand-egyptian-museum]
 theme: plan
 priority: P1
 images:
-  - { file: "/media/blog/egypt-visa-cover.webp", alt: "BleuSIM cover graphic reading Egypt visa: e-visa or on arrival, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/egypt-visa-cover.webp", alt: "Illustration: a traveller at airport passport control holding a passport and a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

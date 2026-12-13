@@ -62,7 +62,7 @@ highlights:
 relatedSlugs: [best-esim-for-egypt, egypt-visa, best-time-to-visit-egypt, grand-egyptian-museum, hurghada]
 priority: P1
 images:
-  - { file: "/media/blog/egypt-internet-guide-cover.webp", alt: "BleuSIM cover graphic reading Internet in Egypt: SIM, eSIM and Wi-Fi, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/egypt-internet-guide-cover.webp", alt: "Illustration: a traveller in the desert checks her phone, with pyramid silhouettes far behind", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

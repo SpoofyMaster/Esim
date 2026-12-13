@@ -58,7 +58,7 @@ relatedSlugs: [best-esim-for-egypt, best-time-to-visit-egypt, egypt-visa]
 theme: places
 priority: P1
 images:
-  - { file: "/media/blog/hurghada-travel-guide-cover.webp", alt: "BleuSIM cover graphic reading Hurghada travel guide, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/hurghada-travel-guide-cover.webp", alt: "Illustration: friends on a boat over turquoise water and coral, one taking a photo with a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

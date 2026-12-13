@@ -73,7 +73,7 @@ highlights:
 relatedSlugs: [best-esim-for-japan, japan-esim-vs-pocket-wifi, japan-esim-with-phone-number, japan-itinerary, japan-visa, best-time-to-visit-japan]
 priority: P1
 images:
-  - { file: "/media/blog/internet-in-japan-guide-cover.webp", alt: "Illustrated cover reading Internet in Japan: roaming, SIM, eSIM, Wi-Fi, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/internet-in-japan-guide-cover.webp", alt: "Illustration: a backpacker on a lantern-lit street under cherry blossom looks at her phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

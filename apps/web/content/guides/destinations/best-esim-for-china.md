@@ -55,7 +55,7 @@ relatedSlugs: [what-works-in-china, does-whatsapp-work-in-china, china-visa-free
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/best-esim-for-china-cover.webp", alt: "Illustrated cover reading Best eSIM for China: plans compared, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-esim-for-china-cover.webp", alt: "Illustration: a traveller on a high-speed train compares eSIM plans on his phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

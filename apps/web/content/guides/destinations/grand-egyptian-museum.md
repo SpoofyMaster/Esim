@@ -51,7 +51,7 @@ relatedSlugs: [best-time-to-visit-egypt, egypt-visa, best-esim-for-egypt]
 theme: places
 priority: P1
 images:
-  - { file: "/media/blog/grand-egyptian-museum-cover.webp", alt: "BleuSIM cover graphic reading Grand Egyptian Museum: tickets and hours, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/grand-egyptian-museum-cover.webp", alt: "Illustration: a couple in a bright museum atrium with a grand staircase, a ticket on a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

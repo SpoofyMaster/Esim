@@ -53,7 +53,7 @@ relatedSlugs: [what-works-in-china, best-esim-for-china, china-visa-free-transit
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/whatsapp-in-china-cover.webp", alt: "Illustrated cover reading Does WhatsApp work in China?, in BleuSIM blue", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/whatsapp-in-china-cover.webp", alt: "Illustration: a traveller in a hotel room at night chatting on her phone, a city skyline through the window", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 

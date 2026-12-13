@@ -53,7 +53,7 @@ relatedSlugs: [hurghada, egypt-visa, best-time-to-visit-egypt]
 theme: connected
 priority: P1
 images:
-  - { file: "/media/blog/best-esim-for-egypt-cover.webp", alt: "BleuSIM cover graphic reading Best eSIM for Egypt, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
+  - { file: "/media/blog/best-esim-for-egypt-cover.webp", alt: "Illustration: a couple on a felucca at golden hour compare eSIM plans on a phone", caption: "Illustration created for BleuSIM", credit: "BleuSIM (AI-generated illustration, Higgsfield)", license: "BleuSIM own work" }
 status: published
 ---
 
