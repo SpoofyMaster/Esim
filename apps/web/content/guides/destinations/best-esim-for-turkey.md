@@ -128,6 +128,8 @@ These plans are sold by the day, and each one comes with a daily usage rule:
 - **Your UK plan already covers Turkey.** Some UK plans include Turkey and others charge for it. Sky Mobile's Roaming Passport Plus lists Turkey (including Northern Cyprus) and costs £2.00 for 24 hours, rising to £2.50 from 28 February 2027 [6]. It starts automatically when you call, text or use more than 10MB of data in a day, and data falls under Sky's Fair Usage Policy, which names a 25GB roaming allowance per billing cycle [6] [10]. Read [how data roaming works and what it costs](/blog/roaming/what-is-data-roaming/) before you buy anything.
 - **You need a Turkish phone number.** Holafly states its Turkey eSIM has no local number for calls or texts [2]. A travel eSIM is for data; your UK number stays on your home SIM.
 
+Before buying, check whether your own UK plan already covers Turkey: see [what EE, O2, Vodafone and Three charge in Turkey](/blog/roaming/uk-phone-in-turkey/).
+
 ## How much data do I need for 7 or 14 days?
 
 No official source gives a typical figure for tourists, so the most reliable guide is your own usage. Open your phone's mobile data settings and look at how much you use in a normal week away from Wi-Fi. Multiply by the length of your trip, then pick the next plan size up. If you stream video over mobile data, compare a 20 GB plan with a day-based unlimited plan and its full-speed daily allowance.

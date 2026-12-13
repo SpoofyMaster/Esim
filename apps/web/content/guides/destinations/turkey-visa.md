@@ -48,7 +48,7 @@ theme: plan
 priority: P2
 images:
   - { file: "/media/blog/turkey-visa-entry-rules-cover.webp", alt: "BleuSIM cover graphic reading Turkey visa and e-Visa rules, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
-status: draft
+status: published
 ---
 
 Most holidaymakers from the US and the UK do not need a visa for Turkey, but the passport rules catch people out, and so do unofficial websites that sell e-Visas nobody needed. This guide sets out the rules for US and UK passports, what the Turkish e-Visa is and who still needs one, with each rule taken from Turkey's Ministry of Foreign Affairs or the UK's FCDO and read on 13 December 2026. For getting online once you land, see our [guide to internet in Turkey](/blog/turkey/).

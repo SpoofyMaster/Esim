@@ -116,7 +116,7 @@ Your phone will roam on a Turkish network if roaming is on, but Turkey is outsid
 - **Vodafone UK:** Turkey is one of the 84 Global Roam destinations included on Xtra Global Roam plans [8]. On other plans, check Vodafone's roaming charge checker for your daily rate [8].
 - **EE and Sky:** EE's Turkey roaming pass is in the 10-day cost table of [our data roaming explainer](/blog/roaming/what-is-data-roaming/); for Sky, check Sky's own roaming page.
 
-If your plan already includes Turkey, as Vodafone's Xtra Global Roam plans do [8], you do not need anything else.
+If your plan already includes Turkey, as Vodafone's Xtra Global Roam plans do [8], you do not need anything else. Our carrier-by-carrier guide to [using your UK phone in Turkey](/blog/roaming/uk-phone-in-turkey/) has the details for EE, O2, Vodafone and Three.
 
 For US visitors: Verizon lists Turkey as a TravelPass country at $12 a day [9], and AT&T's International Day Pass costs $12 a day on land with an Unlimited plan [10], with Turkey on its list of covered destinations [11].
 

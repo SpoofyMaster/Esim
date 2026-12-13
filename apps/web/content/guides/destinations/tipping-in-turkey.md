@@ -47,7 +47,7 @@ theme: ground
 priority: P3
 images:
   - { file: "/media/blog/tipping-in-turkey-cover.webp", alt: "BleuSIM cover graphic reading Tipping in Turkey, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
-status: draft
+status: published
 ---
 
 Tipping in Turkey is a courtesy, not a rule, and since 2026 the law is clearer about what a restaurant may and may not add to your bill. This guide explains the Ministry of Trade's ban on mandatory service and cover charges, then gives customary amounts for restaurants, taxis, hotels, hamams and guides, with the source and date of each figure. For the rest of your trip planning, start with our [guide to internet and getting connected in Turkey](/blog/turkey/) and our [first-timer tips for Turkey](/blog/turkey/turkey-travel-tips/).

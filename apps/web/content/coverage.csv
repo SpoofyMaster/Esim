@@ -1,6 +1,6 @@
 code,country,title,theme,priority,status,published,inbound_links,url
-U1,,What is data roaming? How it works and what it costs,,P1,published,2026-12-08,29,/blog/roaming/what-is-data-roaming/
-U2,,"Is my phone eSIM compatible? iPhone, Galaxy and Pixel lists",,P1,published,2026-12-08,56,/blog/esim/is-my-phone-esim-compatible/
+U1,,What is data roaming? How it works and what it costs,,P1,published,2026-12-08,31,/blog/roaming/what-is-data-roaming/
+U2,,"Is my phone eSIM compatible? iPhone, Galaxy and Pixel lists",,P1,published,2026-12-08,58,/blog/esim/is-my-phone-esim-compatible/
 U3,,"How to activate an eSIM on iPhone and Android, step by step",,P1,published,2026-12-08,43,/blog/esim/how-to-activate-esim/
 U4,,eSIM vs physical SIM: what is the difference?,,P2,published,2026-12-10,7,/blog/esim/esim-vs-physical-sim/
 U5,,What is an eSIM and how does it work?,,P2,published,2026-12-10,5,/blog/esim/what-is-an-esim/
@@ -10,20 +10,20 @@ U8,,"How to delete an eSIM, and can you reuse it?",,P3,published,2026-12-10,6,/b
 R0,,"UK mobile roaming costs by country (data page, updated quarterly)",,P2,planned,,,/blog/roaming/uk-roaming-costs/
 R1,,"EE roaming charges in 2027: what you pay outside Europe, and how to pay less",,P1,planned,,,/blog/roaming/ee-roaming-charges/
 R2,,Vodafone UK roaming charges: country by country,,P1,planned,,,/blog/roaming/vodafone-roaming-charges/
-R3,turkey,"Using your UK phone in Turkey: EE, O2, Vodafone, Three",connected,P1,draft,,,/blog/roaming/uk-phone-in-turkey/
+R3,turkey,"Using your UK phone in Turkey: EE, O2, Vodafone, Three",connected,P1,published,2026-12-13,7,/blog/roaming/uk-phone-in-turkey/
 R4,,"Sky Mobile Roaming Passport: when it is worth it, and when an eSIM is cheaper",,P2,planned,,,/blog/roaming/sky-mobile-roaming-passport/
-TR-P,turkey,"Internet in Turkey: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-08,9,/blog/turkey/
-TR-02,turkey,Best eSIM for Turkey: plans compared,connected,P1,published,2026-12-08,10,/blog/turkey/best-esim-for-turkey/
-TR-03,turkey,Turkey travel tips for first-timers: 14 things to know,ground,P1,published,2026-12-08,12,/blog/turkey/turkey-travel-tips/
-TR-04,turkey,"Best time to visit Turkey and Cappadocia, month by month",plan,P1,published,2026-12-08,10,/blog/turkey/best-time-to-visit-turkey/
-TR-05,turkey,"Istanbulkart: fares, top-ups and how to use it",ground,P1,published,2026-12-08,18,/blog/turkey/istanbulkart/
+TR-P,turkey,"Internet in Turkey: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-08,13,/blog/turkey/
+TR-02,turkey,Best eSIM for Turkey: plans compared,connected,P1,published,2026-12-08,12,/blog/turkey/best-esim-for-turkey/
+TR-03,turkey,Turkey travel tips for first-timers: 14 things to know,ground,P1,published,2026-12-08,20,/blog/turkey/turkey-travel-tips/
+TR-04,turkey,"Best time to visit Turkey and Cappadocia, month by month",plan,P1,published,2026-12-08,11,/blog/turkey/best-time-to-visit-turkey/
+TR-05,turkey,"Istanbulkart: fares, top-ups and how to use it",ground,P1,published,2026-12-08,20,/blog/turkey/istanbulkart/
 TR-06,turkey,Hair transplant or dental trip to Istanbul: the logistics,ground,P2,published,2026-12-13,3,/blog/turkey/medical-trip-istanbul/
-TR-07,turkey,Turkey visa for US and UK citizens: e-Visa rules,plan,P2,draft,,,/blog/turkey/turkey-visa/
+TR-07,turkey,Turkey visa for US and UK citizens: e-Visa rules,plan,P2,published,2026-12-13,4,/blog/turkey/turkey-visa/
 TR-08,turkey,"Istanbul travel guide: areas, sights and getting around",places,P2,published,2026-12-13,9,/blog/turkey/istanbul-travel-guide/
-TR-09,turkey,Is Turkey safe to travel? What official advice says,ground,P2,draft,,,/blog/turkey/is-turkey-safe/
+TR-09,turkey,Is Turkey safe to travel? What official advice says,ground,P2,published,2026-12-13,6,/blog/turkey/is-turkey-safe/
 TR-10,turkey,Uber in Istanbul: how it works and the alternatives,ground,P2,published,2026-12-13,8,/blog/turkey/uber-in-istanbul/
 TR-11,turkey,Turkey itinerary for 7 days: Istanbul and Cappadocia,plan,P2,published,2026-12-13,5,/blog/turkey/turkey-itinerary-7-days/
-TR-12,turkey,Tipping in Turkey: how much and when,ground,P3,draft,,,/blog/turkey/tipping-in-turkey/
+TR-12,turkey,Tipping in Turkey: how much and when,ground,P3,published,2026-12-13,4,/blog/turkey/tipping-in-turkey/
 MA-P,morocco,"Internet in Morocco: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-13,12,/blog/morocco/
 MA-02,morocco,Best eSIM for Morocco: plans compared,connected,P1,published,2026-12-13,13,/blog/morocco/best-esim-for-morocco/
 MA-03,morocco,Morocco travel tips for first-timers,ground,P1,published,2026-12-13,21,/blog/morocco/morocco-travel-tips/

@@ -51,7 +51,7 @@ theme: ground
 priority: P2
 images:
   - { file: "/media/blog/turkey-travel-safety-cover.webp", alt: "BleuSIM cover graphic reading Is Turkey safe to travel?, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
-status: draft
+status: published
 ---
 
 Whether Turkey is safe for your trip depends on where you go and what you do, and the people best placed to say are the governments that track it. This guide sums up what the UK's Foreign, Commonwealth & Development Office (FCDO) says about Turkey, read on 13 December 2026, with a link to each page. We do not add our own assessment. For staying reachable once you are there, see our [guide to internet in Turkey](/blog/turkey/).

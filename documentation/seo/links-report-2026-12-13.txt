@@ -8,7 +8,7 @@ Article                                                                in out
 /blog/egypt/best-esim-for-egypt/                                       15  10
 /blog/japan/best-esim-for-japan/                                       14   8
 /blog/morocco/best-esim-for-morocco/                                   13   7
-/blog/turkey/best-esim-for-turkey/                                     12   7
+/blog/turkey/best-esim-for-turkey/                                     12   8
 /blog/egypt/best-time-to-visit-egypt/                                  16   8
 /blog/japan/best-time-to-visit-japan/                                  10   5
 /blog/morocco/best-time-to-visit-morocco/                              16   8
@@ -56,7 +56,7 @@ Article                                                                in out
 /blog/turkey/turkey-itinerary-7-days/                                   5   8
 /blog/turkey/turkey-travel-tips/                                       20   8
 /blog/turkey/turkey-visa/                                               4   6
-/blog/turkey/                                                          13   8
+/blog/turkey/                                                          13   9
 /blog/turkey/uber-in-istanbul/                                          8   6
 /blog/japan/visit-japan-web/                                            6   5
 /blog/china/what-works-in-china/                                       19   8
@@ -66,7 +66,7 @@ Article                                                                in out
 /blog/esim/how-to-delete-esim/                                          6   6
 /blog/esim/is-my-phone-esim-compatible/                                58   7
 /blog/esim/what-is-an-esim/                                             5   5
-/blog/roaming/uk-phone-in-turkey/                                       5   9
+/blog/roaming/uk-phone-in-turkey/                                       7   9
 /blog/roaming/what-is-data-roaming/                                    31   7
 /blog/tips/how-much-data-do-i-need/                                     6   6
 /blog/tips/use-hotspot-abroad/                                          3   6
@@ -84,11 +84,6 @@ Pages always linked with the same anchor (vary it):
 Broken or redirecting internal links: none
 
 Links to pages not published yet (shown as plain text until they are): 
-  /blog/turkey/is-turkey-safe/ → /blog/roaming/uk-phone-in-turkey/
-  /blog/turkey/is-turkey-safe/ → /blog/turkey/turkey-visa/
-  /blog/turkey/tipping-in-turkey/ → /blog/turkey/is-turkey-safe/
-  /blog/turkey/turkey-travel-tips/ → /blog/turkey/tipping-in-turkey/
-  /blog/turkey/turkey-visa/ → /blog/turkey/is-turkey-safe/
   /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/ee-roaming-charges/
   /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/vodafone-roaming-charges/
   /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/sky-mobile-roaming-passport/

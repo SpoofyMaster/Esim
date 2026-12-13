@@ -58,7 +58,7 @@ theme: connected
 priority: P1
 images:
   - { file: "/media/blog/uk-phone-roaming-turkey-cover.webp", alt: "BleuSIM cover graphic reading Using your UK phone in Turkey, with a stylised planet and orbit", caption: "Illustration created for BleuSIM", credit: "BleuSIM", license: "BleuSIM own work" }
-status: draft
+status: published
 ---
 
 Your UK phone will work in Turkey as soon as roaming is on, but Turkey is not part of any UK carrier's European rates, so the cost depends on who you are with and which plan you are on. This guide puts EE, O2, Vodafone, Three and Sky side by side for a trip to Turkey, with each price taken from the carrier's own page or price guide on 13 December 2026, then works out what 7 and 14 days cost. For the other ways to get online there (local SIMs, Wi-Fi, travel eSIMs), see our [complete guide to internet in Turkey](/blog/turkey/). If you want the basics of how roaming is billed first, read [what data roaming is and how it works](/blog/roaming/what-is-data-roaming/).
