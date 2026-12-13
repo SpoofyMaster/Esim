@@ -164,6 +164,6 @@ The unlimited 7-day plan gives 2 GB a day at full speed, after which speed drops
 
 ## Planning the rest of your trip
 
-Once you have picked your month, our [Turkey travel tips for first-timers](/blog/turkey/turkey-travel-tips/) cover the practical side of arriving. A 7-day Turkey itinerary is in preparation.
+Once you have picked your month, our [Turkey travel tips for first-timers](/blog/turkey/turkey-travel-tips/) cover the practical side of arriving. To turn your dates into a route, follow our [7-day Turkey itinerary](/blog/turkey/turkey-itinerary-7-days/).
 
 Climate figures are long-term averages, not forecasts. Check a weather forecast for your destination a few days before you travel.

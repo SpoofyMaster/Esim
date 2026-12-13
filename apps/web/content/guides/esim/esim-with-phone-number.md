@@ -151,3 +151,5 @@ On a Pixel 8 or Pixel 8 Pro and earlier, Google says that if you are on a call, 
 Looking for a data plan? See [BleuSIM destinations](/destinations/). If you have a question about a BleuSIM eSIM, our [support page](/support/) has the contact details.
 
 Not sure whether you need an eSIM at all? See [eSIM vs physical SIM: what is the difference?](/blog/esim/esim-vs-physical-sim/)
+
+Heading to Japan? Our [Japan-specific guide to eSIMs with a phone number](/blog/japan/japan-esim-with-phone-number/) explains what changes there.

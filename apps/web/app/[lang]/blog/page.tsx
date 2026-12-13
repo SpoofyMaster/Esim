@@ -1,6 +1,8 @@
 // BleuSIM travel guides home (brief 14, B2): choose a country first (Destination guides), then a topic, then the
 // latest guides. Only countries whose country page is published appear; articles outside the editorial map stay
 // online but are not promoted here.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CommerceShell } from "@/components/commerce/Shell";
@@ -61,11 +63,12 @@ export default async function Page({ params }: P) {
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {shown.map((c) => {
               const p = pillar(c);
-              const cover = coverOf(p);
+              const card = `/media/blog/${c}-travel-guides-card.webp`;
+              const cover = existsSync(join(process.cwd(), "public", card)) ? { src: card, alt: `${countryName(c)} travel guides` } : coverOf(p);
               return (
                 <li key={c} className="group relative">
                   <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-space-900">
-                    {cover && <img src={cover.src} alt={cover.alt} width={1600} height={900} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />}
+                    {cover && <img src={cover.src} alt={cover.alt} width={1200} height={900} loading="lazy" className="size-full object-cover object-left transition duration-500 group-hover:scale-[1.03]" />}
                   </div>
                   <h3 className="mt-3 font-display text-xl font-semibold"><a href={`/blog/${c}/`} className="after:absolute after:inset-0 hover:text-blue-600">{countryName(c)}</a></h3>
                   <p className="text-sm text-ice-600">{plural(countryGuideCount(c))}</p>

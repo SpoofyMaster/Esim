@@ -139,7 +139,7 @@ The tariff sets a 30-minute "repeat" rule: a discounted, pass or free card canno
 - **Halkalı–Istanbul Airport–Gayrettepe metro line:** TRY 37.40 for 1 to 3 stations and up to TRY 73.19 for 15 to 16 stations, full fare from 20 July 2026 [2].
 - **Sabiha Gökçen Airport:** E10 to Kadıköy costs TRY 92.40, E3 to 4. Levent TRY 138.60, SG-1 to Kadıköy TRY 300.30 and SG-2 to Taksim TRY 485.10 (from 20 July 2026) [2][3].
 
-For the wider picture of getting around the city, see our Istanbul travel guide and the guide to Uber in Istanbul (both coming soon), and our [first-timer tips for Turkey](/blog/turkey/turkey-travel-tips/).
+For the wider picture of getting around the city, see our [Istanbul travel guide](/blog/turkey/istanbul-travel-guide/) and [whether Uber works in Istanbul](/blog/turkey/uber-in-istanbul/), and our [first-timer tips for Turkey](/blog/turkey/turkey-travel-tips/).
 
 ## Before you land: mobile data for the app and maps
 

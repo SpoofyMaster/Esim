@@ -1,75 +1,75 @@
 code,country,title,theme,priority,status,published,inbound_links,url
-U1,,What is data roaming? How it works and what it costs,,P1,published,2026-12-08,15,/blog/roaming/what-is-data-roaming/
-U2,,"Is my phone eSIM compatible? iPhone, Galaxy and Pixel lists",,P1,published,2026-12-08,17,/blog/esim/is-my-phone-esim-compatible/
-U3,,"How to activate an eSIM on iPhone and Android, step by step",,P1,published,2026-12-08,19,/blog/esim/how-to-activate-esim/
+U1,,What is data roaming? How it works and what it costs,,P1,published,2026-12-08,29,/blog/roaming/what-is-data-roaming/
+U2,,"Is my phone eSIM compatible? iPhone, Galaxy and Pixel lists",,P1,published,2026-12-08,56,/blog/esim/is-my-phone-esim-compatible/
+U3,,"How to activate an eSIM on iPhone and Android, step by step",,P1,published,2026-12-08,43,/blog/esim/how-to-activate-esim/
 U4,,eSIM vs physical SIM: what is the difference?,,P2,published,2026-12-10,7,/blog/esim/esim-vs-physical-sim/
 U5,,What is an eSIM and how does it work?,,P2,published,2026-12-10,5,/blog/esim/what-is-an-esim/
 U6,,Best eSIM for international travel,,P2,planned,,,/blog/tips/best-esim-for-international-travel/
-U7,,eSIM with a phone number: do you need one?,,P3,published,2026-12-10,5,/blog/esim/esim-with-phone-number/
+U7,,eSIM with a phone number: do you need one?,,P3,published,2026-12-10,6,/blog/esim/esim-with-phone-number/
 U8,,"How to delete an eSIM, and can you reuse it?",,P3,published,2026-12-10,6,/blog/esim/how-to-delete-esim/
 R0,,"UK mobile roaming costs by country (data page, updated quarterly)",,P2,planned,,,/blog/roaming/uk-roaming-costs/
 R1,,"EE roaming charges in 2027: what you pay outside Europe, and how to pay less",,P1,planned,,,/blog/roaming/ee-roaming-charges/
 R2,,Vodafone UK roaming charges: country by country,,P1,planned,,,/blog/roaming/vodafone-roaming-charges/
-R3,,"Using your UK phone in Turkey: EE, O2, Vodafone, Three, Sky compared",,P1,planned,,,/blog/roaming/uk-phone-in-turkey/
+R3,turkey,"Using your UK phone in Turkey: EE, O2, Vodafone, Three",connected,P1,draft,,,/blog/roaming/uk-phone-in-turkey/
 R4,,"Sky Mobile Roaming Passport: when it is worth it, and when an eSIM is cheaper",,P2,planned,,,/blog/roaming/sky-mobile-roaming-passport/
-TR-P,turkey,"Internet in Turkey: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-08,5,/blog/turkey/
+TR-P,turkey,"Internet in Turkey: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-08,9,/blog/turkey/
 TR-02,turkey,Best eSIM for Turkey: plans compared,connected,P1,published,2026-12-08,10,/blog/turkey/best-esim-for-turkey/
-TR-03,turkey,Turkey travel tips for first-timers: 14 things to know,ground,P1,published,2026-12-08,11,/blog/turkey/turkey-travel-tips/
-TR-04,turkey,"Best time to visit Turkey and Cappadocia, month by month",plan,P1,published,2026-12-08,7,/blog/turkey/best-time-to-visit-turkey/
-TR-05,turkey,"Istanbulkart: fares, top-ups and how to use it",ground,P1,published,2026-12-08,11,/blog/turkey/istanbulkart/
-TR-06,turkey,Hair transplant or dental trip to Istanbul: a practical guide for patients,,P2,planned,,,/blog/turkey/medical-trip-istanbul/
-TR-07,turkey,"Turkey e-visa: who needs one, and how to apply (verify)",,P2,planned,,,/blog/turkey/turkey-visa/
-TR-08,turkey,Istanbul travel guide,,P2,planned,,,/blog/turkey/istanbul-travel-guide/
-TR-09,turkey,Is Turkey safe to travel in 2027? (verify),,P2,planned,,,/blog/turkey/is-turkey-safe/
-TR-10,turkey,Uber in Istanbul: does it work and what are the alternatives?,,P2,planned,,,/blog/turkey/uber-in-istanbul/
-TR-11,turkey,Turkey itinerary for 7 days,,P2,planned,,,/blog/turkey/turkey-itinerary-7-days/
-TR-12,turkey,Tipping in Turkey: how much and when,,P3,planned,,,/blog/turkey/tipping-in-turkey/
-MA-P,morocco,Staying connected in Morocco: the complete guide (pilier),,P1,planned,,,/blog/morocco/
-MA-02,morocco,Best eSIM for Morocco (2027): plans compared,,P1,planned,,,/blog/morocco/best-esim-for-morocco/
-MA-03,morocco,Morocco travel tips for first-timers,,P1,planned,,,/blog/morocco/morocco-travel-tips/
-MA-04,morocco,Best time to visit Morocco: a month-by-month guide,,P1,planned,,,/blog/morocco/best-time-to-visit-morocco/
-MA-05,morocco,"Agafay Desert and Sahara tours from Marrakech: what to expect, signal included",,P1,planned,,,/blog/morocco/agafay-desert-sahara-tours/
-MA-06,morocco,"Taghazout: surf, remote work and staying connected",,P1,planned,,,/blog/morocco/taghazout/
-MA-07,morocco,Morocco itinerary: 7 days and 10 days,,P2,planned,,,/blog/morocco/morocco-itinerary/
-MA-08,morocco,Essaouira travel guide,,P3,planned,,,/blog/morocco/essaouira/
-MA-09,morocco,"Morocco currency: dirhams, cash, cards and exchange tips (verify)",,P2,planned,,,/blog/morocco/morocco-currency/
-MA-10,morocco,Is Morocco safe to travel in 2027? (verify),,P2,planned,,,/blog/morocco/is-morocco-safe/
-MA-11,morocco,Ramadan in Morocco: what travelers should know (verify dates),,P2,planned,,,/blog/morocco/ramadan-in-morocco/
-MA-12,morocco,Tipping in Morocco: how much and when,,P3,planned,,,/blog/morocco/tipping-in-morocco/
-EG-P,egypt,Staying connected in Egypt: the complete guide (pilier),,P1,planned,,,/blog/egypt/
-EG-02,egypt,Best eSIM for Egypt (2027): plans compared,,P1,planned,,,/blog/egypt/best-esim-for-egypt/
-EG-03,egypt,Best time to visit Egypt: a month-by-month guide,,P1,planned,,,/blog/egypt/best-time-to-visit-egypt/
-EG-04,egypt,Egypt visa: e-visa or visa on arrival? (verify),,P1,planned,,,/blog/egypt/egypt-visa/
-EG-05,egypt,"Grand Egyptian Museum: tickets, hours and tips (verify)",,P1,planned,,,/blog/egypt/grand-egyptian-museum/
-EG-06,egypt,"Hurghada travel guide: beaches, diving and staying connected",,P1,planned,,,/blog/egypt/hurghada/
-EG-07,egypt,Is Egypt safe to travel in 2027? (verify),,P2,planned,,,/blog/egypt/is-egypt-safe/
-EG-08,egypt,"Nile cruise from Luxor to Aswan: the best cruises and what to expect, Wi-Fi included",,P2,planned,,,/blog/egypt/nile-cruise-luxor-aswan/
-EG-09,egypt,Egypt itinerary: 7 days and 10 days,,P2,planned,,,/blog/egypt/egypt-itinerary/
-EG-10,egypt,Egypt travel tips for first-timers,,P2,planned,,,/blog/egypt/egypt-travel-tips/
-EG-11,egypt,"Marsa Alam: diving, beaches and when to go",,P2,planned,,,/blog/egypt/marsa-alam/
-EG-12,egypt,Tipping in Egypt: how much and when,,P2,planned,,,/blog/egypt/tipping-in-egypt/
-EG-13,egypt,Abu Simbel from Aswan: flight or road?,,P3,planned,,,/blog/egypt/abu-simbel-from-aswan/
-JP-P,japan,Staying connected in Japan: the complete guide (pilier),,P1,planned,,,/blog/japan/
-JP-02,japan,Best eSIM for Japan (2027): plans compared,,P1,planned,,,/blog/japan/best-esim-for-japan/
-JP-03,japan,Japan eSIM vs pocket Wi-Fi vs SIM card: what to pick,,P1,planned,,,/blog/japan/japan-esim-vs-pocket-wifi/
-JP-04,japan,Japan itinerary: 7 days and 10 days,,P1,planned,,,/blog/japan/japan-itinerary/
-JP-05,japan,Japan visa: do you need one? (verify),,P1,planned,,,/blog/japan/japan-visa/
-JP-06,japan,Japan eSIM with a phone number: do you actually need one?,,P1,planned,,,/blog/japan/japan-esim-with-phone-number/
-JP-07,japan,Best time to visit Japan,,P1,planned,,,/blog/japan/best-time-to-visit-japan/
-JP-08,japan,"How to use Google Maps in Japan (trains, offline, tips)",,P2,planned,,,/blog/japan/google-maps-japan/
-JP-09,japan,Visit Japan Web and the customs QR code: step by step (verify),,P2,planned,,,/blog/japan/visit-japan-web/
-JP-10,japan,Narita or Haneda to Tokyo: every option compared,,P2,planned,,,/blog/japan/narita-haneda-to-tokyo/
-JP-11,japan,The best apps for Japan travel,,P2,planned,,,/blog/japan/best-apps-japan-travel/
-JP-12,japan,Tokyo travel guide,,P2,planned,,,/blog/japan/tokyo-travel-guide/
-CN-P,china,Staying connected in China: the complete guide (pilier),,P1,planned,,,/blog/china/
-CN-02,china,Best eSIM for China (2027): plans compared,,P1,planned,,,/blog/china/best-esim-for-china/
-CN-03,china,Does WhatsApp work in China? The 2027 answer for travelers,,P1,planned,,,/blog/china/does-whatsapp-work-in-china/
-CN-04,china,China visa-free transit: the 240-hour rule explained (verify),,P1,planned,,,/blog/china/china-visa-free-transit/
-CN-05,china,"What works in China: Google, Gmail, Instagram, ChatGPT and Maps",,P1,planned,,,/blog/china/what-works-in-china/
-CN-06,china,"Does an eSIM work in China, and do you still need a VPN?",,P2,planned,,,/blog/china/does-esim-work-in-china/
-CN-07,china,China eSIM vs SIM card vs pocket Wi-Fi: what foreigners should pick,,P2,planned,,,/blog/china/china-esim-vs-sim-vs-pocket-wifi/
-CN-08,china,"China itinerary for 10 days: Beijing, Xi'an, Shanghai",,P2,planned,,,/blog/china/china-itinerary-10-days/
-CN-09,china,Alipay and WeChat Pay for foreigners: set them up before you go,,P2,planned,,,/blog/china/alipay-wechat-pay-foreigners/
-CN-10,china,China travel tips for first-timers,,P2,planned,,,/blog/china/china-travel-tips/
-CN-11,china,Beijing travel guide · Shanghai travel guide,,P3,planned,,,/blog/china/beijing/
-CN-12,china,Beijing travel guide · Shanghai travel guide,,P3,planned,,,/blog/china/shanghai/
+TR-03,turkey,Turkey travel tips for first-timers: 14 things to know,ground,P1,published,2026-12-08,12,/blog/turkey/turkey-travel-tips/
+TR-04,turkey,"Best time to visit Turkey and Cappadocia, month by month",plan,P1,published,2026-12-08,10,/blog/turkey/best-time-to-visit-turkey/
+TR-05,turkey,"Istanbulkart: fares, top-ups and how to use it",ground,P1,published,2026-12-08,18,/blog/turkey/istanbulkart/
+TR-06,turkey,Hair transplant or dental trip to Istanbul: the logistics,ground,P2,published,2026-12-13,3,/blog/turkey/medical-trip-istanbul/
+TR-07,turkey,Turkey visa for US and UK citizens: e-Visa rules,plan,P2,draft,,,/blog/turkey/turkey-visa/
+TR-08,turkey,"Istanbul travel guide: areas, sights and getting around",places,P2,published,2026-12-13,9,/blog/turkey/istanbul-travel-guide/
+TR-09,turkey,Is Turkey safe to travel? What official advice says,ground,P2,draft,,,/blog/turkey/is-turkey-safe/
+TR-10,turkey,Uber in Istanbul: how it works and the alternatives,ground,P2,published,2026-12-13,8,/blog/turkey/uber-in-istanbul/
+TR-11,turkey,Turkey itinerary for 7 days: Istanbul and Cappadocia,plan,P2,published,2026-12-13,5,/blog/turkey/turkey-itinerary-7-days/
+TR-12,turkey,Tipping in Turkey: how much and when,ground,P3,draft,,,/blog/turkey/tipping-in-turkey/
+MA-P,morocco,"Internet in Morocco: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-13,12,/blog/morocco/
+MA-02,morocco,Best eSIM for Morocco: plans compared,connected,P1,published,2026-12-13,13,/blog/morocco/best-esim-for-morocco/
+MA-03,morocco,Morocco travel tips for first-timers,ground,P1,published,2026-12-13,21,/blog/morocco/morocco-travel-tips/
+MA-04,morocco,Best time to visit Morocco: a month-by-month guide,plan,P1,published,2026-12-13,16,/blog/morocco/best-time-to-visit-morocco/
+MA-05,morocco,Agafay Desert and Sahara tours from Marrakech,places,P1,published,2026-12-13,14,/blog/morocco/agafay-desert-sahara-tours/
+MA-06,morocco,"Taghazout: surf, remote work and staying connected",places,P1,published,2026-12-13,9,/blog/morocco/taghazout/
+MA-07,morocco,"Morocco itinerary: 7 days and 10 days, day by day",plan,P2,published,2026-12-13,9,/blog/morocco/morocco-itinerary/
+MA-08,morocco,"Essaouira travel guide: medina, beach, wind and day trips",places,P3,published,2026-12-13,4,/blog/morocco/essaouira/
+MA-09,morocco,"Morocco currency: dirhams, cash, cards and exchange",ground,P2,published,2026-12-13,7,/blog/morocco/morocco-currency/
+MA-10,morocco,Is Morocco safe to travel? What the FCDO says,ground,P2,published,2026-12-13,4,/blog/morocco/is-morocco-safe/
+MA-11,morocco,Ramadan in Morocco: what travellers should know,plan,P2,published,2026-12-13,5,/blog/morocco/ramadan-in-morocco/
+MA-12,morocco,Tipping in Morocco: how much and when,ground,P3,published,2026-12-13,6,/blog/morocco/tipping-in-morocco/
+EG-P,egypt,"Internet in Egypt: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-13,13,/blog/egypt/
+EG-02,egypt,Best eSIM for Egypt: plans compared,connected,P1,published,2026-12-13,15,/blog/egypt/best-esim-for-egypt/
+EG-03,egypt,Best time to visit Egypt: a month-by-month guide,plan,P1,published,2026-12-13,16,/blog/egypt/best-time-to-visit-egypt/
+EG-04,egypt,Egypt visa: e-visa or visa on arrival?,plan,P1,published,2026-12-13,19,/blog/egypt/egypt-visa/
+EG-05,egypt,"Grand Egyptian Museum: tickets, hours and tips",places,P1,published,2026-12-13,8,/blog/egypt/grand-egyptian-museum/
+EG-06,egypt,"Hurghada travel guide: beaches, diving and getting online",places,P1,published,2026-12-13,15,/blog/egypt/hurghada/
+EG-07,egypt,Is Egypt safe to travel? What official advice says,ground,P2,published,2026-12-13,10,/blog/egypt/is-egypt-safe/
+EG-08,egypt,"Nile cruise from Luxor to Aswan: stops, timing and Wi-Fi",places,P2,published,2026-12-13,11,/blog/egypt/nile-cruise-luxor-aswan/
+EG-09,egypt,Egypt itinerary: 7 days and 10 days,plan,P2,published,2026-12-13,10,/blog/egypt/egypt-itinerary/
+EG-10,egypt,Egypt travel tips for first-timers,ground,P2,published,2026-12-13,11,/blog/egypt/egypt-travel-tips/
+EG-11,egypt,"Marsa Alam: diving, beaches and when to go",places,P2,published,2026-12-13,6,/blog/egypt/marsa-alam/
+EG-12,egypt,Tipping in Egypt: how much and when,ground,P2,published,2026-12-13,9,/blog/egypt/tipping-in-egypt/
+EG-13,egypt,Abu Simbel from Aswan: flight or road?,places,P3,published,2026-12-13,6,/blog/egypt/abu-simbel-from-aswan/
+JP-P,japan,"Internet in Japan: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-13,12,/blog/japan/
+JP-02,japan,Best eSIM for Japan: plans compared,connected,P1,published,2026-12-13,14,/blog/japan/best-esim-for-japan/
+JP-03,japan,Japan eSIM vs pocket Wi-Fi vs SIM card: what to pick,connected,P1,published,2026-12-13,12,/blog/japan/japan-esim-vs-pocket-wifi/
+JP-04,japan,Japan itinerary: 7 days and 10 days,plan,P1,published,2026-12-13,11,/blog/japan/japan-itinerary/
+JP-05,japan,Japan visa: do you need one? US and UK rules,plan,P1,published,2026-12-13,9,/blog/japan/japan-visa/
+JP-06,japan,Japan eSIM with a phone number: do you need one?,connected,P1,published,2026-12-13,12,/blog/japan/japan-esim-with-phone-number/
+JP-07,japan,"Best time to visit Japan, season by season",plan,P1,published,2026-12-13,10,/blog/japan/best-time-to-visit-japan/
+JP-08,japan,"How to use Google Maps in Japan: trains, offline, tips",ground,P2,published,2026-12-13,10,/blog/japan/google-maps-japan/
+JP-09,japan,"Visit Japan Web and the customs QR code, step by step",plan,P2,published,2026-12-13,6,/blog/japan/visit-japan-web/
+JP-10,japan,Narita or Haneda to Tokyo: every option compared,ground,P2,published,2026-12-13,11,/blog/japan/narita-haneda-to-tokyo/
+JP-11,japan,The best apps for Japan travel (and Suica on iPhone),ground,P2,published,2026-12-13,7,/blog/japan/best-apps-japan-travel/
+JP-12,japan,"Tokyo travel guide: areas, sights and getting around",places,P2,published,2026-12-13,8,/blog/japan/tokyo-travel-guide/
+CN-P,china,"Internet in China: roaming, local SIM, eSIM and Wi-Fi",,P1,published,2026-12-13,12,/blog/china/
+CN-02,china,Best eSIM for China: plans compared,connected,P1,published,2026-12-13,15,/blog/china/best-esim-for-china/
+CN-03,china,Does WhatsApp work in China? What travelers should know,connected,P1,published,2026-12-13,11,/blog/china/does-whatsapp-work-in-china/
+CN-04,china,China visa-free transit: the 240-hour rule explained,plan,P1,published,2026-12-13,12,/blog/china/china-visa-free-transit/
+CN-05,china,"What works in China: Google, Gmail, Instagram and ChatGPT",connected,P1,published,2026-12-13,19,/blog/china/what-works-in-china/
+CN-06,china,"Does an eSIM work in China, and do you need a VPN?",connected,P2,published,2026-12-13,10,/blog/china/does-esim-work-in-china/
+CN-07,china,China eSIM vs SIM card vs pocket Wi-Fi: which to pick,connected,P2,published,2026-12-13,5,/blog/china/china-esim-vs-sim-vs-pocket-wifi/
+CN-08,china,"China itinerary for 10 days: Beijing, Xi'an and Shanghai",plan,P2,published,2026-12-13,8,/blog/china/china-itinerary-10-days/
+CN-09,china,Alipay and WeChat Pay for foreigners: set up before you go,ground,P2,published,2026-12-13,9,/blog/china/alipay-wechat-pay-foreigners/
+CN-10,china,China travel tips for first-timers: 15 things to know,ground,P2,published,2026-12-13,8,/blog/china/china-travel-tips/
+CN-11,china,"Beijing travel guide: districts, sights and transport",places,P3,published,2026-12-13,7,/blog/china/beijing/
+CN-12,china,"Shanghai travel guide: airports, metro and top sights",places,P3,published,2026-12-13,7,/blog/china/shanghai/

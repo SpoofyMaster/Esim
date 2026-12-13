@@ -1,0 +1,99 @@
+Article                                                                in out
+/blog/egypt/abu-simbel-from-aswan/                                      6   6
+/blog/morocco/agafay-desert-sahara-tours/                              14   6
+/blog/china/alipay-wechat-pay-foreigners/                               9   4
+/blog/china/beijing/                                                    7   6
+/blog/japan/best-apps-japan-travel/                                     7   8
+/blog/china/best-esim-for-china/                                       15  11
+/blog/egypt/best-esim-for-egypt/                                       15  10
+/blog/japan/best-esim-for-japan/                                       14   8
+/blog/morocco/best-esim-for-morocco/                                   13   7
+/blog/turkey/best-esim-for-turkey/                                     12   7
+/blog/egypt/best-time-to-visit-egypt/                                  16   8
+/blog/japan/best-time-to-visit-japan/                                  10   5
+/blog/morocco/best-time-to-visit-morocco/                              16   8
+/blog/turkey/best-time-to-visit-turkey/                                11   6
+/blog/china/china-esim-vs-sim-vs-pocket-wifi/                           5   7
+/blog/china/china-itinerary-10-days/                                    8   7
+/blog/china/china-travel-tips/                                          8   8
+/blog/china/china-visa-free-transit/                                   12   6
+/blog/china/                                                           12  17
+/blog/china/does-esim-work-in-china/                                   10   9
+/blog/china/does-whatsapp-work-in-china/                               11   6
+/blog/egypt/egypt-itinerary/                                           10  14
+/blog/egypt/egypt-travel-tips/                                         11   9
+/blog/egypt/egypt-visa/                                                19   6
+/blog/egypt/                                                           13  16
+/blog/morocco/essaouira/                                                4   6
+/blog/japan/google-maps-japan/                                         10   7
+/blog/egypt/grand-egyptian-museum/                                      8   7
+/blog/egypt/hurghada/                                                  15   7
+/blog/egypt/is-egypt-safe/                                             10   7
+/blog/morocco/is-morocco-safe/                                          4   7
+/blog/turkey/is-turkey-safe/                                            6   5
+/blog/turkey/istanbul-travel-guide/                                     9  10
+/blog/turkey/istanbulkart/                                             20   7
+/blog/japan/japan-esim-vs-pocket-wifi/                                 12   6
+/blog/japan/japan-esim-with-phone-number/                              12   6
+/blog/japan/japan-itinerary/                                           11   8
+/blog/japan/japan-visa/                                                 9   6
+/blog/japan/                                                           12  15
+/blog/egypt/marsa-alam/                                                 6   8
+/blog/turkey/medical-trip-istanbul/                                     3   7
+/blog/morocco/morocco-currency/                                         7   6
+/blog/morocco/morocco-itinerary/                                        9   9
+/blog/morocco/morocco-travel-tips/                                     21   9
+/blog/morocco/                                                         12   9
+/blog/japan/narita-haneda-to-tokyo/                                    11   7
+/blog/egypt/nile-cruise-luxor-aswan/                                   11   8
+/blog/morocco/ramadan-in-morocco/                                       5   7
+/blog/china/shanghai/                                                   7   6
+/blog/morocco/taghazout/                                                9   8
+/blog/egypt/tipping-in-egypt/                                           9   5
+/blog/morocco/tipping-in-morocco/                                       6   5
+/blog/turkey/tipping-in-turkey/                                         4   5
+/blog/japan/tokyo-travel-guide/                                         8   8
+/blog/turkey/turkey-itinerary-7-days/                                   5   8
+/blog/turkey/turkey-travel-tips/                                       20   8
+/blog/turkey/turkey-visa/                                               4   6
+/blog/turkey/                                                          13   8
+/blog/turkey/uber-in-istanbul/                                          8   6
+/blog/japan/visit-japan-web/                                            6   5
+/blog/china/what-works-in-china/                                       19   8
+/blog/esim/esim-vs-physical-sim/                                        7   6
+/blog/esim/esim-with-phone-number/                                      6   8
+/blog/esim/how-to-activate-esim/                                       43   5
+/blog/esim/how-to-delete-esim/                                          6   6
+/blog/esim/is-my-phone-esim-compatible/                                58   7
+/blog/esim/what-is-an-esim/                                             5   5
+/blog/roaming/uk-phone-in-turkey/                                       5   9
+/blog/roaming/what-is-data-roaming/                                    31   7
+/blog/tips/how-much-data-do-i-need/                                     6   6
+/blog/tips/use-hotspot-abroad/                                          3   6
+
+Orphans (fewer than 3 inbound links): none
+
+Same anchor, different pages: none
+
+Pages always linked with the same anchor (vary it): 
+  /blog/china/china-travel-tips/: "china travel tips for first-timers" ×3
+  /blog/china/shanghai/: "shanghai travel guide" ×3
+  /blog/morocco/ramadan-in-morocco/: "guide to ramadan in morocco" ×3
+  /blog/china/beijing/: "beijing travel guide" ×3
+
+Broken or redirecting internal links: none
+
+Links to pages not published yet (shown as plain text until they are): 
+  /blog/turkey/is-turkey-safe/ → /blog/roaming/uk-phone-in-turkey/
+  /blog/turkey/is-turkey-safe/ → /blog/turkey/turkey-visa/
+  /blog/turkey/tipping-in-turkey/ → /blog/turkey/is-turkey-safe/
+  /blog/turkey/turkey-travel-tips/ → /blog/turkey/tipping-in-turkey/
+  /blog/turkey/turkey-visa/ → /blog/turkey/is-turkey-safe/
+  /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/ee-roaming-charges/
+  /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/vodafone-roaming-charges/
+  /blog/roaming/uk-phone-in-turkey/ → /blog/roaming/sky-mobile-roaming-passport/
+  /blog/roaming/what-is-data-roaming/ → /blog/roaming/ee-roaming-charges/
+  /blog/roaming/what-is-data-roaming/ → /blog/roaming/vodafone-roaming-charges/
+  /blog/roaming/what-is-data-roaming/ → /blog/tips/best-esim-for-international-travel/
+
+Mandatory links missing (editorial map, links_to): none

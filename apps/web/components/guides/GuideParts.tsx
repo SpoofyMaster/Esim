@@ -12,7 +12,9 @@ export const SECTIONS = {
 } as const;
 export type SectionId = keyof typeof SECTIONS;
 
-export const countryName = (slug: string) => COUNTRIES.find((c) => c.iso2 && slugOf(c) === slug)?.names.en ?? slug;
+/** Everyday English names where the official one is long (guides read "China", not "People's Republic of China"). */
+const SHORT_NAMES: Record<string, string> = { china: "China" };
+export const countryName = (slug: string) => SHORT_NAMES[slug] ?? COUNTRIES.find((c) => c.iso2 && slugOf(c) === slug)?.names.en ?? slug;
 export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
 /** "… $12 a day [8]." → the [8] becomes a link to source 8, as in the article body. */

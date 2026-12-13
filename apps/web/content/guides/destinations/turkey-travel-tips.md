@@ -85,7 +85,7 @@ A first trip to Turkey goes more smoothly if you sort a few things out before yo
 
 **8. Get an Istanbulkart.** It is Istanbul's transport card. On IETT's tariff, a full fare with an Istanbulkart costs ₺46.20 from 20 July 2026, on IETT and private public buses, the Tünel, the nostalgic tram and the rail systems [11]. Fares, tourist passes and how to top the card up are in our [Istanbulkart guide](/blog/turkey/istanbulkart/).
 
-**9. Use apps for taxis and directions.** BiTaksi is a taxi-hailing app from Bitaksi Mobil Teknoloji; its App Store listing describes it as a way to request the closest taxi [7]. Google Maps is useful for directions. Both need mobile data, which is one more reason to be online from arrival. A guide to Uber in Istanbul and its alternatives is planned.
+**9. Use apps for taxis and directions.** BiTaksi is a taxi-hailing app from Bitaksi Mobil Teknoloji; its App Store listing describes it as a way to request the closest taxi [7]. Google Maps is useful for directions. Both need mobile data, which is one more reason to be online from arrival. Our guide to [Uber in Istanbul and its alternatives](/blog/turkey/uber-in-istanbul/) explains how ride-hailing works in the city.
 
 **10. Carry your passport.** FCDO says it is illegal not to carry photographic ID: keep your passport or residence permit with you at all times [1]. Police may check ID in busy areas, especially in Istanbul [1].
 
@@ -97,7 +97,7 @@ A first trip to Turkey goes more smoothly if you sort a few things out before yo
 
 ## Do you tip in Turkey?
 
-**13. Tip as a courtesy, not as a rule.** We did not find tipping guidance on GoTürkiye or in the FCDO advice read on 8 December 2026, so there is no official rate to quote here. A dedicated guide to tipping, with customs for restaurants, taxis and hotels, is planned.
+**13. Tip as a courtesy, not as a rule.** We did not find tipping guidance on GoTürkiye or in the FCDO advice read on 8 December 2026, so there is no official rate to quote here. Our guide to [tipping in Turkey](/blog/turkey/tipping-in-turkey/) covers restaurants, taxis and hotels.
 
 ## How do I stay safe on a first trip to Turkey?
 
