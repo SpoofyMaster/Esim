@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BLEUSIM",
+    "name": "BleuSIM",
     "slug": "bleusim",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,7 +9,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.bleusim.app",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
