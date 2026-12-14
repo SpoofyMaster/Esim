@@ -57,7 +57,23 @@ class BleuSIM_Fulfilment
             return;
         }
         if (function_exists('as_schedule_single_action')) {
-            as_schedule_single_action(time() + $delay, self::HOOK, $args, 'bleusim');
+            $action_id = as_schedule_single_action(time() + $delay, self::HOOK, $args, 'bleusim');
+            // Run it at the end of this request instead of waiting for WP-Cron (which only fires on site visits):
+            // the response goes out first, then the eSIM is ordered. The queue stays the fallback.
+            if ($delay === 0 && $action_id && class_exists('ActionScheduler_QueueRunner')) {
+                add_action('shutdown', static function () use ($action_id) {
+                    if (function_exists('fastcgi_finish_request')) {
+                        fastcgi_finish_request();
+                    } elseif (function_exists('litespeed_finish_request')) {
+                        litespeed_finish_request();
+                    }
+                    try {
+                        ActionScheduler_QueueRunner::instance()->process_action((int) $action_id, 'bleusim-now');
+                    } catch (Throwable $e) {
+                        // left in the queue; WP-Cron picks it up
+                    }
+                }, 100);
+            }
         } else {
             self::run($order_id, $attempt);
         }
