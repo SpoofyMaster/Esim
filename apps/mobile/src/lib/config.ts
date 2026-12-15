@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { Platform } from "react-native";
 // Website (checkout, legal pages, 3D explorer) and API. In development the simulator reaches the Mac at localhost.
 const extra = (Constants.expoConfig?.extra ?? {}) as { webUrl?: string };
 export const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? (__DEV__ ? "http://localhost:3000" : extra.webUrl ?? "https://bleusim.com");
@@ -15,4 +16,4 @@ const WEB_LANGS = ["fr", "es", "de", "ar", "pt", "it"];
 // A signed-in person's access token rides in the #fragment (never sent to a server, removed by the page at once),
 // so the payment page opens already signed in with the same account.
 export const buyUrl = (planId: string, qty: number, lang: string, token?: string | null) =>
-  `${WEB_URL}${WEB_LANGS.includes(lang) ? `/${lang}` : ""}/pay/?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}&utm_source=app&utm_medium=ios${token ? `#app_token=${encodeURIComponent(token)}` : ""}`;
+  `${WEB_URL}${WEB_LANGS.includes(lang) ? `/${lang}` : ""}/pay/?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}&utm_source=app&utm_medium=${Platform.OS}${token ? `#app_token=${encodeURIComponent(token)}` : ""}`;

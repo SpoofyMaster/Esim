@@ -101,7 +101,16 @@
     "extra": {
       "webUrl": "https://www.bleusim.com",
       "supportsRTL": true,
-      "merchantCountry": "FR"
-    }
+      "merchantCountry": "FR",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "2e3c0668-4029-4f53-a27d-fc70106d3f0e"
+      }
+    },
+    "owner": "spoofy-z"
   }
 }
