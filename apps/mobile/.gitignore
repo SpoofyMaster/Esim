@@ -42,3 +42,4 @@ yarn-error.*
 
 # local dev logs
 .expo-start.log
+build-android/
