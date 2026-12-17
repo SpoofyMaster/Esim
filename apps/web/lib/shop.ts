@@ -6,8 +6,8 @@ export const SHOP_URL = process.env.NEXT_PUBLIC_SHOP_URL ?? "https://shop.bleusi
 const API = `${SHOP_URL}/wp-json/bleusim/v1/web`;
 
 /** "Go to checkout" target: the payment page on bleusim.com, in the visitor's language. */
-export const payPath = (planId: string, qty: number, lang: Locale) =>
-  `${localePath(lang, "/pay/")}?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}`;
+export const payPath = (planId: string, qty: number, lang: Locale, cur?: string) =>
+  `${localePath(lang, "/pay/")}?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}${cur && cur !== "USD" ? `&cur=${cur}` : ""}`;
 export const myEsimPath = (lang: Locale, order: number | string, key: string) =>
   `${localePath(lang, "/my-esim/")}?order=${encodeURIComponent(String(order))}&key=${encodeURIComponent(key)}`;
 
@@ -39,7 +39,7 @@ export interface AccountsInfo {
   credits: { cashbackPercent: number; validityMonths: number; currency: string };
 }
 export interface ShopPlan { sku: string; name: string; price: number; currency: string; stripe: { ready: boolean; publishableKey: string; test: boolean; mock: boolean }; accounts?: AccountsInfo }
-export interface CheckoutResult { order: number; key: string; clientSecret: string; total: number; paid?: boolean }
+export interface CheckoutResult { order: number; key: string; clientSecret: string; total: number; currency?: string; paid?: boolean }
 export interface CreditEntry { kind: string; amount: number; remaining: number; order: number | null; note: string | null; expiresAt: string | null; createdAt: string }
 export interface Me {
   user: { email: string };

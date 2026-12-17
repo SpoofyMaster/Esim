@@ -32,6 +32,7 @@ require_once __DIR__ . '/includes/class-buy-link.php';
 require_once __DIR__ . '/includes/class-importer.php';
 require_once __DIR__ . '/includes/class-admin.php';
 require_once __DIR__ . '/includes/class-stripe-client.php';
+require_once __DIR__ . '/includes/class-currency.php';
 require_once __DIR__ . '/includes/class-web-checkout.php';
 require_once __DIR__ . '/includes/class-accounts.php';
 require_once __DIR__ . '/includes/class-contact.php';
@@ -44,6 +45,7 @@ add_action('plugins_loaded', static function () {
     BleuSIM_Delivery::init();
     BleuSIM_Buy_Link::init();
     BleuSIM_Admin::init();
+    BleuSIM_Currency::init();
     BleuSIM_Web_Checkout::init();
     BleuSIM_Accounts::init();
     BleuSIM_Contact::init();

@@ -222,12 +222,14 @@ class BleuSIM_Accounts
             return;
         }
         $user = self::wallet($user, $o->get_meta('_bleusim_test') === 'yes');
-        $cents = (int) floor(round((float) $o->get_total() * 100) * self::rules()['cashbackPercent'] / 100);
+        // Cashback is kept in USD cents: an order paid in A$, € or £ is converted back at the order's rate.
+        $rate = $o->get_currency() === 'USD' ? 1.0 : (float) ($o->get_meta('_bleusim_fx_rate') ?: (BleuSIM_Currency::rate($o->get_currency()) ?: 1.0));
+        $cents = (int) floor(round((float) $o->get_total() * 100) / $rate * self::rules()['cashbackPercent'] / 100);
         $o->update_meta_data('_bleusim_cashback', (string) $cents);
         $o->save();
         if ($cents > 0) {
             self::add($user, 'CASHBACK', $cents, $o->get_id(), 'Order #' . $o->get_order_number());
-            $o->add_order_note(sprintf('BleuSIM credits: +%s cashback for the customer.', wc_price($cents / 100, ['currency' => $o->get_currency()])));
+            $o->add_order_note(sprintf('BleuSIM credits: +%s cashback for the customer.', wc_price($cents / 100, ['currency' => 'USD'])));
         }
     }
 
@@ -268,7 +270,7 @@ class BleuSIM_Accounts
         }
         $res = rest_ensure_response([
             'user' => ['email' => $u['email']],
-            'credits' => ['balance' => self::balance($wallet) / 100, 'test' => strpos($wallet, 'test:') === 0, 'currency' => get_woocommerce_currency(), 'rules' => self::rules()],
+            'credits' => ['balance' => self::balance($wallet) / 100, 'test' => strpos($wallet, 'test:') === 0, 'currency' => 'USD', 'rules' => self::rules()],
             'history' => array_map(static fn($h) => [
                 'kind' => $h->kind, 'amount' => ((int) $h->amount) / 100, 'remaining' => ((int) $h->remaining) / 100,
                 'order' => $h->order_id ? (int) $h->order_id : null, 'note' => $h->note,

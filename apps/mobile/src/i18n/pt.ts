@@ -175,6 +175,7 @@ const pt: Dict = {
     "legal": "Ao continuar, aceita os Termos de serviço e a Política de privacidade.",
     "settings": "Definições",
     "language": "Idioma",
+    "currency": "Moeda",
     "legalTitle": "Legal",
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",

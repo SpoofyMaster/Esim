@@ -17,5 +17,5 @@ export const BEST = ["US", "JP", "TH", "MA"];
 const WEB_LANGS = ["fr", "es", "de", "ar", "pt", "it"];
 // A signed-in person's access token rides in the #fragment (never sent to a server, removed by the page at once),
 // so the payment page opens already signed in with the same account.
-export const buyUrl = (planId: string, qty: number, lang: string, token?: string | null) =>
-  `${WEB_URL}${WEB_LANGS.includes(lang) ? `/${lang}` : ""}/pay/?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}&utm_source=app&utm_medium=${Platform.OS}${token ? `#app_token=${encodeURIComponent(token)}` : ""}`;
+export const buyUrl = (planId: string, qty: number, lang: string, token?: string | null, cur = "USD") =>
+  `${WEB_URL}${WEB_LANGS.includes(lang) ? `/${lang}` : ""}/pay/?plan=${encodeURIComponent(planId.toLowerCase())}&qty=${qty}&cur=${cur}&utm_source=app&utm_medium=${Platform.OS}${token ? `#app_token=${encodeURIComponent(token)}` : ""}`;

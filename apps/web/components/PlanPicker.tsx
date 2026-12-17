@@ -3,6 +3,8 @@
 // card with a day stepper, the usage rule, quantity, the total and "Go to checkout". The same layout as the app's
 // plans screen. Every plan is in the server-rendered HTML; only the selection is client state.
 import { payPath } from "@/lib/shop";
+import { priceIn, useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/catalog-format";
 import { isLocale } from "@/lib/i18n";
 import { useMemo, useRef, useState } from "react";
 import { planGroups, defaultPlan, bundleName, usageLabel, dataExitLabel, type Plan, type PlanGroup } from "@bleusim/catalog";
@@ -38,7 +40,9 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
   const dialog = useRef<HTMLDialogElement>(null);
 
   const plan = group.plans.find((p) => p.id === planId) ?? defaultPlan(group)!;
-  const money = (n: number) => new Intl.NumberFormat(intl, { style: "currency", currency: plan.price.currency, minimumFractionDigits: 2 }).format(n);
+  const { code: cur, list: curList } = useCurrency();
+  // Prices in the visitor's currency (same rule as the shop, which recomputes at checkout).
+  const money = (usd: number, id?: string, q = 1) => { const x = priceIn(usd, id, cur, curList); return formatPrice(Math.round(x.amount * q * 100) / 100, x.currency, intl); };
   const daysOf = (n: number) => fill(n === 1 ? t.day : t.days, { n });
   const nameOf = (iso2: string) => names[iso2] ?? iso2;
   const groupLabel = (x: PlanGroup) => bundleName(x.coverage, regionName, nameOf, t);
@@ -88,7 +92,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
                     <StepButton label={t.moreDays} disabled={idx >= c.options.length - 1} onClick={() => { move(1); }}>+</StepButton>
                   </div>
                   {rule[0] && <span className="mt-1.5 block text-xs leading-snug text-ice-500">{rule[0]}</span>}
-                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(shown.price.amount)}</span>
+                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(shown.price.amount, shown.id)}</span>
                   <Badge>{fill(t.credits, { pct: cashbackPct })}</Badge>
                 </Card>
               );
@@ -102,7 +106,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
                   <Radio on={on} />
                   <span className="mt-3 block text-[17px] font-medium leading-tight text-ice-900">{fill(gb, { n: p.dataGb! })}</span>
                   <span className="mt-2 block text-[15px] text-ice-500">{daysOf(p.validityDays)}</span>
-                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(p.price.amount)}</span>
+                  <span className="mt-auto block pt-4 text-[17px] font-medium text-ice-900">{money(p.price.amount, p.id)}</span>
                   <Badge>{fill(t.credits, { pct: cashbackPct })}</Badge>
                 </label>
               </Card>
@@ -142,9 +146,9 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
 
       <div className="mt-5 flex items-baseline justify-between">
         <span className="text-sm text-ice-600">{t.totalLabel}</span>
-        <span className="font-display text-2xl font-semibold">{money(plan.price.amount * qty)}</span>
+        <span className="font-display text-2xl font-semibold">{money(plan.price.amount, plan.id, qty)}</span>
       </div>
-      <a href={payPath(plan.id, qty, isLocale(intl.slice(0, 2)) ? (intl.slice(0, 2) as "en") : "en")}
+      <a href={payPath(plan.id, qty, isLocale(intl.slice(0, 2)) ? (intl.slice(0, 2) as "en") : "en", cur)}
         className="mt-3 flex h-12 w-full items-center justify-center rounded-full bg-blue-500 text-base font-semibold text-white transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
         {t.checkout}
       </a>
@@ -180,7 +184,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
           </ul>
         </div>
         <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden={tab !== 1} className="pt-5 text-sm leading-relaxed text-ice-700">
-          <p>{fill(kind === "country" ? t.descCountry : t.descMulti, { name, price: money(cheapest.price.amount), count: group.plans.length })}</p>
+          <p>{fill(kind === "country" ? t.descCountry : t.descMulti, { name, price: money(cheapest.price.amount, cheapest.id), count: group.plans.length })}</p>
         </div>
         <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden={tab !== 2} className="pt-5">
           <dl className="divide-y divide-ice-100 text-sm">
@@ -201,7 +205,7 @@ export function PlanPicker({ plans, strings: t, intl, name, kind, regionName, na
             {/* Every plan of this bundle with its price: the same list as the page's structured data (T5). */}
             <Row k={t.techPrices}>
               <ul className="space-y-1">
-                {group.plans.map((p) => <li key={p.id}>{p.dataGb === null ? t.unlimited : fill(gb, { n: p.dataGb })} · {daysOf(p.validityDays)}: <span className="font-medium text-ice-900">{money(p.price.amount)}</span></li>)}
+                {group.plans.map((p) => <li key={p.id}>{p.dataGb === null ? t.unlimited : fill(gb, { n: p.dataGb })} · {daysOf(p.validityDays)}: <span className="font-medium text-ice-900">{money(p.price.amount, p.id)}</span></li>)}
               </ul>
             </Row>
             <Row k={t.techSku}><code className="text-xs">{plan.id.toUpperCase()}</code></Row>

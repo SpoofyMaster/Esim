@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COUNTRIES, REGIONS, createSearch, type SearchHit } from "@bleusim/geospatial";
 import { Flag, IconBubble, Tap, Txt } from "@/components/ui";
 import { Icon } from "@/components/Icon";
-import { catalog, formatPrice, useAsync } from "@/lib/catalog";
+import { catalog, useAsync } from "@/lib/catalog";
+import { useMoney } from "@/lib/currency";
 import { POPULAR } from "@/lib/config";
 import { C, F, R } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
@@ -15,6 +16,7 @@ type Item = { type: "header"; label: string } | { type: "hit"; hit: SearchHit };
 
 export default function Search() {
   const { t, locale, rtl } = useI18n();
+  const money = useMoney();
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState("");
   const dests = useAsync(() => catalog.destinations(), []);
@@ -55,7 +57,7 @@ export default function Search() {
           if (item.type === "header") return <Txt v="caption" style={s.header}>{item.label.toUpperCase()}</Txt>;
           const h = item.hit;
           const p = h.kind === "country" ? from.get(h.iso2) : undefined;
-          const sub = h.kind === "country" ? (p ? fmt(t.common.from, { price: formatPrice(p.amount, p.currency, locale) }) : h.sub) : h.kind === "region" ? t.search.regional : t.search.worldwide;
+          const sub = h.kind === "country" ? (p ? fmt(t.common.from, { price: money.fmt(p.amount) }) : h.sub) : h.kind === "region" ? t.search.regional : t.search.worldwide;
           return (
             <Tap onPress={() => open(h)} accessibilityRole="button" accessibilityLabel={sub ? `${h.label}, ${sub}` : h.label} style={s.row}>
               {h.kind === "country" ? <Flag iso={h.iso2} size={38} /> : <IconBubble name={h.kind === "region" ? "layers" : "globe"} tone={h.kind === "global" ? "pink" : "blue"} size={38} />}

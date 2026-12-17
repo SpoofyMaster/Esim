@@ -8,7 +8,8 @@ import { fmt, intlLocale, localePath, type Dict, type Locale } from "@/lib/i18n"
 
 function detailsHref(s: NonNullable<Selection>) { if (s.kind === "country") { const c = countryByIso2(s.iso2); return c ? `/esim/${slugOf(c)}` : null; } return s.kind === "region" ? `/esim/region/${s.id}` : "/esim/global"; }
 import { planGroups, defaultPlan, usageLabel, type Plan } from "@bleusim/catalog";
-import { catalog, formatPrice } from "@/lib/catalog";
+import { catalog } from "@/lib/catalog";
+import { useMoney } from "@/components/Money";
 import { explorer, useExplorer, type Selection } from "@/lib/store";
 import { payPath } from "@/lib/shop";
 
@@ -28,7 +29,8 @@ export function DestinationPanel() {
   const { locale, t } = useI18n();
   const P = t.panel;
   const il = intlLocale(locale);
-  const price = (p: Plan) => formatPrice(p.price.amount, p.price.currency, il);
+  const money = useMoney();
+  const price = (p: Plan) => money.fmt(p.price.amount, p.id);
 
   useEffect(() => {
     if (!selection) return;
@@ -130,7 +132,7 @@ export function DestinationPanel() {
 
       {plan && (
         <footer className="border-t border-white/10 px-6 py-4">
-          <a href={payPath(plan.id, 1, locale)} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
+          <a href={payPath(plan.id, 1, locale, money.code)} className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-500 font-medium text-white transition hover:bg-blue-400">
             {fmt(P.continue, { price: price(plan) })}
           </a>
         </footer>

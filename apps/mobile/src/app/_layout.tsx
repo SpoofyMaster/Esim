@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { View } from "react-native";
 import { I18nProvider, useI18n } from "@/i18n";
 import { SessionProvider } from "@/lib/session";
+import { CurrencyProvider } from "@/lib/currency";
 import { C } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -21,8 +22,10 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <I18nProvider>
         <SessionProvider>
+        <CurrencyProvider>
           <StatusBar style="dark" />
           <Root />
+        </CurrencyProvider>
         </SessionProvider>
       </I18nProvider>
     </SafeAreaProvider>

@@ -5,7 +5,7 @@ import { CommerceShell } from "@/components/commerce/Shell";
 import { PlanPicker } from "@/components/PlanPicker";
 import { pillarOf, travelTips } from "@/lib/content/site";
 import { visibleDocs } from "@/lib/content/load";
-import { formatPrice } from "@/lib/catalog-format";
+import { MoneyFill } from "@/components/Money";
 import { SITE, slugOf } from "@/lib/server-catalog";
 import { type MediaImage, type MediaVideo, src, srcSet } from "@/lib/media";
 import { fmt, intlLocale, localePath, type Locale } from "@/lib/i18n";
@@ -109,7 +109,7 @@ export function DestinationPage({ lang, kind, name, path, globeHref, iso2, plans
             <div>
               <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{fmt(t.title, { name })}</h1>
               <p className="mt-1 text-[var(--fg-muted)]">
-                {cheapest ? <>{fmt(t.from, { price: formatPrice(cheapest.price.amount, cheapest.price.currency, il) })}{techs.length ? ` · ${techs.join(" / ")}` : ""}{allCovered.length > 1 ? ` · ${fmt(t.countriesCount, { n: allCovered.length })}` : ""}</> : c.notAvailable}
+                {cheapest ? <><MoneyFill template={t.from} usd={cheapest.price.amount} plan={cheapest.id} />{techs.length ? ` · ${techs.join(" / ")}` : ""}{allCovered.length > 1 ? ` · ${fmt(t.countriesCount, { n: allCovered.length })}` : ""}</> : c.notAvailable}
               </p>
             </div>
           </header>

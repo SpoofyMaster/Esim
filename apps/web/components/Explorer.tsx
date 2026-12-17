@@ -2,12 +2,13 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { REGIONS, countryByIso2, flagEmoji } from "@bleusim/geospatial";
-import { COVERAGE, regionCoverage, catalog, formatPrice } from "@/lib/catalog";
+import { COVERAGE, regionCoverage, catalog } from "@/lib/catalog";
 import { explorer, selectionFromUrl, useExplorer } from "@/lib/store";
 import { SearchBox } from "./SearchBox";
 import { DestinationPanel } from "./DestinationPanel";
 import { Logo } from "./brand/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CurrencySwitcher, MoneyFill } from "./Money";
 import { useI18n } from "@/lib/i18n/client";
 import { fmt, intlLocale, localePath } from "@/lib/i18n";
 
@@ -73,6 +74,7 @@ export function Explorer() {
         {heroHidden && <div className="reveal absolute left-1/2 top-4 hidden w-[min(440px,36vw)] -translate-x-1/2 lg:block md:top-5"><SearchBox size="md" /></div>}
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+          <span className="hidden sm:inline-flex"><CurrencySwitcher /></span>
           <a href="/account/" className="whitespace-nowrap rounded-full border border-white/15 px-3 py-2 text-sm md:px-4 text-ice-100 transition hover:border-white/35 hover:text-white">{t.common.myEsims}</a>
         </div>
       </header>
@@ -123,7 +125,7 @@ function HoverTip({ prices }: { prices: Record<string, { amount: number; currenc
   return (
     <div role="status" className="glass pointer-events-none fixed z-40 rounded-xl px-3 py-2 text-sm" style={{ left: pos.x + 16, top: pos.y + 16 }}>
       <div className="flex items-center gap-2 font-medium text-white"><span aria-hidden>{flagEmoji(iso)}</span>{c?.names[locale]}</div>
-      <div className="text-xs text-ice-300">{p ? <>{fmt(t.home.from, { price: formatPrice(p.amount, p.currency, intlLocale(locale)) })}</> : t.common.notAvailable}</div>
+      <div className="text-xs text-ice-300">{p ? <><MoneyFill template={t.home.from} usd={p.amount} /></> : t.common.notAvailable}</div>
     </div>
   );
 }

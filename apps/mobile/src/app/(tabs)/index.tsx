@@ -7,7 +7,8 @@ import { REGIONS } from "@bleusim/geospatial";
 import { Screen } from "@/components/Screen";
 import { Badge, Button, Flag, IconBubble, RowCard, SandboxNote, Tap, Txt } from "@/components/ui";
 import { Icon, Logo } from "@/components/Icon";
-import { catalog, cheapest, destImage, destName, formatPrice, useAsync } from "@/lib/catalog";
+import { catalog, cheapest, destImage, destName, useAsync } from "@/lib/catalog";
+import { useMoney } from "@/lib/currency";
 import { BEST, WEB_URL } from "@/lib/config";
 import { useSession } from "@/lib/session";
 import { C, R, shadow } from "@/lib/theme";
@@ -22,7 +23,8 @@ export default function Home() {
   const regionalPlans = useAsync(() => Promise.all([...SHOWN_REGIONS.map((id) => catalog.plans(`region:${id}`)), catalog.plans("global")]), []);
   const from = new Map((dests.data ?? []).map((d) => [d.iso2, d.fromPrice]));
   const sandbox = (dests.data ?? []).some((d) => d.source === "DEV_FIXTURE");
-  const price = (p?: { amount: number; currency: string }) => (p ? fmt(t.common.from, { price: formatPrice(p.amount, p.currency, locale) }) : " ");
+  const money = useMoney();
+  const price = (p?: { amount: number; currency: string }, id?: string) => (p ? fmt(t.common.from, { price: money.fmt(p.amount, id) }) : " ");
 
   return (
     <Screen
@@ -78,7 +80,7 @@ export default function Home() {
               <LinearGradient colors={["transparent", "rgba(6,21,46,0.85)"]} style={s.regionShade} />
               <View style={s.regionText}>
                 <Txt v="h3" style={{ color: "#fff" }}>{name}</Txt>
-                <Txt v="caption" style={{ color: "rgba(255,255,255,0.88)" }}>{c ? `${price(c.price)} · ${fmt(t.common.countries, { n: plans[0]?.coverage.length ?? 0 })}` : " "}</Txt>
+                <Txt v="caption" style={{ color: "rgba(255,255,255,0.88)" }}>{c ? `${price(c.price, c.id)} · ${fmt(t.common.countries, { n: plans[0]?.coverage.length ?? 0 })}` : " "}</Txt>
               </View>
             </Tap>
           );
@@ -87,7 +89,7 @@ export default function Home() {
       {(() => {
         const plans = regionalPlans.data?.[SHOWN_REGIONS.length] ?? [];
         const c = cheapest(plans);
-        return <RowCard title={t.common.global} sub={c ? `${price(c.price)} · ${fmt(t.common.countries, { n: plans[0]?.coverage.length ?? 0 })}` : " "} leading={<IconBubble name="globe" tone="pink" />} onPress={() => router.push({ pathname: "/plans/[dest]", params: { dest: "global" } })} />;
+        return <RowCard title={t.common.global} sub={c ? `${price(c.price, c.id)} · ${fmt(t.common.countries, { n: plans[0]?.coverage.length ?? 0 })}` : " "} leading={<IconBubble name="globe" tone="pink" />} onPress={() => router.push({ pathname: "/plans/[dest]", params: { dest: "global" } })} />;
       })()}
       {sandbox && <SandboxNote text={t.common.sandbox} />}
 

@@ -175,6 +175,7 @@ const fr: Dict = {
     "legal": "En continuant, vous acceptez les Conditions d’utilisation et la Politique de confidentialité.",
     "settings": "Réglages",
     "language": "Langue",
+    "currency": "Devise",
     "legalTitle": "Mentions légales",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation",

@@ -7,6 +7,8 @@ import { REGIONS, countryByIso2 } from "@bleusim/geospatial";
 import { planById } from "@bleusim/catalog";
 import { Logo } from "@/components/brand/Logo";
 import { formatPrice } from "@/lib/catalog";
+import { useCurrency } from "@/lib/currency";
+import { CurrencySwitcher } from "@/components/Money";
 import { fmt, intlLocale, localePath, type Locale } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { readTouch, track } from "@/lib/attribution";
@@ -67,6 +69,7 @@ export function PayView() {
   const [who, setWho] = useState<Who | null>(null);
   const [me, setMe] = useState<Me | null>(null);
   const [useCredits, setUseCredits] = useState(true);
+  const { code: curCode, list: curList, ready: curReady } = useCurrency();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const stripeRef = useRef<any>(null); const elementsRef = useRef<any>(null);
   const mountRef = useRef<HTMLDivElement>(null);
@@ -79,14 +82,22 @@ export function PayView() {
     setPlanId(id);
     setQty(Math.min(5, Math.max(1, Number.parseInt(p.get("qty") ?? "1", 10) || 1)));
     if (!/^bls-[a-z0-9-]{3,40}$/.test(id)) { setFatal(S.unknownPlan); return; }
-    shopApi<ShopPlan>(`/plan?sku=${encodeURIComponent(id.toUpperCase())}`)
-      .then((sp) => { if (sp.accounts?.enabled) initAuth(sp.accounts); setShop(sp); if (!sp.stripe.ready) setFatal(S.notOpen); })
-      .catch((e) => setFatal(e instanceof ShopError && e.status === 404 ? S.unknownPlan : S.genericError));
   }, [S]);
+  // Price from the shop, in the visitor's currency (asked again when they change it in the menu).
+  useEffect(() => {
+    if (!planId || !curReady || !/^bls-[a-z0-9-]{3,40}$/.test(planId)) return;
+    let alive = true;
+    shopApi<ShopPlan>(`/plan?sku=${encodeURIComponent(planId.toUpperCase())}&cur=${encodeURIComponent(curCode)}`)
+      .then((sp) => { if (!alive) return; if (sp.accounts?.enabled) initAuth(sp.accounts); setShop(sp); if (!sp.stripe.ready) setFatal(S.notOpen); })
+      .catch((e) => alive && setFatal(e instanceof ShopError && e.status === 404 ? S.unknownPlan : S.genericError));
+    return () => { alive = false; };
+  }, [S, planId, curCode, curReady]);
 
   const local = planId ? planById(planId) : null;
   const unit = shop?.price ?? local?.price.amount ?? 0;
   const currency = shop?.currency ?? local?.price.currency ?? "USD";
+  // Credits and cashback are kept in USD; shown here in the order's currency at today's rate (the shop does the same).
+  const rate = currency === "USD" ? 1 : (curList.find((c) => c.code === currency)?.rate ?? 1);
   const total = Math.round(unit * qty * 100) / 100;
   const cents = Math.round(unit * 100) * qty;
 
@@ -106,11 +117,11 @@ export function PayView() {
     return onAuthChange(() => { refreshWho(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accounts?.enabled]);
-  const balanceCents = Math.round((me?.credits.balance ?? 0) * 100);
+  const balanceCents = Math.floor(Math.round((me?.credits.balance ?? 0) * 100) * rate);
   let creditCents = useCredits ? Math.min(balanceCents, cents) : 0;
   if (creditCents < cents && cents - creditCents < 50) creditCents = Math.max(0, cents - 50); // Stripe minimum $0.50
   const payCents = cents - creditCents;
-  const earnCents = accounts?.enabled ? Math.floor((payCents * (accounts.credits.cashbackPercent ?? 0)) / 100) : 0;
+  const earnCents = accounts?.enabled ? Math.floor((payCents / rate * (accounts.credits.cashbackPercent ?? 0)) / 100) : 0; // USD cents
   const needSignIn = !!accounts?.required && !who;
 
   // Stripe Payment Element (deferred intent: the PaymentIntent is created only when the customer pays).
@@ -133,7 +144,7 @@ export function PayView() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shop]);
-  useEffect(() => { if (payCents > 0) elementsRef.current?.update({ amount: payCents }); }, [payCents]);
+  useEffect(() => { if (payCents > 0) elementsRef.current?.update({ amount: payCents, currency: currency.toLowerCase() }); }, [payCents, currency]);
 
   useEffect(() => {
     if (shop && local) track("begin_checkout", { currency, value: total, items: [{ item_id: shop.sku, item_name: shop.name, quantity: qty, price: unit }] });
@@ -162,7 +173,7 @@ export function PayView() {
         const { error: subErr } = await elements.submit();
         if (subErr) { setErr(subErr.message ?? S.genericError); setBusy(false); return; }
       }
-      const o = await shopApi<CheckoutResult>("/checkout", { method: "POST", token: who?.token, json: { sku: shop.sku, qty, email: buyer, lang, idem, useCredits: creditCents > 0, attribution: attribution() } });
+      const o = await shopApi<CheckoutResult>("/checkout", { method: "POST", token: who?.token, json: { sku: shop.sku, qty, email: buyer, lang, idem, currency, useCredits: creditCents > 0, attribution: attribution() } });
       if (o.paid) return done(o);
       if (mockPay) {
         await shopApi<ShopOrder>("/confirm", { method: "POST", json: { order: o.order, key: o.key, mockPay: true } });
@@ -273,7 +284,7 @@ export function PayView() {
             </div>
           </div>
           <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-sm font-medium">{S.total}</span>
+            <span className="flex items-center gap-2 text-sm font-medium">{S.total}<CurrencySwitcher tone="adaptive" /></span>
             <span className={`font-display font-semibold ${creditCents > 0 ? "text-base text-[#5B6B86] line-through" : "text-2xl"}`}>{shop ? formatPrice(total, currency, il) : S.loading}</span>
           </div>
           {creditCents > 0 && (<>
@@ -282,7 +293,7 @@ export function PayView() {
           </>)}
           {earnCents > 0 && (
             <div className="mt-4 rounded-xl bg-[#EEF3FF] px-3 py-2.5 text-sm">
-              <div className="flex justify-between font-medium text-[#0047D6]"><span>{A.earn}</span><span>+{formatPrice(earnCents / 100, currency, il)}</span></div>
+              <div className="flex justify-between font-medium text-[#0047D6]"><span>{A.earn}</span><span>+{formatPrice(earnCents / 100, "USD", il)}</span></div>
               <p className="mt-0.5 text-xs text-[#5B6B86]">{fmt(A.earnHint, { pct: accounts!.credits.cashbackPercent })}</p>
             </div>
           )}

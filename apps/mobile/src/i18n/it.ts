@@ -175,6 +175,7 @@ const it: Dict = {
     "legal": "Continuando accetti i Termini di servizio e l’Informativa sulla privacy.",
     "settings": "Impostazioni",
     "language": "Lingua",
+    "currency": "Valuta",
     "legalTitle": "Note legali",
     "privacy": "Informativa sulla privacy",
     "terms": "Termini di servizio",

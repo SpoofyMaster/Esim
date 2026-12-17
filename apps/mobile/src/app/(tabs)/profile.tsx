@@ -7,6 +7,7 @@ import { SignInPanel } from "@/components/SignInPanel";
 import { Card, IconBubble, RowCard, SandboxNote, Tap, Txt } from "@/components/ui";
 import { Icon, Logo } from "@/components/Icon";
 import { useSession } from "@/lib/session";
+import { useCurrency } from "@/lib/currency";
 import { WEB_URL } from "@/lib/config";
 import { C } from "@/lib/theme";
 import { LOCALES, LOCALE_NAMES, fmt, useI18n, type Locale } from "@/i18n";
@@ -15,6 +16,7 @@ import { LOCALES, LOCALE_NAMES, fmt, useI18n, type Locale } from "@/i18n";
 export default function Profile() {
   const { t, locale, setLocale } = useI18n();
   const { user, signOut, deleteAccount } = useSession();
+  const { code: curCode, list: curList, setCurrency } = useCurrency();
   const web = (path: string) => WebBrowser.openBrowserAsync(`${WEB_URL}${locale === "en" ? "" : `/${locale}`}${path}`);
 
   function confirmDelete() {
@@ -32,6 +34,14 @@ export default function Profile() {
     if (Platform.OS === "ios") ActionSheetIOS.showActionSheetWithOptions({ options: [...names, t.search.cancel], cancelButtonIndex: names.length, title: t.profile.language }, pick);
     else Alert.alert(t.profile.language, undefined, [...LOCALES.map((l, i) => ({ text: names[i]!, onPress: () => pick(i) })), { text: t.search.cancel, style: "cancel" as const }]);
   }
+
+  function chooseCurrency() {
+    const names = curList.map((c) => `${c.symbol} - ${c.name}`);
+    const pick = (i: number) => { const c = curList[i]; if (c) setCurrency(c.code); };
+    if (Platform.OS === "ios") ActionSheetIOS.showActionSheetWithOptions({ options: [...names, t.search.cancel], cancelButtonIndex: names.length, title: t.profile.currency }, pick);
+    else Alert.alert(t.profile.currency, undefined, [...names.map((n, i) => ({ text: n, onPress: () => pick(i) })), { text: t.search.cancel, style: "cancel" as const }]);
+  }
+  const curNow = curList.find((c) => c.code === curCode);
 
   return (
     <Screen title={user ? t.profile.title : undefined}>
@@ -52,6 +62,7 @@ export default function Profile() {
 
       <Txt v="h2" style={{ marginTop: 28 }}>{t.profile.settings}</Txt>
       <RowCard title={t.profile.language} sub={LOCALE_NAMES[locale]} leading={<IconBubble name="language" />} onPress={chooseLanguage} />
+      <RowCard title={t.profile.currency} sub={curNow ? `${curNow.code} · ${curNow.symbol} - ${curNow.name}` : curCode} leading={<IconBubble name="wallet" />} onPress={chooseCurrency} />
       {user && (
         <>
           <Txt v="h2" style={{ marginTop: 18 }}>{t.profile.account}</Txt>

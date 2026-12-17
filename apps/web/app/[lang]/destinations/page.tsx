@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { COUNTRIES, REGIONS, flagEmoji } from "@bleusim/geospatial";
 import { CommerceShell } from "@/components/commerce/Shell";
 import { serverCatalog, slugOf } from "@/lib/server-catalog";
-import { formatPrice } from "@/lib/catalog-format";
+import { MoneyFill } from "@/components/Money";
 import { fmt, intlLocale, isLocale, localePath } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/dicts";
 export const revalidate = 300;
@@ -34,7 +34,7 @@ export default async function Page({ params }: P) {
       <h2 className="mt-10 font-display text-xl font-semibold">{t.directory.countries}</h2>
       <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {rows.map(({ d, c }) => (
-          <li key={c.iso2}><a href={L(`/esim/${slugOf(c)}`)} className="flex items-center gap-3 rounded-xl border border-[var(--border)] px-4 py-3 hover:bg-[var(--bg-subtle)]"><span aria-hidden className="text-xl">{flagEmoji(c.iso2!)}</span><span className="flex-1">{c.names[lang]}</span><span className="text-sm text-[var(--fg-muted)]">{fmt(t.directory.from, { price: formatPrice(d.fromPrice.amount, d.fromPrice.currency, il) })}</span></a></li>
+          <li key={c.iso2}><a href={L(`/esim/${slugOf(c)}`)} className="flex items-center gap-3 rounded-xl border border-[var(--border)] px-4 py-3 hover:bg-[var(--bg-subtle)]"><span aria-hidden className="text-xl">{flagEmoji(c.iso2!)}</span><span className="flex-1">{c.names[lang]}</span><span className="text-sm text-[var(--fg-muted)]"><MoneyFill template={t.directory.from} usd={d.fromPrice.amount} /></span></a></li>
         ))}
       </ul>
     </CommerceShell>

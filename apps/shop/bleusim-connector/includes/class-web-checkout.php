@@ -65,11 +65,13 @@ class BleuSIM_Web_Checkout
         if (!$p) {
             return self::err('unknown_plan', 'This plan is not available.', 404);
         }
+        [$price, $cur] = BleuSIM_Currency::price($p, (string) ($r->get_param('cur') ?: 'USD'));
         return [
             'sku' => $p->get_sku(),
             'name' => $p->get_name(),
-            'price' => (float) $p->get_price(),
-            'currency' => get_woocommerce_currency(),
+            'price' => $price,
+            'currency' => $cur,
+            'priceUsd' => (float) $p->get_price(),
             'stripe' => ['ready' => BleuSIM_Stripe::ready(), 'publishableKey' => BleuSIM_Stripe::publishable_key(), 'test' => BleuSIM_Stripe::test_mode(), 'mock' => BleuSIM_Stripe::mock()],
             'accounts' => self::accounts_info(),
         ];
@@ -122,6 +124,9 @@ class BleuSIM_Web_Checkout
             return self::err('bad_email', 'Enter a valid email address.');
         }
         $use_credits = $user && !empty($j['useCredits']);
+        // Currency the visitor chose (or was given from their country). The price is always recomputed here.
+        [$unit, $cur, $how] = BleuSIM_Currency::price($p, (string) ($j['currency'] ?? 'USD'));
+        $rate = BleuSIM_Currency::rate($cur) ?: 1.0; // units of $cur per 1 USD, for credits and cashback
         $lang = in_array($j['lang'] ?? '', BLEUSIM_LANGS, true) ? (string) $j['lang'] : 'en';
         $idem = preg_replace('/[^A-Za-z0-9-]/', '', (string) ($j['idem'] ?? ''));
         if (!BleuSIM_Stripe::ready()) {
@@ -129,13 +134,13 @@ class BleuSIM_Web_Checkout
         }
 
         // Same click sent twice (double tap, retry): give back the same unpaid order instead of a new one.
-        $idem_key = $idem !== '' ? 'bleusim_idem_' . md5($idem . '|' . strtolower($email) . '|' . $p->get_sku() . '|' . $qty . '|' . ($use_credits ? 'c' : '')) : '';
+        $idem_key = $idem !== '' ? 'bleusim_idem_' . md5($idem . '|' . strtolower($email) . '|' . $p->get_sku() . '|' . $qty . '|' . ($use_credits ? 'c' : '') . '|' . $cur) : '';
         if ($idem_key !== '' && ($prev = (int) get_transient($idem_key))) {
             $o = wc_get_order($prev);
             if ($o && $o->needs_payment()) {
                 try {
                     $pi = BleuSIM_Stripe::get_intent((string) $o->get_meta('_stripe_intent_id'));
-                    return ['order' => $o->get_id(), 'key' => $o->get_order_key(), 'clientSecret' => (string) ($pi['client_secret'] ?? ''), 'total' => (float) $o->get_total(), 'paid' => false];
+                    return ['order' => $o->get_id(), 'key' => $o->get_order_key(), 'clientSecret' => (string) ($pi['client_secret'] ?? ''), 'total' => (float) $o->get_total(), 'currency' => $o->get_currency(), 'paid' => false];
                 } catch (Throwable $e) {
                     // fall through: create a fresh order
                 }
@@ -149,7 +154,12 @@ class BleuSIM_Web_Checkout
         if (is_wp_error($order)) {
             return self::err('order_failed', 'The order could not be created.', 500);
         }
-        $order->add_product($p, $qty);
+        $order->set_currency($cur);
+        $line = round($unit * $qty, 2);
+        $order->add_product($p, $qty, ['subtotal' => $line, 'total' => $line]);
+        $order->update_meta_data('_bleusim_price_rule', $how);
+        $order->update_meta_data('_bleusim_fx_rate', (string) $rate);
+        $order->update_meta_data('_bleusim_list_usd', (string) round((float) $p->get_price() * $qty, 2));
         $order->set_billing_email($email);
         $order->set_customer_ip_address(WC_Geolocation::get_ip_address());
         $order->set_customer_user_agent(substr((string) $r->get_header('user_agent'), 0, 250));
@@ -179,23 +189,28 @@ class BleuSIM_Web_Checkout
 
         // BleuSIM credits: taken now (locked to this order), given back if the order is cancelled or never paid.
         if ($use_credits) {
+            // Credits are kept in USD cents; the order may be in A$, € or £: convert at today's rate (no markup).
             $total = (int) round((float) $order->get_total() * 100);
-            $want = min(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)), $total);
+            $have = (int) floor(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)) * $rate);
+            $want = min($have, $total);
             if ($want < $total && $total - $want < 50) {
-                $want = max(0, $total - 50); // Stripe cannot charge less than $0.50: leave at least that to pay by card
+                $want = max(0, $total - 50); // Stripe cannot charge less than 0.50: leave at least that to pay by card
             }
-            $used = BleuSIM_Accounts::spend(BleuSIM_Accounts::wallet($user['id'], $test), $want, $order->get_id());
+            $want_usd = $cur === 'USD' ? $want : (int) min(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)), (int) ceil($want / $rate));
+            $used = BleuSIM_Accounts::spend(BleuSIM_Accounts::wallet($user['id'], $test), $want_usd, $order->get_id());
+            $used_cur = $cur === 'USD' ? $used : min($want, (int) floor($used * $rate));
             if ($used > 0) {
                 $fee = new WC_Order_Item_Fee();
                 $fee->set_name(bleusim_t($lang, 'credits_line'));
-                $fee->set_amount((string) (-$used / 100));
-                $fee->set_total((string) (-$used / 100));
+                $fee->set_amount((string) (-$used_cur / 100));
+                $fee->set_total((string) (-$used_cur / 100));
                 $fee->set_tax_status('none');
                 $order->add_item($fee);
                 $order->update_meta_data('_bleusim_credits_used', (string) $used);
                 $order->calculate_totals(false);
                 $order->save();
-                $order->add_order_note(sprintf('BleuSIM credits: %s used by the customer.', wc_price($used / 100, ['currency' => $order->get_currency()])));
+                $order->add_order_note(sprintf('BleuSIM credits: %s used by the customer%s.', wc_price($used / 100, ['currency' => 'USD']),
+                    $cur === 'USD' ? '' : ' (' . wc_price($used_cur / 100, ['currency' => $cur]) . ' on this order)'));
             }
         }
         if ((float) $order->get_total() <= 0) {
@@ -208,7 +223,7 @@ class BleuSIM_Web_Checkout
             if ($idem_key !== '') {
                 set_transient($idem_key, $order->get_id(), HOUR_IN_SECONDS);
             }
-            return ['order' => $order->get_id(), 'key' => $order->get_order_key(), 'clientSecret' => '', 'total' => 0.0, 'paid' => true];
+            return ['order' => $order->get_id(), 'key' => $order->get_order_key(), 'clientSecret' => '', 'total' => 0.0, 'currency' => $cur, 'paid' => true];
         }
 
         try {
@@ -219,7 +234,7 @@ class BleuSIM_Web_Checkout
         }
         $order->update_meta_data('_stripe_intent_id', (string) $pi['id']);
         $order->save();
-        $order->add_order_note('BleuSIM: order created on bleusim.com (' . $lang . '), Stripe PaymentIntent ' . $pi['id'] . '.');
+        $order->add_order_note('BleuSIM: order created on bleusim.com (' . $lang . ', ' . $cur . ($how === 'base' ? '' : ' ' . $how . ' price') . '), Stripe PaymentIntent ' . $pi['id'] . '.');
         if ($idem_key !== '') {
             set_transient($idem_key, $order->get_id(), HOUR_IN_SECONDS);
         }
@@ -229,7 +244,7 @@ class BleuSIM_Web_Checkout
         if ($order->get_meta('_bleusim_credits_used') !== '') {
             as_schedule_single_action(time() + HOUR_IN_SECONDS + 5 * MINUTE_IN_SECONDS, 'bleusim_release_unpaid', [$order->get_id()], 'bleusim');
         }
-        return ['order' => $order->get_id(), 'key' => $order->get_order_key(), 'clientSecret' => (string) $pi['client_secret'], 'total' => (float) $order->get_total(), 'paid' => false];
+        return ['order' => $order->get_id(), 'key' => $order->get_order_key(), 'clientSecret' => (string) $pi['client_secret'], 'total' => (float) $order->get_total(), 'currency' => $cur, 'paid' => false];
     }
 
     private static function order_from(WP_REST_Request $r): ?WC_Order
@@ -282,6 +297,9 @@ class BleuSIM_Web_Checkout
         $order->update_meta_data('_stripe_currency', strtoupper((string) $pi['currency']));
         $order->add_order_note('BleuSIM: Stripe confirms the payment (' . $pid . ').');
         $order->payment_complete($charge !== '' ? $charge : $pid);
+        if ($charge !== '' && function_exists('as_schedule_single_action')) {
+            as_schedule_single_action(time() + 5 * MINUTE_IN_SECONDS, 'bleusim_record_margin', [$order->get_id()], 'bleusim');
+        }
         return 'paid';
     }
 

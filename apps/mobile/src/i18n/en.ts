@@ -161,6 +161,7 @@ const en = {
     legal: "By continuing you accept the Terms of Service and the Privacy Policy.",
     settings: "Settings",
     language: "Language",
+    currency: "Currency",
     legalTitle: "Legal",
     privacy: "Privacy Policy",
     terms: "Terms of Service",

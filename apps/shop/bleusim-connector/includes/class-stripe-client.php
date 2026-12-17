@@ -80,6 +80,15 @@ class BleuSIM_Stripe
         return self::call('GET', '/v1/payment_intents/' . $id, null, null);
     }
 
+    /** A charge with its balance transaction (what Stripe actually pays out, in USD, after fees and conversion). */
+    public static function get_charge_balance(string $id): array
+    {
+        if (!preg_match('/^ch_[A-Za-z0-9]+$/', $id) || self::mock()) {
+            throw new BleuSIM_Stripe_Error('no real charge');
+        }
+        return self::call('GET', '/v1/charges/' . $id . '?expand%5B%5D=balance_transaction', null, null);
+    }
+
     /** Lets Apple Pay / Google Pay appear on bleusim.com (Stripe "payment method domains"). */
     public static function register_domain(string $domain): array
     {

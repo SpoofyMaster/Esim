@@ -11,7 +11,8 @@ import { COUNTRIES, REGIONS } from "@bleusim/geospatial";
 import { planGroups, defaultPlan, bundleName, usageLabel, dataExitLabel, type PlanGroup } from "@bleusim/catalog";
 import { Button, Flag, IconBubble, Tap, Txt } from "@/components/ui";
 import { Icon, type IconName } from "@/components/Icon";
-import { catalog, destImage, destName, formatPrice, useAsync, type Plan } from "@/lib/catalog";
+import { catalog, destImage, destName, useAsync, type Plan } from "@/lib/catalog";
+import { useMoney } from "@/lib/currency";
 import { DEFAULT_RULES } from "@/lib/credits";
 import { C, F, R, shadow } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
@@ -43,7 +44,8 @@ export default function Plans() {
   const plan = group?.plans.find((p) => p.id === sel) ?? (group ? defaultPlan(group) : null);
 
   const nameOf = (iso: string) => COUNTRIES.find((c) => c.iso2 === iso)?.names[locale] ?? iso;
-  const price = (n: number, cur: string) => formatPrice(n, cur, locale);
+  const money = useMoney();
+  const price = (n: number, _cur: string, id?: string, q = 1) => money.fmt(n, id, q);
   const daysOf = (n: number) => fmt(n === 1 ? k.day : k.days, { n });
   const credits = fmt(k.credits, { pct: DEFAULT_RULES.cashbackPercent });
   const multi = (plan?.coverage.length ?? 0) > 1;
@@ -108,7 +110,7 @@ export default function Plans() {
                   return (
                     <View key="unl" style={s.half}>
                       <View style={[s.card, on && s.cardOn, { flex: 1 }]}>
-                        <Tap onPress={() => setSel(shown.id)} accessibilityRole="radio" accessibilityState={{ checked: !!on }} accessibilityLabel={`${k.unlimited}, ${daysOf(shown.validityDays)}, ${price(shown.price.amount, shown.price.currency)}`}>
+                        <Tap onPress={() => setSel(shown.id)} accessibilityRole="radio" accessibilityState={{ checked: !!on }} accessibilityLabel={`${k.unlimited}, ${daysOf(shown.validityDays)}, ${price(shown.price.amount, shown.price.currency, shown.id)}`}>
                           <Radio on={!!on} />
                           <Txt style={s.cardName}>{k.unlimited}</Txt>
                         </Tap>
@@ -119,7 +121,7 @@ export default function Plans() {
                         </View>
                         <Txt v="caption" style={{ marginTop: 4 }} numberOfLines={2}>{usageLabel(shown.usage, shown, k)[0] ?? ""}</Txt>
                         <View style={{ flex: 1 }} />
-                        <Txt style={s.cardPrice}>{price(shown.price.amount, shown.price.currency)}</Txt>
+                        <Txt style={s.cardPrice}>{price(shown.price.amount, shown.price.currency, shown.id)}</Txt>
                         <Badge text={credits} />
                       </View>
                     </View>
@@ -131,13 +133,13 @@ export default function Plans() {
                   <View key={p.id} style={[s.half, p.featured && { paddingTop: 0 }]}>
                     {p.featured && <View style={[s.tabTop, { backgroundColor: on ? C.ink : C.blue }]}><Txt style={s.tabTopTxt}>{k.recommended}</Txt></View>}
                     <Tap onPress={() => setSel(p.id)} accessibilityRole="radio" accessibilityState={{ checked: on }}
-                      accessibilityLabel={`${fmt(t.common.gb, { n: p.dataGb! })}, ${daysOf(p.validityDays)}, ${price(p.price.amount, p.price.currency)}`}
+                      accessibilityLabel={`${fmt(t.common.gb, { n: p.dataGb! })}, ${daysOf(p.validityDays)}, ${price(p.price.amount, p.price.currency, p.id)}`}
                       style={[s.card, on && s.cardOn, p.featured && s.cardTabbed, { flex: 1 }]}>
                       <Radio on={on} />
                       <Txt style={s.cardName}>{fmt(t.common.gb, { n: p.dataGb! })}</Txt>
                       <Txt style={s.cardDays}>{daysOf(p.validityDays)}</Txt>
                       <View style={{ flex: 1 }} />
-                      <Txt style={s.cardPrice}>{price(p.price.amount, p.price.currency)}</Txt>
+                      <Txt style={s.cardPrice}>{price(p.price.amount, p.price.currency, p.id)}</Txt>
                       <Badge text={credits} />
                     </Tap>
                   </View>
@@ -195,9 +197,9 @@ export default function Plans() {
         <View style={[s.footer, { paddingBottom: insets.bottom + 12 }]}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
             <Txt v="small">{k.totalLabel}{qty > 1 ? ` · ${qty} eSIMs` : ""}</Txt>
-            <Txt v="h2" style={{ fontSize: 22 }}>{price(plan.price.amount * qty, plan.price.currency)}</Txt>
+            <Txt v="h2" style={{ fontSize: 22 }}>{price(plan.price.amount, plan.price.currency, plan.id, qty)}</Txt>
           </View>
-          <Button title={k.checkout} onPress={async () => { const { data } = await supabase.auth.getSession(); await WebBrowser.openBrowserAsync(buyUrl(plan.id, qty, locale, data.session?.access_token)); }} />
+          <Button title={k.checkout} onPress={async () => { const { data } = await supabase.auth.getSession(); await WebBrowser.openBrowserAsync(buyUrl(plan.id, qty, locale, data.session?.access_token, money.code)); }} />
           <View style={{ flexDirection: "row", justifyContent: "center", gap: 14, marginTop: 8 }}>
             {[k.trustPay, k.trustDelivery].map((x) => <View key={x} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><Icon name="check" size={13} color={C.blue} /><Txt v="caption">{x}</Txt></View>)}
           </View>

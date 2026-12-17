@@ -1,7 +1,7 @@
 "use client";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 
-export interface TabCard { key: string; title: string; sub: string; href: string; flag?: string; image?: string }
+export interface TabCard { key: string; title: string; sub: ReactNode; href: string; flag?: string; image?: string }
 export interface TabDef { id: string; label: string; cards: TabCard[] }
 
 const Arrow = () => (
