@@ -8,7 +8,7 @@ import { SHOP_URL } from "@/lib/shop";
 
 export interface CurrencyInfo {
   code: string; symbol: string; name: string; mode: "base" | "fixed" | "convert";
-  markup: number; fallback: "usd" | "convert"; rate: number | null; prices?: Record<string, number>;
+  markup: number; fallback: "usd" | "convert"; rate: number | null; decimals?: number; prices?: Record<string, number>;
 }
 interface State { code: string; list: CurrencyInfo[]; ready: boolean }
 
@@ -65,9 +65,10 @@ export function useCurrency() {
   return s;
 }
 
-/** 16.20 -> 16.99, 16.99 -> 16.99 (same as the shop). */
-const up99 = (x: number) => {
+/** 16.20 -> 16.99, 16.99 -> 16.99; yen: up to the next 10 (same as the shop). */
+const up99 = (x: number, decimals = 2) => {
   const v = Math.round(x * 10000) / 10000;
+  if (decimals === 0) return Math.ceil(v / 10) * 10;
   let p = Math.floor(v) + 0.99;
   if (p + 1e-9 < v) p += 1;
   return Math.round(p * 100) / 100;
@@ -83,7 +84,7 @@ export function priceIn(usd: number, planId: string | undefined, code: string, l
     if (c.fallback !== "convert") return { amount: usd, currency: "USD" };
   }
   if (!c.rate) return { amount: usd, currency: "USD" };
-  return { amount: up99(usd * c.rate * (1 + c.markup / 100)), currency: code };
+  return { amount: up99(usd * c.rate * (1 + c.markup / 100), c.decimals ?? 2), currency: code };
 }
 
 export { formatPrice as formatMoney } from "@/lib/catalog-format";

@@ -42,11 +42,17 @@ final class BleuSIM_Currency
     /** @return array<string, array{symbol:string,name:string,mode:string,markup?:float,fallback?:string,min?:int}> */
     public static function defaults(): array
     {
+        // Same list and order as the menu on saily.com.
         return [
             'USD' => ['symbol' => 'US$', 'name' => 'US dollar', 'mode' => 'base'],
-            'AUD' => ['symbol' => 'A$', 'name' => 'Australian dollar', 'mode' => 'fixed', 'fallback' => 'convert', 'markup' => 3.0],
             'EUR' => ['symbol' => '€', 'name' => 'Euro', 'mode' => 'convert', 'markup' => 3.0],
             'GBP' => ['symbol' => '£', 'name' => 'British pound', 'mode' => 'convert', 'markup' => 3.0],
+            'CHF' => ['symbol' => 'CHF', 'name' => 'Swiss franc', 'mode' => 'convert', 'markup' => 3.0],
+            'CAD' => ['symbol' => 'CA$', 'name' => 'Canadian dollar', 'mode' => 'convert', 'markup' => 3.0],
+            'AUD' => ['symbol' => 'A$', 'name' => 'Australian dollar', 'mode' => 'fixed', 'fallback' => 'convert', 'markup' => 3.0],
+            'SEK' => ['symbol' => 'kr', 'name' => 'Swedish krona', 'mode' => 'convert', 'markup' => 3.0],
+            'JPY' => ['symbol' => '¥', 'name' => 'Japanese yen', 'mode' => 'convert', 'markup' => 3.0],
+            'MXN' => ['symbol' => 'MXN', 'name' => 'Mexican peso', 'mode' => 'convert', 'markup' => 3.0],
         ];
     }
 
@@ -125,11 +131,26 @@ final class BleuSIM_Currency
             return null;
         }
         $x = round($usd * $rate * (1 + ((float) ($c['markup'] ?? 0)) / 100), 4);
+        if (self::decimals($cur) === 0) {
+            return (float) (ceil($x / 10) * 10); // yen: up to the next 10 (¥1,234 -> ¥1,240)
+        }
         $p = floor($x) + 0.99;
         if ($p + 1e-9 < $x) {
             $p += 1;
         }
         return round($p, 2);
+    }
+
+    /** Decimals of a currency (Stripe "zero-decimal" currencies such as JPY have none). */
+    public static function decimals(string $cur): int
+    {
+        return in_array(strtoupper($cur), ['JPY', 'KRW', 'VND', 'CLP', 'ISK', 'UGX', 'XAF', 'XOF', 'PYG', 'RWF', 'BIF', 'DJF', 'GNF', 'KMF', 'MGA', 'VUV', 'XPF'], true) ? 0 : 2;
+    }
+
+    /** Smallest unit per major unit, for Stripe amounts: 100 (cents), or 1 for yen. */
+    public static function minor(string $cur): int
+    {
+        return self::decimals($cur) === 0 ? 1 : 100;
     }
 
     public static function fixed_price(WC_Product $p, string $cur): ?float
@@ -170,7 +191,8 @@ final class BleuSIM_Currency
         $cc = strtoupper($cc);
         $euro = ['AT', 'BE', 'HR', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES',
             'AD', 'MC', 'SM', 'VA', 'ME', 'XK', 'GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF'];
-        $map = ['AU' => 'AUD', 'GB' => 'GBP', 'GG' => 'GBP', 'JE' => 'GBP', 'IM' => 'GBP', 'CA' => 'CAD', 'CH' => 'CHF', 'LI' => 'CHF'];
+        $map = ['AU' => 'AUD', 'GB' => 'GBP', 'GG' => 'GBP', 'JE' => 'GBP', 'IM' => 'GBP', 'CA' => 'CAD', 'CH' => 'CHF', 'LI' => 'CHF',
+            'SE' => 'SEK', 'JP' => 'JPY', 'MX' => 'MXN'];
         $cur = in_array($cc, $euro, true) ? 'EUR' : ($map[$cc] ?? 'USD');
         return self::supported($cur) ? $cur : 'USD';
     }
@@ -241,7 +263,7 @@ final class BleuSIM_Currency
         $out = [];
         foreach (self::all() as $code => $c) {
             $row = ['code' => $code, 'symbol' => $c['symbol'], 'name' => $c['name'], 'mode' => $c['mode'],
-                'markup' => (float) ($c['markup'] ?? 0), 'fallback' => $c['fallback'] ?? 'usd', 'rate' => self::rate($code)];
+                'markup' => (float) ($c['markup'] ?? 0), 'fallback' => $c['fallback'] ?? 'usd', 'rate' => self::rate($code), 'decimals' => self::decimals($code)];
             if ($c['mode'] === 'fixed') {
                 $row['prices'] = self::fixed_map($code);
             }

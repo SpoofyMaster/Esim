@@ -98,8 +98,9 @@ export function PayView() {
   const currency = shop?.currency ?? local?.price.currency ?? "USD";
   // Credits and cashback are kept in USD; shown here in the order's currency at today's rate (the shop does the same).
   const rate = currency === "USD" ? 1 : (curList.find((c) => c.code === currency)?.rate ?? 1);
+  const mu = curList.find((c) => c.code === currency)?.decimals === 0 ? 1 : 100; // Stripe amounts: cents, or yen
   const total = Math.round(unit * qty * 100) / 100;
-  const cents = Math.round(unit * 100) * qty;
+  const cents = Math.round(unit * mu) * qty;
 
   // Account (Supabase) and BleuSIM credits.
   const accounts = shop?.accounts;
@@ -117,11 +118,12 @@ export function PayView() {
     return onAuthChange(() => { refreshWho(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accounts?.enabled]);
-  const balanceCents = Math.floor(Math.round((me?.credits.balance ?? 0) * 100) * rate);
+  const balanceCents = Math.floor((me?.credits.balance ?? 0) * rate * mu);
   let creditCents = useCredits ? Math.min(balanceCents, cents) : 0;
-  if (creditCents < cents && cents - creditCents < 50) creditCents = Math.max(0, cents - 50); // Stripe minimum $0.50
+  const floor = mu === 1 ? 100 : 50; // Stripe minimum charge (about 0.50; ¥100)
+  if (creditCents < cents && cents - creditCents < floor) creditCents = Math.max(0, cents - floor);
   const payCents = cents - creditCents;
-  const earnCents = accounts?.enabled ? Math.floor((payCents / rate * (accounts.credits.cashbackPercent ?? 0)) / 100) : 0; // USD cents
+  const earnCents = accounts?.enabled ? Math.floor((payCents / mu * 100 / rate * (accounts.credits.cashbackPercent ?? 0)) / 100) : 0; // USD cents
   const needSignIn = !!accounts?.required && !who;
 
   // Stripe Payment Element (deferred intent: the PaymentIntent is created only when the customer pays).
@@ -229,7 +231,7 @@ export function PayView() {
 
           {who && balanceCents > 0 && (
             <label className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#BFE6D2] bg-[#EFFAF4] px-4 py-3">
-              <span><span className="block text-sm font-medium">{A.useCredits}</span><span className="text-xs text-[#2A6A4A]">{fmt(A.available, { amount: formatPrice(balanceCents / 100, currency, il) })}{me?.credits.test ? ` · ${A.testCredits}` : ""}</span></span>
+              <span><span className="block text-sm font-medium">{A.useCredits}</span><span className="text-xs text-[#2A6A4A]">{fmt(A.available, { amount: formatPrice(balanceCents / mu, currency, il) })}{me?.credits.test ? ` · ${A.testCredits}` : ""}</span></span>
               <input type="checkbox" checked={useCredits} onChange={(e) => setUseCredits(e.target.checked)} className="size-5 accent-[#0E7A4A]" />
             </label>
           )}
@@ -257,7 +259,7 @@ export function PayView() {
             <button type="button" disabled={busy || !compat || needSignIn} onClick={(e) => submit(e as unknown as React.FormEvent, true)} className="mt-6 h-13 w-full rounded-full bg-[#0047D6] py-3.5 font-semibold text-white disabled:opacity-50">{busy ? S.paying : S.mockPay}</button>
           ) : (
             <button disabled={busy || !compat || !shop || needSignIn || (payCents > 0 && !formReady)} className="mt-6 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#0047D6] py-3.5 font-semibold text-white transition hover:bg-[#003BB3] disabled:opacity-50">
-              <LockIcon />{busy ? S.paying : payCents === 0 ? A.payCredits : fmt(S.pay, { price: formatPrice(payCents / 100, currency, il) })}
+              <LockIcon />{busy ? S.paying : payCents === 0 ? A.payCredits : fmt(S.pay, { price: formatPrice(payCents / mu, currency, il) })}
             </button>
           )}
           <p className="mt-3 text-center text-xs text-[#5B6B86]">{legal}</p>
@@ -288,8 +290,8 @@ export function PayView() {
             <span className={`font-display font-semibold ${creditCents > 0 ? "text-base text-[#5B6B86] line-through" : "text-2xl"}`}>{shop ? formatPrice(total, currency, il) : S.loading}</span>
           </div>
           {creditCents > 0 && (<>
-            <div className="mt-2 flex items-baseline justify-between text-sm text-[#0E7A4A]"><span>{A.creditsLine}</span><span>−{formatPrice(creditCents / 100, currency, il)}</span></div>
-            <div className="mt-2 flex items-baseline justify-between"><span className="text-sm font-medium">{A.toPay}</span><span className="font-display text-2xl font-semibold">{formatPrice(payCents / 100, currency, il)}</span></div>
+            <div className="mt-2 flex items-baseline justify-between text-sm text-[#0E7A4A]"><span>{A.creditsLine}</span><span>−{formatPrice(creditCents / mu, currency, il)}</span></div>
+            <div className="mt-2 flex items-baseline justify-between"><span className="text-sm font-medium">{A.toPay}</span><span className="font-display text-2xl font-semibold">{formatPrice(payCents / mu, currency, il)}</span></div>
           </>)}
           {earnCents > 0 && (
             <div className="mt-4 rounded-xl bg-[#EEF3FF] px-3 py-2.5 text-sm">

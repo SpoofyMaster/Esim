@@ -190,27 +190,29 @@ class BleuSIM_Web_Checkout
         // BleuSIM credits: taken now (locked to this order), given back if the order is cancelled or never paid.
         if ($use_credits) {
             // Credits are kept in USD cents; the order may be in A$, € or £: convert at today's rate (no markup).
-            $total = (int) round((float) $order->get_total() * 100);
-            $have = (int) floor(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)) * $rate);
+            $mu = BleuSIM_Currency::minor($cur); // 100, or 1 for yen
+            $total = (int) round((float) $order->get_total() * $mu);
+            $have = (int) floor(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)) / 100 * $rate * $mu);
             $want = min($have, $total);
-            if ($want < $total && $total - $want < 50) {
-                $want = max(0, $total - 50); // Stripe cannot charge less than 0.50: leave at least that to pay by card
+            $floor = $mu === 1 ? 100 : 50; // Stripe minimum charge: leave at least about 0.50 (¥100) to pay by card
+            if ($want < $total && $total - $want < $floor) {
+                $want = max(0, $total - $floor);
             }
-            $want_usd = $cur === 'USD' ? $want : (int) min(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)), (int) ceil($want / $rate));
+            $want_usd = $cur === 'USD' ? $want : (int) min(BleuSIM_Accounts::balance(BleuSIM_Accounts::wallet($user['id'], $test)), (int) ceil($want / $mu * 100 / $rate));
             $used = BleuSIM_Accounts::spend(BleuSIM_Accounts::wallet($user['id'], $test), $want_usd, $order->get_id());
-            $used_cur = $cur === 'USD' ? $used : min($want, (int) floor($used * $rate));
+            $used_cur = $cur === 'USD' ? $used : min($want, (int) floor($used / 100 * $rate * $mu));
             if ($used > 0) {
                 $fee = new WC_Order_Item_Fee();
                 $fee->set_name(bleusim_t($lang, 'credits_line'));
-                $fee->set_amount((string) (-$used_cur / 100));
-                $fee->set_total((string) (-$used_cur / 100));
+                $fee->set_amount((string) (-$used_cur / $mu));
+                $fee->set_total((string) (-$used_cur / $mu));
                 $fee->set_tax_status('none');
                 $order->add_item($fee);
                 $order->update_meta_data('_bleusim_credits_used', (string) $used);
                 $order->calculate_totals(false);
                 $order->save();
                 $order->add_order_note(sprintf('BleuSIM credits: %s used by the customer%s.', wc_price($used / 100, ['currency' => 'USD']),
-                    $cur === 'USD' ? '' : ' (' . wc_price($used_cur / 100, ['currency' => $cur]) . ' on this order)'));
+                    $cur === 'USD' ? '' : ' (' . wc_price($used_cur / $mu, ['currency' => $cur]) . ' on this order)'));
             }
         }
         if ((float) $order->get_total() <= 0) {
@@ -273,7 +275,7 @@ class BleuSIM_Web_Checkout
             return 'unpaid';
         }
         $pi = BleuSIM_Stripe::get_intent($pid);
-        $amount = (int) round((float) $order->get_total() * 100);
+        $amount = (int) round((float) $order->get_total() * BleuSIM_Currency::minor($order->get_currency()));
         $mine = (string) ($pi['metadata']['order_id'] ?? '') === (string) $order->get_id()
             && (int) ($pi['amount'] ?? -1) === $amount
             && strtolower((string) ($pi['currency'] ?? '')) === strtolower($order->get_currency());

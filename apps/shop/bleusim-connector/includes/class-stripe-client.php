@@ -52,7 +52,7 @@ class BleuSIM_Stripe
     /** @return array<string, mixed> */
     public static function create_intent(WC_Order $order): array
     {
-        $amount = (int) round((float) $order->get_total() * 100);
+        $amount = (int) round((float) $order->get_total() * BleuSIM_Currency::minor($order->get_currency()));
         if (self::mock()) {
             return ['id' => 'pi_mock_' . $order->get_id(), 'client_secret' => 'pi_mock_' . $order->get_id() . '_secret_mock', 'amount' => $amount, 'status' => 'requires_payment_method'];
         }
@@ -71,7 +71,7 @@ class BleuSIM_Stripe
         if (self::mock()) {
             $order = wc_get_order((int) substr($id, strlen('pi_mock_')));
             $done = $order && $order->get_meta('_bleusim_mock_paid') === 'yes';
-            return ['id' => $id, 'client_secret' => $id . '_secret_mock', 'status' => $done ? 'succeeded' : 'requires_payment_method', 'amount' => $order ? (int) round((float) $order->get_total() * 100) : 0,
+            return ['id' => $id, 'client_secret' => $id . '_secret_mock', 'status' => $done ? 'succeeded' : 'requires_payment_method', 'amount' => $order ? (int) round((float) $order->get_total() * BleuSIM_Currency::minor($order->get_currency())) : 0,
                 'currency' => $order ? strtolower($order->get_currency()) : 'usd', 'metadata' => ['order_id' => $order ? (string) $order->get_id() : ''], 'latest_charge' => 'ch_mock_' . substr($id, 8)];
         }
         if (!preg_match('/^pi_[A-Za-z0-9]+$/', $id)) {

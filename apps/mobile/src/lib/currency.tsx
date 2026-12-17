@@ -9,14 +9,14 @@ import { intlLocale, useI18n, type Locale } from "@/i18n";
 
 export interface CurrencyInfo {
   code: string; symbol: string; name: string; mode: "base" | "fixed" | "convert";
-  markup: number; fallback: "usd" | "convert"; rate: number | null; prices?: Record<string, number>;
+  markup: number; fallback: "usd" | "convert"; rate: number | null; decimals?: number; prices?: Record<string, number>;
 }
 const KEY = "bleusim.currency";
 const CACHE = "bleusim.currencyConfig";
 const USD: CurrencyInfo = { code: "USD", symbol: "US$", name: "US dollar", mode: "base", markup: 0, fallback: "usd", rate: 1 };
-const SYMBOLS: Record<string, string> = { USD: "US$", AUD: "A$", CAD: "CA$", NZD: "NZ$", EUR: "€", GBP: "£", CHF: "CHF" };
+const SYMBOLS: Record<string, string> = { USD: "US$", AUD: "A$", CAD: "CA$", NZD: "NZ$", EUR: "€", GBP: "£", CHF: "CHF", SEK: "kr", JPY: "¥", MXN: "MXN" };
 const EURO = ["AT", "BE", "HR", "CY", "EE", "FI", "FR", "DE", "GR", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PT", "SK", "SI", "ES", "AD", "MC", "SM", "VA", "ME", "XK"];
-const byCountry = (cc: string) => (EURO.includes(cc) ? "EUR" : ({ AU: "AUD", GB: "GBP", CA: "CAD", CH: "CHF" } as Record<string, string>)[cc] ?? "USD");
+const byCountry = (cc: string) => (EURO.includes(cc) ? "EUR" : ({ AU: "AUD", GB: "GBP", CA: "CAD", CH: "CHF", LI: "CHF", SE: "SEK", JP: "JPY", MX: "MXN" } as Record<string, string>)[cc] ?? "USD");
 
 interface Ctx { code: string; list: CurrencyInfo[]; setCurrency: (c: string) => void }
 const Currency = createContext<Ctx>({ code: "USD", list: [USD], setCurrency: () => {} });
@@ -51,9 +51,10 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
 
 export const useCurrency = () => useContext(Currency);
 
-/** 16.20 -> 16.99, 16.99 -> 16.99 (same as the shop). */
-const up99 = (x: number) => {
+/** 16.20 -> 16.99, 16.99 -> 16.99; yen: up to the next 10 (same as the shop). */
+const up99 = (x: number, decimals = 2) => {
   const v = Math.round(x * 10000) / 10000;
+  if (decimals === 0) return Math.ceil(v / 10) * 10;
   let p = Math.floor(v) + 0.99;
   if (p + 1e-9 < v) p += 1;
   return Math.round(p * 100) / 100;
@@ -68,16 +69,16 @@ export function priceIn(usd: number, planId: string | undefined, code: string, l
     if (c.fallback !== "convert") return { amount: usd, currency: "USD" };
   }
   if (!c.rate) return { amount: usd, currency: "USD" };
-  return { amount: up99(usd * c.rate * (1 + c.markup / 100)), currency: code };
+  return { amount: up99(usd * c.rate * (1 + c.markup / 100), c.decimals ?? 2), currency: code };
 }
 
 /** "US$12.99", "A$21.99", "16,99 €", "£9.99": a dollar is never a lone "$". */
 export function formatMoney(amount: number, currency: string, l: Locale) {
-  const nf = new Intl.NumberFormat(intlLocale(l), { style: "currency", currency, minimumFractionDigits: 2 });
+  const nf = new Intl.NumberFormat(intlLocale(l), { style: "currency", currency });
   const sym = SYMBOLS[currency];
   if (!sym) return nf.format(amount);
   try {
-    return nf.formatToParts(amount).map((p) => (p.type === "currency" ? sym : p.value)).join("");
+    return nf.formatToParts(amount).map((p) => (p.type === "currency" ? sym : p.value)).join("").replace(/^([A-Za-z]{2,})(?=\d)/, "$1\u00a0");
   } catch {
     return nf.format(amount);
   }
