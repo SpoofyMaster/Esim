@@ -44,11 +44,13 @@ interface Ctx {
   signInGoogle: () => Promise<boolean>;
   sendCode: (email: string) => Promise<void>;
   verifyCode: (email: string, code: string) => Promise<void>;
+  /** Only for the App Store / Google Play reviewer account (REVIEW_EMAIL), which cannot receive the e-mailed code. */
+  signInPassword: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
 const noop = async () => {};
-const Session = createContext<Ctx>({ user: null, ready: false, token: null, signInApple: async () => false, signInGoogle: async () => false, sendCode: noop, verifyCode: noop, signOut: noop, deleteAccount: noop });
+const Session = createContext<Ctx>({ user: null, ready: false, token: null, signInApple: async () => false, signInGoogle: async () => false, sendCode: noop, verifyCode: noop, signInPassword: noop, signOut: noop, deleteAccount: noop });
 
 const toUser = (s: SbSession | null): User | null => (s?.user ? { id: s.user.id, email: s.user.email ?? "" } : null);
 
@@ -99,6 +101,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
     if (error) throw error;
   }, []);
+  const signInPassword = useCallback(async (email: string, password: string) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  }, []);
   const signOut = useCallback(async () => { await supabase.auth.signOut().catch(() => {}); setSession(null); }, []);
   /** Deletes the account: the shop removes its credits, then Supabase deletes the sign-in itself. Orders stay for accounting. */
   const deleteAccount = useCallback(async () => {
@@ -110,7 +116,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <Session.Provider value={{ user: toUser(session), ready, token: session?.access_token ?? null, signInApple, signInGoogle, sendCode, verifyCode, signOut, deleteAccount }}>
+    <Session.Provider value={{ user: toUser(session), ready, token: session?.access_token ?? null, signInApple, signInGoogle, sendCode, verifyCode, signInPassword, signOut, deleteAccount }}>
       {children}
     </Session.Provider>
   );

@@ -8,6 +8,8 @@ export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? (__DEV__ ? "http://loc
 export const SUPABASE_URL = "https://ejgziozseejwfbixlsbi.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_yW0gX9XbHQWZPk3rJ7TJGA_IioxmR70";
 export const SHOP_API = process.env.EXPO_PUBLIC_SHOP_API ?? "https://shop.bleusim.com/wp-json/bleusim/v1";
+/** App Store / Google Play reviewer account: signs in with a password (set in Supabase, never in code) instead of the e-mailed code. */
+export const REVIEW_EMAIL = "review@bleusim.com";
 export const POPULAR = ["US", "JP", "TH", "GB", "TR", "PT", "FR", "DE", "NL", "MA"];
 export const BEST = ["US", "JP", "TH", "MA"];
 // "Go to checkout" opens the BleuSIM payment page on bleusim.com (Stripe: card, Apple Pay, Google Pay) in the in-app

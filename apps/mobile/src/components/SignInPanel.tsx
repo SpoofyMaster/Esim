@@ -6,6 +6,7 @@ import Svg, { Path } from "react-native-svg";
 import { Button, Tap, Txt } from "@/components/ui";
 import { AppleSignInButton, useAppleSignInAvailable } from "@/components/AppleSignIn";
 import { OfflineError, useSession } from "@/lib/session";
+import { REVIEW_EMAIL } from "@/lib/config";
 import { C, F, R } from "@/lib/theme";
 import { fmt, useI18n } from "@/i18n";
 
@@ -14,11 +15,14 @@ const Google = () => <Svg width={20} height={20} viewBox="0 0 24 24"><Path d="M2
 export function SignInPanel({ onDone }: { onDone?: () => void }) {
   const { t, rtl } = useI18n();
   const a = t.auth;
-  const { signInGoogle, sendCode, verifyCode } = useSession();
+  const { signInGoogle, sendCode, verifyCode, signInPassword } = useSession();
   const appleOk = useAppleSignInAvailable();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(false);
+  const [password, setPassword] = useState("");
+  // The store reviewers' account signs in with a password, because App Review cannot read the code e-mail. Everyone else gets a code.
+  const review = email.trim().toLowerCase() === REVIEW_EMAIL;
   const [busy, setBusy] = useState<"google" | "send" | "verify" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const input = [s.input, { textAlign: rtl ? "right" : "left", fontFamily: rtl ? undefined : F.body }] as const;
@@ -30,11 +34,15 @@ export function SignInPanel({ onDone }: { onDone?: () => void }) {
   }
   async function send() {
     setBusy("send"); setErr(null);
-    try { await sendCode(email.trim().toLowerCase()); setSent(true); } catch (e) { fail(e, a.tryAgain); } finally { setBusy(null); }
+    try { if (!review) await sendCode(email.trim().toLowerCase()); setSent(true); } catch (e) { fail(e, a.tryAgain); } finally { setBusy(null); }
   }
   async function verify() {
     setBusy("verify"); setErr(null);
-    try { await verifyCode(email.trim().toLowerCase(), code.trim()); onDone?.(); } catch (e) { fail(e, a.badCode); } finally { setBusy(null); }
+    try {
+      if (review) await signInPassword(REVIEW_EMAIL, password);
+      else await verifyCode(email.trim().toLowerCase(), code.trim());
+      onDone?.();
+    } catch (e) { fail(e, a.badCode); } finally { setBusy(null); }
   }
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
@@ -51,6 +59,16 @@ export function SignInPanel({ onDone }: { onDone?: () => void }) {
           <TextInput value={email} onChangeText={(v) => { setEmail(v); setErr(null); }} placeholder={a.email} placeholderTextColor={C.faint} autoCapitalize="none" autoComplete="email"
             keyboardType="email-address" textContentType="emailAddress" accessibilityLabel={a.email} style={input} onSubmitEditing={() => emailOk && send()} returnKeyType="send" />
           <Button title={a.sendCode} loading={busy === "send"} disabled={!emailOk || !!busy} onPress={send} />
+        </>
+      ) : review ? (
+        <>
+          <TextInput value={password} onChangeText={(v) => { setPassword(v); setErr(null); }} placeholder="Password" placeholderTextColor={C.faint} secureTextEntry
+            autoCapitalize="none" autoCorrect={false} textContentType="password" autoComplete="password" accessibilityLabel="Password" style={input}
+            onSubmitEditing={() => password.length > 0 && verify()} returnKeyType="go" />
+          <Button title={a.verify} loading={busy === "verify"} disabled={password.length === 0 || !!busy} onPress={verify} />
+          <Tap onPress={() => { setSent(false); setPassword(""); setErr(null); }} accessibilityRole="button" style={{ alignItems: "center", padding: 8 }}>
+            <Txt v="label" style={{ color: C.blue }}>{a.otherEmail}</Txt>
+          </Tap>
         </>
       ) : (
         <>
