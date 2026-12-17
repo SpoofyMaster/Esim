@@ -20,7 +20,7 @@ HOW IT WORKS
 4. When you land, turn on your BleuSIM line and data roaming for it. Your plan starts on first connection.
 
 WHY TRAVELERS CHOOSE BLEUSIM
-• Clear prices, shown before you pay
+• Clear prices, shown before you pay, in your currency (US$, €, £, CHF, CA$, A$, kr, ¥ or MXN)
 • Local plans for one country and regional plans for several
 • Keep your usual SIM for calls and texts while BleuSIM handles your data
 • Your eSIMs always at hand in My eSIMs: installation code, QR code and manual codes
@@ -38,11 +38,11 @@ Write to us at contact@bleusim.com. We're happy to help before, during and after
 ## Graphics (in this folder)
 - App icon 512×512: icon-512.png
 - Feature graphic 1024×500: feature-graphic-1024x500.png
-- Phone screenshots 1080×1920: phone-01 … phone-05 (made from the App Store screenshots; they show an iPhone frame. Replace with Android screenshots when available.)
+- Phone screenshots 1080×1920 (9:16): phone-01 … phone-08, made from the App Store v2 set (assets/app-store/final/v2) with a blurred background to reach 9:16. They show an iPhone frame; replace with Android screenshots when available.
 
 ## App content answers
 - Ads: No ads.
-- App access: All features available without special access. Sign-in is optional (Google or a 6-digit e-mail code to any address); there is no password, so no demo account is needed.
+- App access: Yes, part of the app is restricted (My eSIMs, Credits, Delete account need sign-in). Reviewer account: review@bleusim.com with its password (kept by Badr, not in this file). Instructions: Profile tab → enter review@bleusim.com → tap Send code → a password field appears → enter the password. Purchases happen on bleusim.com in the browser; no purchase is needed to review the app.
 - Target audience: 18 and over. Not designed for children.
 - Content rating questionnaire: category "Utility, productivity, communication or other"; no violence, sexual content, gambling, drugs, user-generated content or sharing of location. Users can't interact with each other.
 - News app: No. Health: No. Financial features: No (the app does not hold money; purchases are made on bleusim.com).
