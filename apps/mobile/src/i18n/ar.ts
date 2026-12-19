@@ -176,6 +176,7 @@ const ar: Dict = {
     "settings": "الإعدادات",
     "language": "اللغة",
     "currency": "العملة",
+    "currencyTitle": "اختر العملة الافتراضية",
     "legalTitle": "قانوني",
     "privacy": "سياسة الخصوصية",
     "terms": "شروط الخدمة",

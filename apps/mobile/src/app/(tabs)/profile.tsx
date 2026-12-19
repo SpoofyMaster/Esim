@@ -4,10 +4,12 @@ import Constants from "expo-constants";
 import * as WebBrowser from "expo-web-browser";
 import { Screen } from "@/components/Screen";
 import { SignInPanel } from "@/components/SignInPanel";
-import { Card, IconBubble, RowCard, SandboxNote, Tap, Txt } from "@/components/ui";
+import { Card, IconBubble, RowCard, Tap, Txt } from "@/components/ui";
 import { Icon, Logo } from "@/components/Icon";
 import { useSession } from "@/lib/session";
 import { useCurrency } from "@/lib/currency";
+import { CurrencySheet, currencyLabel } from "@/components/CurrencySheet";
+import { useState } from "react";
 import { WEB_URL } from "@/lib/config";
 import { C } from "@/lib/theme";
 import { LOCALES, LOCALE_NAMES, fmt, useI18n, type Locale } from "@/i18n";
@@ -16,7 +18,8 @@ import { LOCALES, LOCALE_NAMES, fmt, useI18n, type Locale } from "@/i18n";
 export default function Profile() {
   const { t, locale, setLocale } = useI18n();
   const { user, signOut, deleteAccount } = useSession();
-  const { code: curCode, list: curList, setCurrency } = useCurrency();
+  const { code: curCode, list: curList } = useCurrency();
+  const [curOpen, setCurOpen] = useState(false);
   const web = (path: string) => WebBrowser.openBrowserAsync(`${WEB_URL}${locale === "en" ? "" : `/${locale}`}${path}`);
 
   function confirmDelete() {
@@ -35,12 +38,6 @@ export default function Profile() {
     else Alert.alert(t.profile.language, undefined, [...LOCALES.map((l, i) => ({ text: names[i]!, onPress: () => pick(i) })), { text: t.search.cancel, style: "cancel" as const }]);
   }
 
-  function chooseCurrency() {
-    const names = curList.map((c) => `${c.symbol} - ${c.name}`);
-    const pick = (i: number) => { const c = curList[i]; if (c) setCurrency(c.code); };
-    if (Platform.OS === "ios") ActionSheetIOS.showActionSheetWithOptions({ options: [...names, t.search.cancel], cancelButtonIndex: names.length, title: t.profile.currency }, pick);
-    else Alert.alert(t.profile.currency, undefined, [...names.map((n, i) => ({ text: n, onPress: () => pick(i) })), { text: t.search.cancel, style: "cancel" as const }]);
-  }
   const curNow = curList.find((c) => c.code === curCode);
 
   return (
@@ -62,7 +59,8 @@ export default function Profile() {
 
       <Txt v="h2" style={{ marginTop: 28 }}>{t.profile.settings}</Txt>
       <RowCard title={t.profile.language} sub={LOCALE_NAMES[locale]} leading={<IconBubble name="language" />} onPress={chooseLanguage} />
-      <RowCard title={t.profile.currency} sub={curNow ? `${curNow.code} · ${curNow.symbol} - ${curNow.name}` : curCode} leading={<IconBubble name="wallet" />} onPress={chooseCurrency} />
+      <RowCard title={t.profile.currency} sub={curNow ? currencyLabel(curNow.code, curNow.symbol, curNow.name, locale) : curCode} leading={<IconBubble name="wallet" />} onPress={() => setCurOpen(true)} />
+      <CurrencySheet open={curOpen} onClose={() => setCurOpen(false)} />
       {user && (
         <>
           <Txt v="h2" style={{ marginTop: 18 }}>{t.profile.account}</Txt>
@@ -74,7 +72,6 @@ export default function Profile() {
       <RowCard title={t.profile.terms} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/terms")} />
       <RowCard title={t.profile.cookies} leading={<IconBubble name="doc" />} trailing={<Icon name="external" size={20} color={C.faint} />} onPress={() => web("/cookies")} />
       <Txt v="caption" style={{ textAlign: "center", marginTop: 16 }}>BleuSIM · {fmt(t.profile.version, { v: Constants.expoConfig?.version ?? "0.1.0" })}</Txt>
-      <SandboxNote text={t.profile.sandboxBuild} />
     </Screen>
   );
 }

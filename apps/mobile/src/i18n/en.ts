@@ -162,6 +162,7 @@ const en = {
     settings: "Settings",
     language: "Language",
     currency: "Currency",
+    currencyTitle: "Choose your default currency",
     legalTitle: "Legal",
     privacy: "Privacy Policy",
     terms: "Terms of Service",

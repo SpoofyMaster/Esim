@@ -176,6 +176,7 @@ const de: Dict = {
     "settings": "Einstellungen",
     "language": "Sprache",
     "currency": "Währung",
+    "currencyTitle": "Standardwährung wählen",
     "legalTitle": "Rechtliches",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen",

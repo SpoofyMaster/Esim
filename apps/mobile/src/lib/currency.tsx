@@ -77,11 +77,16 @@ export function formatMoney(amount: number, currency: string, l: Locale) {
   const nf = new Intl.NumberFormat(intlLocale(l), { style: "currency", currency });
   const sym = SYMBOLS[currency];
   if (!sym) return nf.format(amount);
-  try {
-    return nf.formatToParts(amount).map((p) => (p.type === "currency" ? sym : p.value)).join("").replace(/^([A-Za-z]{2,})(?=\d)/, "$1\u00a0");
-  } catch {
-    return nf.format(amount);
+  if (typeof nf.formatToParts === "function") {
+    try {
+      return nf.formatToParts(amount).map((p) => (p.type === "currency" ? sym : p.value)).join("").replace(/^([A-Za-z]{2,})(?=\d)/, "$1\u00a0");
+    } catch { /* below */ }
   }
+  // Hermes without formatToParts: format the number, then put our symbol where this locale puts it.
+  const digits = nf.resolvedOptions().maximumFractionDigits ?? 2;
+  const num = new Intl.NumberFormat(intlLocale(l), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
+  const after = nf.format(amount).trim().startsWith(num);
+  return after ? `${num}\u00a0${sym}` : /^[A-Za-z]/.test(sym) && !sym.endsWith("$") ? `${sym}\u00a0${num}` : `${sym}${num}`;
 }
 
 /** Plan prices in the chosen currency. */
