@@ -89,7 +89,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const code = u.searchParams.get("code");
     if (!code) throw new Error(u.searchParams.get("error_description") ?? "no code");
     const x = await supabase.auth.exchangeCodeForSession(code);
-    if (x.error) throw x.error;
+    if (x.error) {
+      // On Android the auth-callback screen may have used the code first: that is a success too.
+      const { data: now } = await supabase.auth.getSession();
+      if (!now.session) throw x.error;
+    }
     return true;
   }, []);
 
