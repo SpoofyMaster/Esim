@@ -371,7 +371,7 @@ const fr: Dict = {
     tabHelp: "Aide",
     tabProfile: "Profil",
     alt: "Concept de l’application BleuSIM",
-    conceptChip: "Concept d’app · bientôt",
+    conceptChip: "App iPhone sur l’App Store · bientôt sur Google Play",
     appleTop: "Télécharger dans l’",
     googleTop: "Disponible sur",
     comingSoon: "Bientôt disponible",

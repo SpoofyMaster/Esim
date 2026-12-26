@@ -13,6 +13,7 @@ test.describe("light home page", () => {
     expect(await google.getAttribute("href")).toBeNull();
     await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
     await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
+    await expect(page.getByText("iPhone app on the App Store · Google Play coming soon")).toBeVisible();
   });
 
   test("destination tabs show the 9 popular countries, then regions", async ({ page }) => {

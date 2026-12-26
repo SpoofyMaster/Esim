@@ -370,7 +370,7 @@ const en = {
     tabHelp: "Help",
     tabProfile: "Profile",
     alt: "BleuSIM app concept",
-    conceptChip: "App concept · coming soon",
+    conceptChip: "iPhone app on the App Store · Google Play coming soon",
     appleTop: "Download on the",
     googleTop: "Get it on",
     comingSoon: "Coming soon",
