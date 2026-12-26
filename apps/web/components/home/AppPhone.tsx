@@ -25,17 +25,19 @@ export function HandPhone({ lang, variant = "studio", className = "" }: { lang: 
   );
 }
 
-/** App Store / Google Play look-alike buttons, deliberately NOT links: the app doesn't exist yet. */
+export const APP_STORE_URL = "https://apps.apple.com/app/bleusim/id6844730096";
+
+/** App Store button links to the live listing. Google Play stays a look-alike, deliberately NOT a link: not public there yet. */
 export function StoreButtons({ lang }: { lang: Locale }) {
   const a = getDict(lang).app;
-  const btn = "relative inline-flex h-12 cursor-not-allowed select-none items-center gap-2.5 rounded-xl bg-ice-900 pe-4 ps-3 text-white opacity-95";
+  const btn = "relative inline-flex h-12 select-none items-center gap-2.5 rounded-xl bg-ice-900 pe-4 ps-3 text-white";
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span role="link" aria-disabled="true" aria-describedby="stores-note" className={btn}>
+      <a href={APP_STORE_URL} target="_blank" rel="noopener" aria-label={a.appStoreLabel} className={`${btn} transition-opacity hover:opacity-85`}>
         <svg aria-hidden viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6ZM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z" /></svg>
         <span className="leading-none"><span className="block text-[10px] text-white/80">{a.appleTop}</span><span className="block text-[17px] font-semibold tracking-tight">App Store</span></span>
-      </span>
-      <span role="link" aria-disabled="true" aria-describedby="stores-note" className={btn}>
+      </a>
+      <span role="link" aria-disabled="true" aria-describedby="stores-note" className={`${btn} cursor-not-allowed opacity-95`}>
         <svg aria-hidden viewBox="0 0 24 24" width="20" height="20"><path d="M4 2.8v18.4c0 .4.4.6.7.4l10-9.2L4.7 2.4c-.3-.2-.7 0-.7.4Z" fill="#39C6FF" /><path d="m14.7 12.4-10 9.2 12.6-7.1-2.6-2.1Z" fill="#FF3EA5" /><path d="M4.7 2.4l10 10 2.6-2.1L4.7 2.4Z" fill="#2F7BFF" /><path d="m17.3 10.3-2.6 2.1 2.6 2.1 3.1-1.7c.5-.3.5-1 0-1.3l-3.1-1.2Z" fill="#FFD43B" /></svg>
         <span className="leading-none"><span className="block text-[10px] text-white/80">{a.googleTop}</span><span className="block text-[17px] font-semibold tracking-tight">Google Play</span></span>
       </span>

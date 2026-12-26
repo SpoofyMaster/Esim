@@ -374,7 +374,8 @@ const en = {
     appleTop: "Download on the",
     googleTop: "Get it on",
     comingSoon: "Coming soon",
-    storesNote: "The BleuSIM app is coming soon. It is not in the stores yet.",
+    appStoreLabel: "Download BleuSIM on the App Store (opens in a new tab)",
+    storesNote: "The BleuSIM app for Android is coming soon. It is not on Google Play yet.",
   },
 };
 export type Dict = typeof en;

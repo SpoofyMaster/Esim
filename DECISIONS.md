@@ -35,7 +35,7 @@
 ## 2026-11-26 — Pink accent, app concept in the hero, store buttons
 - Pink (#FF3EA5, tint #FFE3F1, text #B0136A) is an accent only: one highlighted phrase in the hero headline (large text, AA-large), section kickers, confetti, "Coming soon" badges, app-screen details. Blue stays the main colour.
 - Hero visual: Higgsfield photo of a hand holding a phone with a transparent screen (`hand-phone-confetti`, Badr's credits, 2026-11-26); the BLEUSIM app screen is coded (`components/home/AppPhone.tsx`), translated, placed behind the photo and scaled with container units. Labelled "App concept · coming soon". `hand-phone-studio` is kept as an alternative (`HERO_VARIANT`).
-- App Store / Google Play buttons are look-alikes that are NOT links (no href, aria-disabled, "Coming soon") until the apps exist. No ratings, download counts or user numbers.
+- The App Store button links to the live listing (https://apps.apple.com/app/bleusim/id6844730096, since 2026-12-26). The Google Play button is a look-alike that is NOT a link (no href, aria-disabled, "Coming soon") until the app is public there. No ratings, download counts or user numbers.
 
 ## 2026-11-26 — Mobile app (apps/mobile)
 - Expo SDK 58 + Expo Router + TypeScript (per spec §22), in the pnpm workspace; reuses `@bleusim/geospatial`, `@bleusim/catalog` and `@bleusim/api-client`.

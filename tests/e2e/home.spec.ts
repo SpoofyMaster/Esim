@@ -1,17 +1,18 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("light home page", () => {
-  test("hero: app concept, pink highlight, store buttons are not real links", async ({ page }) => {
+  test("hero: app concept, pink highlight, App Store link is live, Google Play is not", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("every trip");
     await expect(page.getByRole("img", { name: "BLEUSIM app concept" })).toBeVisible();
-    for (const name of [/App Store/, /Google Play/]) {
-      const b = page.getByRole("link", { name });
-      await expect(b).toHaveAttribute("aria-disabled", "true");
-      expect(await b.getAttribute("href")).toBeNull();
-    }
+    const apple = page.getByRole("link", { name: /App Store/ });
+    await expect(apple).toHaveAttribute("href", "https://apps.apple.com/app/bleusim/id6844730096");
+    await expect(apple).toHaveAttribute("target", "_blank");
+    const google = page.getByRole("link", { name: /Google Play/ });
+    await expect(google).toHaveAttribute("aria-disabled", "true");
+    expect(await google.getAttribute("href")).toBeNull();
     await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
-    await expect(page.locator('a[href*="apps.apple.com"], a[href*="play.google.com"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
   });
 
   test("destination tabs show the 9 popular countries, then regions", async ({ page }) => {

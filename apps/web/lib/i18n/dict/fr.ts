@@ -375,7 +375,8 @@ const fr: Dict = {
     appleTop: "Télécharger dans l’",
     googleTop: "Disponible sur",
     comingSoon: "Bientôt disponible",
-    storesNote: "L’application BleuSIM arrive bientôt. Elle n’est pas encore dans les stores.",
+    appStoreLabel: "Télécharger BleuSIM dans l’App Store (s’ouvre dans un nouvel onglet)",
+    storesNote: "L’application BleuSIM pour Android arrive bientôt. Elle n’est pas encore sur Google Play.",
   },
 };
 export default fr;

@@ -375,7 +375,8 @@ const ar: Dict = {
     appleTop: "حمّله من",
     googleTop: "احصل عليه من",
     comingSoon: "قريبًا",
-    storesNote: "تطبيق BleuSIM قادم قريبًا، وهو غير متوفر في المتاجر بعد.",
+    appStoreLabel: "حمّل BleuSIM من App Store (يفتح في علامة تبويب جديدة)",
+    storesNote: "تطبيق BleuSIM لأجهزة Android قادم قريبًا، وهو غير متوفر على Google Play بعد.",
   },
 };
 export default ar;
